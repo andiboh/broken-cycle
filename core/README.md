@@ -5,3 +5,11 @@ Pure game logic: battle rules, stats, turn order, progression, story state.
 **Rule:** nothing in this folder may know about sprites, animations, sounds or
 visual nodes. Logic talks to the outside world only through signals.
 Everything here must be testable without graphics (see `tests/`).
+
+## Contents
+
+| Path | What it is |
+|---|---|
+| `definitions/` | Resource classes for game data (characters, enemies, skills, battle setups). |
+| `game_database.gd` | Loads all data in `res://data/` and finds it by id. |
+| `battle/` | The battle rules: `Battle`, `Combatant`, `TurnTimeline`, `BattleRules`, `EnemyAI`. |
