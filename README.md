@@ -65,7 +65,8 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 
 - [x] Story and core design
 - [x] Project skeleton and test setup
-- [ ] Asset registry and data format
+- [x] Asset registry
+- [ ] Data format (characters, enemies, skills)
 - [ ] Battle logic, testable without graphics
 - [ ] Battle presentation
 - [ ] Exploration, dialogue and save system

@@ -14,6 +14,11 @@ config/name="Broken Cycle"
 config/description="A 2D turn-based JRPG."
 config/features=PackedStringArray("4.7")
 
+[autoload]
+
+; Scripts Godot creates once at startup and keeps alive for the whole game.
+AssetRegistry="*res://assets/asset_registry.gd"
+
 [display]
 
 ; Pixel art is drawn at a small base resolution (640x360) and scaled up
