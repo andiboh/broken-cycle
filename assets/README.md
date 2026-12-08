@@ -5,3 +5,14 @@ Images, sounds, music and fonts.
 Code never uses file paths to assets directly. Every asset is looked up by
 a logical id (for example `hero_nemo_idle`) through the asset registry, so
 an art upgrade only changes the registry and the files here.
+
+## Adding an asset
+
+1. Put the file in a subfolder here (for example `assets/heroes/nemo_idle.png`).
+2. Open `asset_catalog.tres` in the Godot inspector and add an entry:
+   id `hero_nemo_idle` -> path `res://assets/heroes/nemo_idle.png`.
+3. In presentation code, ask for it by id:
+   `AssetRegistry.get_asset(&"hero_nemo_idle")`.
+
+A missing or unknown asset shows the magenta `placeholder` instead of crashing,
+and the test `test_real_catalog_has_no_missing_files` flags broken paths.
