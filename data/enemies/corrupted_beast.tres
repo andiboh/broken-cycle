@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/enemy_data.gd" id="1_lnhj4"]
+[ext_resource type="Script" path="res://core/definitions/skill_data.gd" id="2_s2bb5"]
+[ext_resource type="Resource" path="res://data/skills/basic_attack.tres" id="3_fsac2"]
+[ext_resource type="Script" path="res://core/definitions/stats.gd" id="4_r3ajk"]
+
+[sub_resource type="Resource" id="Resource_58llk"]
+script = ExtResource("4_r3ajk")
+max_hp = 80
+defense = 8
+magic = 6
+resistance = 6
+speed = 9
+
+[resource]
+script = ExtResource("1_lnhj4")
+id = &"corrupted_beast"
+name_key = "ENEMY_CORRUPTED_BEAST_NAME"
+stats = SubResource("Resource_58llk")
+skills = Array[ExtResource("2_s2bb5")]([ExtResource("3_fsac2")])
