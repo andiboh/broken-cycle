@@ -1,0 +1,2 @@
+# Normalize line endings so the project behaves the same on Windows, macOS and Linux.
+* text=auto eol=lf
