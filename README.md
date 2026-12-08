@@ -1,0 +1,57 @@
+# BROKEN CYCLE
+
+*A 2D turn-based JRPG inspired by the classic Final Fantasy games and The Legend of Dragoon.*
+
+> **Status:** early development. The story and the core design are planned; the technical foundations are being built now. There is nothing playable yet.
+
+---
+
+## The world
+
+Every few centuries the great dragons grow old. When they do, sanctuaries appear across the land, each one the nest of a dragon, and a handful of people **awaken** as its chosen. They set out to find one another, pass the trials of their sanctuaries, and finally give their power back so that magic can be reborn for everyone. This is the **Cycle**, and the world has always lived by it.
+
+Except the last Cycle failed.
+
+The legend says that one of the chosen betrayed the others at the very end, and vanished. Nobody speaks his name anymore. Since that day magic has been slowly rotting, and the rot has a name: **Blackfrost**, a black cold that spreads through the land and twists the creatures it touches.
+
+Now the sanctuaries have appeared again. A new Cycle has begun, and with it the hope of finally breaking the curse.
+
+In a cave near a small village, a man wakes from a very long sleep. He has no memories, no mark of the chosen, and no name. Just a strange power that answers when he needs it.
+
+## Gameplay
+
+- **Pure turn-based combat.** Strategy first: no timing or reflex mechanics. A visible turn timeline shows who acts next.
+- **Guard and Stagger.** Breaking an enemy's guard leaves it **STAGGERED** and opens it to heavy punishment.
+- **Combos.** Chain techniques as a tactical choice, build combo points and discover new sequences.
+- **Transformation.** Each chosen can unlock a dragon-born form that lasts several turns, charged by fighting and grown through personal trials in their sanctuary.
+- **Corruption.** Power has a price: the more Blackfrost a character absorbs, the stronger and more fragile they become.
+- **Six elements, eight reactions.** Water, Fire, Ice, Lightning, Wind and Earth, in two triangles of strengths. Marks left on enemies combine into reactions such as Steam, Shatter or Magma.
+- **A party that matters.** 3 fighters out of 7 companions, bonds that grow by fighting side by side, duo techniques and a full-party team attack.
+- **Exploration.** Random encounters, a world that starts linear and opens up, and nothing lost forever.
+
+## Look and feel
+
+16-bit pixel art, side-view battles (party on the right, enemies on the left), layered parallax backgrounds, 2D lights and particle effects. A medieval world of its own: light on the surface, with a story that takes its time and doesn't always tell you who is right.
+
+## Demo: *Chapter I – The Nameless*
+
+The first goal is a complete, playable first chapter (about 1–2 hours): a narrated prologue, the awakening in the cave, the festival in the village, the first battles, the road beyond, and the first sanctuary.
+
+## Built with
+
+- [Godot 4](https://godotengine.org/) and GDScript
+- Game logic kept fully separate from graphics, so that the battle system and the rules can be tested without any visuals and the art can be upgraded later without touching the logic
+- Game data (characters, enemies, skills, items) stored in data files, not in code
+
+## Roadmap
+
+- [x] Story and core design
+- [ ] Project foundations (structure, asset registry, data format)
+- [ ] Battle logic, testable without graphics
+- [ ] Battle presentation
+- [ ] Exploration, dialogue and save system
+- [ ] *Chapter I – The Nameless* playable demo
+
+---
+
+*Broken Cycle is a personal project and a first game, built step by step while learning.*
