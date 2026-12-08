@@ -34,6 +34,11 @@ window/stretch/scale_mode="integer"
 
 enabled=PackedStringArray("res://addons/gut/plugin.cfg")
 
+[internationalization]
+
+; Text shown to the player lives in data/localization/text.csv, one column per language.
+locale/translations=PackedStringArray("res://data/localization/text.en.translation", "res://data/localization/text.it.translation")
+
 [rendering]
 
 ; "Nearest" filtering keeps pixel art crisp instead of blurry.

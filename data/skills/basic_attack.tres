@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/skill_data.gd" id="1_ggvdl"]
+
+[resource]
+script = ExtResource("1_ggvdl")
+id = &"basic_attack"
+name_key = "SKILL_BASIC_ATTACK_NAME"
+description_key = "SKILL_BASIC_ATTACK_DESC"
