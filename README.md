@@ -42,11 +42,30 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 - [Godot 4](https://godotengine.org/) and GDScript
 - Game logic kept fully separate from graphics, so that the battle system and the rules can be tested without any visuals and the art can be upgraded later without touching the logic
 - Game data (characters, enemies, skills, items) stored in data files, not in code
+- [GUT](https://github.com/bitwes/Gut) for automated tests
+
+## Getting started
+
+1. Download [Godot 4.7](https://godotengine.org/download) (standard version, not .NET). No installation needed: it is a single program.
+2. Open Godot, choose **Import**, and select the `project.godot` file in this repository.
+3. To run the tests, open the **GUT** panel at the bottom of the editor and press **Run All**.
+
+## Project structure
+
+| Folder | What lives there |
+|---|---|
+| `core/` | Pure game logic (battle, stats, progression). No graphics, testable on its own. |
+| `data/` | Game data as Godot Resources: characters, enemies, skills, items. |
+| `presentation/` | Scenes, UI, animations and effects. Listens to the logic through signals. |
+| `assets/` | Art and audio, looked up by logical id through the asset registry. |
+| `tests/` | Automated tests of the logic. |
+| `addons/gut/` | The GUT test framework (third-party). |
 
 ## Roadmap
 
 - [x] Story and core design
-- [ ] Project foundations (structure, asset registry, data format)
+- [x] Project skeleton and test setup
+- [ ] Asset registry and data format
 - [ ] Battle logic, testable without graphics
 - [ ] Battle presentation
 - [ ] Exploration, dialogue and save system

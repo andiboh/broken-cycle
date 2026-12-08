@@ -1,0 +1,10 @@
+# Godot cache and imported files: rebuilt automatically when the project opens.
+.godot/
+
+# Godot-specific temporary files
+*.tmp
+*.translation
+
+# OS junk
+.DS_Store
+Thumbs.db
