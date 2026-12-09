@@ -25,6 +25,8 @@ var active_ids: Array[StringName] = []
 # Logical id of the current place, for example &"nameless_cave".
 var location: StringName = &""
 var play_time_seconds: float = 0.0
+# Steps left before a repellent wears off (0 = no repellent active).
+var repel_steps_left: int = 0
 
 
 # A fresh game, as described by a NewGameData file.
@@ -109,6 +111,7 @@ func to_dict() -> Dictionary:
 		"active_ids": active_list,
 		"location": String(location),
 		"play_time_seconds": play_time_seconds,
+		"repel_steps_left": repel_steps_left,
 	}
 
 
@@ -125,4 +128,5 @@ static func from_dict(data: Dictionary) -> GameState:
 		state.active_ids.append(StringName(id))
 	state.location = StringName(data.get("location", ""))
 	state.play_time_seconds = float(data.get("play_time_seconds", 0.0))
+	state.repel_steps_left = int(data.get("repel_steps_left", 0))
 	return state
