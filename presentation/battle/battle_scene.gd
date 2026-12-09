@@ -1,0 +1,210 @@
+# The battle screen. It connects the Battle (pure logic) to what the player
+# sees and clicks.
+#
+#   Battle  --signals-->  BattleScene  --updates-->  views, timeline, log
+#   player clicks  -->  BattleScene  -->  battle.use_skill(...)
+#
+# All the rules stay in core/battle/. This script only shows and asks.
+extends Control
+
+const BattlerViewScene := preload("res://presentation/battle/battler_view.tscn")
+
+# Which battle to play. Set in the Inspector (a file in data/battles/).
+@export var setup: BattleSetup
+# Seconds an enemy "thinks" before acting, so the player can follow.
+@export var enemy_turn_delay: float = 0.7
+
+var battle: Battle
+
+var _views: Dictionary[Combatant, BattlerView] = {}
+var _names: Dictionary[Combatant, String] = {}
+var _chosen_skill: SkillData
+
+@onready var _timeline_bar: HBoxContainer = %TimelineBar
+@onready var _enemy_column: VBoxContainer = %EnemyColumn
+@onready var _party_column: VBoxContainer = %PartyColumn
+@onready var _log_label: Label = %LogLabel
+@onready var _command_row: HBoxContainer = %CommandRow
+@onready var _result_panel: Control = %ResultPanel
+@onready var _result_label: Label = %ResultLabel
+@onready var _restart_button: Button = %RestartButton
+@onready var _enemy_turn_timer: Timer = %EnemyTurnTimer
+
+
+func _ready() -> void:
+	_restart_button.text = tr("UI_RESTART")
+	_restart_button.pressed.connect(start_battle)
+	_enemy_turn_timer.timeout.connect(play_enemy_turn)
+	start_battle()
+
+
+func start_battle() -> void:
+	_enemy_turn_timer.stop()
+	_result_panel.hide()
+	_clear_children(_enemy_column)
+	_clear_children(_party_column)
+	_views.clear()
+	_names.clear()
+
+	battle = Battle.new(setup)
+	battle.turn_started.connect(_on_turn_started)
+	battle.timeline_changed.connect(_on_timeline_changed)
+	battle.skill_used.connect(_on_skill_used)
+	battle.damage_dealt.connect(_on_damage_dealt)
+	battle.guard_changed.connect(_on_guard_changed)
+	battle.staggered.connect(_on_staggered)
+	battle.recovered.connect(_on_recovered)
+	battle.combatant_defeated.connect(_on_combatant_defeated)
+	battle.battle_ended.connect(_on_battle_ended)
+
+	for combatant in battle.combatants:
+		_add_view(combatant)
+	battle.start()
+
+
+# --- Player input --------------------------------------------------------
+# Buttons call these. They are public so tests can "press" them too.
+
+func choose_skill(skill: SkillData) -> void:
+	_chosen_skill = skill
+	if skill.target == SkillData.Target.SINGLE_ENEMY:
+		_show_target_buttons()
+	else:
+		battle.use_skill(skill, null)
+
+
+func choose_target(target: Combatant) -> void:
+	battle.use_skill(_chosen_skill, target)
+
+
+func play_enemy_turn() -> void:
+	battle.run_enemy_turn()
+
+
+# --- Signals from the Battle ---------------------------------------------
+
+func _on_turn_started(actor: Combatant) -> void:
+	for combatant in _views:
+		_views[combatant].set_active(combatant == actor)
+	_write_log(tr("LOG_TURN_OF") % _names[actor])
+	if battle.is_party_turn():
+		_show_skill_buttons(actor)
+	else:
+		_clear_children(_command_row)
+		_enemy_turn_timer.start(enemy_turn_delay)
+
+
+func _on_timeline_changed(upcoming: Array[Combatant]) -> void:
+	_clear_children(_timeline_bar)
+	var title := Label.new()
+	title.text = tr("UI_NEXT_TURNS")
+	_timeline_bar.add_child(title)
+	for combatant in upcoming:
+		var entry := Label.new()
+		entry.text = _names[combatant]
+		# Enemies in red, party in white: readable at a glance.
+		if combatant.team == Combatant.Team.ENEMY:
+			entry.modulate = Color(1, 0.55, 0.55)
+		_timeline_bar.add_child(entry)
+
+
+func _on_skill_used(user: Combatant, skill: SkillData, _targets: Array[Combatant]) -> void:
+	_write_log(tr("LOG_SKILL_USED") % [_names[user], tr(skill.name_key)])
+
+
+func _on_damage_dealt(target: Combatant, amount: int) -> void:
+	_views[target].show_damage(amount)
+	_write_log(tr("LOG_DAMAGE") % [_names[target], amount])
+
+
+func _on_guard_changed(target: Combatant, _guard: int) -> void:
+	_views[target].refresh()
+
+
+func _on_staggered(target: Combatant) -> void:
+	_views[target].refresh()
+	_write_log(tr("LOG_STAGGERED") % _names[target])
+
+
+func _on_recovered(target: Combatant) -> void:
+	_views[target].refresh()
+	_write_log(tr("LOG_RECOVERED") % _names[target])
+
+
+func _on_combatant_defeated(combatant: Combatant) -> void:
+	_views[combatant].refresh()
+	_write_log(tr("LOG_DEFEATED") % _names[combatant])
+
+
+func _on_battle_ended(result: Battle.Result) -> void:
+	_enemy_turn_timer.stop()
+	_clear_children(_command_row)
+	for view in _views.values():
+		view.set_active(false)
+	match result:
+		Battle.Result.VICTORY:
+			_result_label.text = tr("UI_VICTORY")
+		Battle.Result.DEFEAT:
+			_result_label.text = tr("UI_DEFEAT")
+		Battle.Result.SCRIPTED_END:
+			# In the real game a story scene starts here instead.
+			_result_label.text = tr("UI_SCRIPTED_END")
+	_result_panel.show()
+
+
+# --- Helpers -------------------------------------------------------------
+
+func _add_view(combatant: Combatant) -> void:
+	var view: BattlerView = BattlerViewScene.instantiate()
+	var column := _party_column if combatant.team == Combatant.Team.PARTY else _enemy_column
+	column.add_child(view)
+	_names[combatant] = _display_name(combatant)
+	view.setup(combatant, _names[combatant])
+	_views[combatant] = view
+
+
+# "Corrupted Beast 1", "Corrupted Beast 2" when the same enemy appears twice.
+func _display_name(combatant: Combatant) -> String:
+	var base := tr(combatant.name_key)
+	var same_kind := 0
+	for other in battle.combatants:
+		if other.data_id == combatant.data_id:
+			same_kind += 1
+	if same_kind > 1:
+		return "%s %s" % [base, combatant.id.get_slice("_", combatant.id.get_slice_count("_") - 1)]
+	return base
+
+
+func _show_skill_buttons(actor: Combatant) -> void:
+	_clear_children(_command_row)
+	for skill in actor.skills:
+		var button := Button.new()
+		button.text = tr(skill.name_key)
+		button.pressed.connect(choose_skill.bind(skill))
+		_command_row.add_child(button)
+
+
+func _show_target_buttons() -> void:
+	_clear_children(_command_row)
+	var hint := Label.new()
+	hint.text = tr("UI_CHOOSE_TARGET")
+	_command_row.add_child(hint)
+	for target in battle.alive_on_team(Combatant.Team.ENEMY):
+		var button := Button.new()
+		button.text = _names[target]
+		button.pressed.connect(choose_target.bind(target))
+		_command_row.add_child(button)
+	var back := Button.new()
+	back.text = tr("UI_BACK")
+	back.pressed.connect(_show_skill_buttons.bind(battle.current_actor()))
+	_command_row.add_child(back)
+
+
+func _write_log(line: String) -> void:
+	_log_label.text = line
+
+
+func _clear_children(node: Node) -> void:
+	for child in node.get_children():
+		node.remove_child(child)
+		child.queue_free()

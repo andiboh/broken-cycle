@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleSetup" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/enemy_data.gd" id="1_oiv45"]
+[ext_resource type="Resource" path="res://data/enemies/corrupted_beast.tres" id="2_5slnc"]
+[ext_resource type="Script" path="res://core/definitions/character_data.gd" id="3_o7lys"]
+[ext_resource type="Resource" path="res://data/characters/nemo.tres" id="4_3llrr"]
+[ext_resource type="Resource" path="res://data/characters/bram.tres" id="5_qjlr6"]
+[ext_resource type="Resource" path="res://data/characters/lin.tres" id="6_l4ry5"]
+[ext_resource type="Script" path="res://core/definitions/battle_setup.gd" id="7_h1baq"]
+
+[resource]
+script = ExtResource("7_h1baq")
+party = Array[ExtResource("3_o7lys")]([ExtResource("4_3llrr"), ExtResource("5_qjlr6"), ExtResource("6_l4ry5")])
+enemies = Array[ExtResource("1_oiv45")]([ExtResource("2_5slnc"), ExtResource("2_5slnc")])
