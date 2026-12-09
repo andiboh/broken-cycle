@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CutsceneData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/cutscene_data.gd" id="1_gs758"]
+[ext_resource type="Script" path="res://core/definitions/cutscene_step.gd" id="2_tgmrh"]
+[ext_resource type="Script" path="res://core/definitions/heal_party_step.gd" id="3_poghj"]
+[ext_resource type="Resource" path="res://data/dialogues/dlg_test_spring_1.tres" id="4_mqav6"]
+[ext_resource type="Script" path="res://core/definitions/dialogue_step.gd" id="5_4isw1"]
+
+[sub_resource type="Resource" id="Resource_cs608"]
+script = ExtResource("3_poghj")
+
+[sub_resource type="Resource" id="Resource_rqc86"]
+script = ExtResource("5_4isw1")
+dialogue = ExtResource("4_mqav6")
+
+[resource]
+script = ExtResource("1_gs758")
+id = &"test_spring"
+steps = Array[ExtResource("2_tgmrh")]([SubResource("Resource_cs608"), SubResource("Resource_rqc86")])

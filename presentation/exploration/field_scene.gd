@@ -26,12 +26,13 @@ var cutscene_runner: CutsceneRunner
 
 func _ready() -> void:
 	_hint_label.text = tr("UI_MOVE_HINT")
-	Game.state.location = location_id
-	# Coming back from a battle: stand where the fight started.
+	# Coming back from a battle (or a loaded save): stand where you were.
 	if Game.state.has_field_position:
 		player.position = Game.state.field_position
 	else:
 		player.position = _spawn.position
+	# Tells the game where we are; a new place also writes the autosave.
+	Game.enter_location(location_id, player.position)
 	_fit_camera_to_map()
 
 	encounter_system = EncounterSystem.new(encounters, Game.state)
@@ -46,6 +47,14 @@ func _ready() -> void:
 	cutscene_runner.cutscene_finished.connect(_on_cutscene_finished)
 	for trigger in find_children("*", "CutsceneTrigger", true, false):
 		trigger.player_entered.connect(play_cutscene)
+
+	# Back from a battle that a cutscene started: the scene goes on.
+	if Game.paused_cutscene != null:
+		var cutscene := Game.paused_cutscene
+		var next_step := Game.paused_cutscene_step + 1
+		Game.clear_paused_cutscene()
+		if cutscene_runner.resume(cutscene, next_step):
+			player.can_move = false
 
 
 func _unhandled_input(event: InputEvent) -> void:

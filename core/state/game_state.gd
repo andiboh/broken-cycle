@@ -80,6 +80,12 @@ func add_member(id: StringName) -> void:
 	party_changed.emit()
 
 
+# Everyone back to full HP.
+func heal_party() -> void:
+	for member in members:
+		member.current_hp = -1
+
+
 # Chooses who fights. Returns false (and changes nothing) if the list is
 # empty, too long, has duplicates or names someone not in the party.
 func set_active(ids: Array[StringName]) -> bool:

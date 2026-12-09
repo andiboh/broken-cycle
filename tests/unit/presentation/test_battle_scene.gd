@@ -57,3 +57,21 @@ func test_long_timeline_does_not_stretch_the_screen() -> void:
 	scene._on_timeline_changed(many)
 	var screen_width: float = ProjectSettings.get_setting("display/window/size/viewport_width")
 	assert_lte(scene.get_node("Margin").get_combined_minimum_size().x, screen_width)
+
+
+
+# --- Started from the game --------------------------------------------------
+
+func test_from_the_game_the_current_team_fights_with_its_hp() -> void:
+	var saved_state := Game.state
+	Game.state = GameState.new()
+	Game.state.add_member(&"nemo")
+	Game.state.find_member(&"nemo").current_hp = 33
+	Game.pending_battle = load("res://data/battles/test_encounter.tres")
+	var game_scene: Control = BattleSceneFile.instantiate()
+	add_child_autofree(game_scene)
+	var party: Array[Combatant] = game_scene.battle.alive_on_team(Combatant.Team.PARTY)
+	assert_eq(party.size(), 1, "Only Nemo is in the team.")
+	assert_eq(party[0].hp, 33)
+	Game.pending_battle = null
+	Game.state = saved_state

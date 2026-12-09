@@ -16,4 +16,5 @@ Everything here must be testable without graphics (see `tests/`).
 | `cutscene/` | `CutsceneRunner`: goes through the steps of a cutscene in order and handles its story flags. |
 | `dialogue/` | `DialogueRunner`: plays a dialogue line by line and sets its story flag at the end. |
 | `exploration/` | `EncounterSystem`: counts steps and decides when a random encounter starts (and which one). Repellents too. |
+| `state/battle_party.gd` | `BattleParty`: who fights (the current team when a battle file has no party) and HP that carry over between battles. |
 | `state/` | The playthrough: `GameState` (party, active team, story flags, location, play time), `SaveSystem` (JSON saves in `user://saves/`) and the `Game` autoload that holds the current state and moves between maps and battles. |

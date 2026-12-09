@@ -8,13 +8,23 @@ const FieldSceneFile := preload("res://presentation/exploration/test_field.tscn"
 var _saved_state: GameState
 
 
+var _saved_saves: SaveSystem
+
+
 func before_each() -> void:
 	_saved_state = Game.state
 	Game.state = GameState.new()
+	# Autosaves go to a test folder, never to the player's real saves.
+	_saved_saves = Game.saves
+	Game.saves = SaveSystem.new("user://test_saves")
+	Game.saves.delete_save(Game.AUTOSAVE_SLOT)
 
 
 func after_each() -> void:
 	Game.state = _saved_state
+	Game.clear_paused_cutscene()
+	Game.saves.delete_save(Game.AUTOSAVE_SLOT)
+	Game.saves = _saved_saves
 
 
 func _open_field() -> Node2D:
@@ -136,3 +146,60 @@ func test_a_missing_actor_is_skipped_not_stuck() -> void:
 	await wait_until(func(): return not field.cutscene_runner.is_running(), 1.0)
 	assert_false(field.cutscene_runner.is_running())
 	assert_true(field.player.can_move)
+
+
+
+# --- Battles inside cutscenes and healing -----------------------------------
+
+func test_after_the_battle_the_cutscene_goes_on() -> void:
+	# As if the ambush had started its battle (step 1) and we won it.
+	Game.paused_cutscene = load("res://data/cutscenes/test_ambush.tres")
+	Game.paused_cutscene_step = 1
+	var field := _open_field()
+	assert_true(field.cutscene_runner.is_running())
+	assert_eq(field.cutscene_runner.step_index, 2, "Goes on from the step after the battle.")
+	assert_true(field.dialogue_runner.is_running())
+	assert_false(field.player.can_move)
+	assert_null(Game.paused_cutscene, "Picked up only once.")
+	while field.dialogue_runner.is_running():
+		field.dialogue_runner.advance()
+	assert_true(Game.state.has_flag(&"seen_test_ambush"))
+	assert_true(field.player.can_move)
+
+
+func test_the_spring_heals_the_party() -> void:
+	Game.state.add_member(&"nemo")
+	Game.state.find_member(&"nemo").current_hp = 7
+	var field := _open_field()
+	field.play_cutscene(load("res://data/cutscenes/test_spring.tres"))
+	assert_eq(Game.state.find_member(&"nemo").current_hp, -1)
+
+
+
+# --- Automatic save -----------------------------------------------------------
+
+func test_entering_a_new_place_writes_the_autosave() -> void:
+	var field := _open_field()
+	assert_true(Game.saves.has_save(Game.AUTOSAVE_SLOT))
+	var saved := Game.saves.load_game(Game.AUTOSAVE_SLOT)
+	assert_eq(saved.location, &"test_field")
+	assert_eq(saved.field_position, field.player.position)
+
+
+func test_coming_back_to_the_same_place_does_not_save_again() -> void:
+	_open_field()
+	var before := FileAccess.get_file_as_string(Game.saves.slot_path(Game.AUTOSAVE_SLOT))
+	Game.state.set_flag(&"after_the_save")
+	_open_field()  # same place, as when coming back from a battle
+	var after := FileAccess.get_file_as_string(Game.saves.slot_path(Game.AUTOSAVE_SLOT))
+	assert_eq(after, before)
+
+
+# --- Retry only for story battles ---------------------------------------------
+
+func test_retry_only_for_battles_started_by_a_cutscene() -> void:
+	Game.pending_battle = load("res://data/battles/test_encounter.tres")
+	assert_false(Game.can_retry(), "Random encounter: back to the last save.")
+	Game.paused_cutscene = load("res://data/cutscenes/test_ambush.tres")
+	assert_true(Game.can_retry(), "Story battle: Retry is offered.")
+	Game.pending_battle = null

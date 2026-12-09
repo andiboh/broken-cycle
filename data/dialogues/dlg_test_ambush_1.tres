@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/dialogue_line.gd" id="1_8j14k"]
+[ext_resource type="Script" path="res://core/definitions/dialogue_data.gd" id="2_rfc33"]
+
+[sub_resource type="Resource" id="Resource_byrid"]
+script = ExtResource("1_8j14k")
+text_key = "DLG_TEST_AMBUSH_1"
+
+[resource]
+script = ExtResource("2_rfc33")
+id = &"dlg_test_ambush_1"
+lines = Array[ExtResource("1_8j14k")]([SubResource("Resource_byrid")])

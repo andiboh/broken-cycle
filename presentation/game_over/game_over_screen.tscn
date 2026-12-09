@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://presentation/game_over/game_over_screen.gd" id="1_y3ty2"]
+
+[node name="GameOverScreen" type="Control" unique_id=895421950]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_y3ty2")
+
+[node name="Background" type="ColorRect" parent="." unique_id=323020008]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.04, 0.02, 0.06, 1)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1461060080]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Column" type="VBoxContainer" parent="Center" unique_id=667897944]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Center/Column" unique_id=212630702]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.85, 0.2, 0.25, 1)
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="Center/Column" unique_id=1251471919]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="LoadButton" type="Button" parent="Center/Column" unique_id=1251471920]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 36)
+layout_mode = 2
+size_flags_horizontal = 4

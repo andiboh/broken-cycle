@@ -80,3 +80,20 @@ func test_step_finished_without_a_scene_does_nothing() -> void:
 	watch_signals(runner)
 	runner.step_finished()
 	assert_signal_not_emitted(runner, "cutscene_finished")
+
+
+func test_heal_steps_happen_by_themselves() -> void:
+	state.add_member(&"nemo")
+	state.find_member(&"nemo").current_hp = 5
+	runner.start(_cutscene([HealPartyStep.new(), _wait(1.0)]))
+	assert_eq(state.find_member(&"nemo").current_hp, -1)
+	assert_true(runner.current_step() is WaitStep)
+
+
+func test_resume_goes_on_from_the_given_step() -> void:
+	var cutscene := _cutscene([_wait(1.0), _wait(2.0), _wait(3.0)])
+	cutscene.blocked_by_flag = &"seen"
+	state.set_flag(&"seen")  # conditions are not checked again on resume
+	assert_true(runner.resume(cutscene, 2))
+	assert_eq(runner.step_index, 2)
+	assert_eq((runner.current_step() as WaitStep).seconds, 3.0)
