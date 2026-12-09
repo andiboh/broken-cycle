@@ -94,6 +94,9 @@ func _on_turn_started(actor: Combatant) -> void:
 		_enemy_turn_timer.start(enemy_turn_delay)
 
 
+# The timeline sits inside a clipping box (TimelineClip): if the names are too
+# long for the screen, the last ones are cut off instead of stretching the
+# whole layout sideways.
 func _on_timeline_changed(upcoming: Array[Combatant]) -> void:
 	_clear_children(_timeline_bar)
 	var title := Label.new()
