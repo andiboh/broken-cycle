@@ -19,6 +19,7 @@ config/features=PackedStringArray("4.7")
 
 ; Scripts Godot creates once at startup and keeps alive for the whole game.
 AssetRegistry="*res://assets/asset_registry.gd"
+Game="*res://core/state/game.gd"
 
 [display]
 

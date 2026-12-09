@@ -1,0 +1,107 @@
+# Tests for GameState: flags, party, and turning the state into data and back.
+extends GutTest
+
+var state: GameState
+
+
+func before_each() -> void:
+	state = GameState.new()
+
+
+# --- Flags ---------------------------------------------------------------
+
+func test_unknown_flag_returns_default() -> void:
+	assert_false(state.has_flag(&"met_bram"))
+	assert_eq(state.get_flag(&"met_bram"), false)
+	assert_eq(state.get_flag(&"village_phase", 0), 0)
+
+
+func test_set_flag_stores_and_announces() -> void:
+	watch_signals(state)
+	state.set_flag(&"met_bram")
+	state.set_flag(&"village_phase", 2)
+	assert_true(state.get_flag(&"met_bram"))
+	assert_eq(state.get_flag(&"village_phase"), 2)
+	assert_signal_emitted_with_parameters(state, "flag_changed", [&"village_phase", 2])
+
+
+# --- Party ---------------------------------------------------------------
+
+func test_new_members_fight_until_the_team_is_full() -> void:
+	for id in [&"nemo", &"bram", &"lin", &"fourth"]:
+		state.add_member(id)
+	assert_eq(state.members.size(), 4)
+	assert_eq(state.active_ids, [&"nemo", &"bram", &"lin"] as Array[StringName])
+
+
+func test_adding_the_same_member_twice_does_nothing() -> void:
+	state.add_member(&"bram")
+	state.add_member(&"bram")
+	assert_eq(state.members.size(), 1)
+
+
+func test_set_active_accepts_a_valid_team() -> void:
+	for id in [&"nemo", &"bram", &"lin", &"fourth"]:
+		state.add_member(id)
+	assert_true(state.set_active([&"fourth", &"nemo"] as Array[StringName]))
+	assert_eq(state.active_ids, [&"fourth", &"nemo"] as Array[StringName])
+
+
+func test_set_active_refuses_invalid_teams() -> void:
+	for id in [&"nemo", &"bram", &"lin", &"fourth"]:
+		state.add_member(id)
+	var before := state.active_ids.duplicate()
+	assert_false(state.set_active([] as Array[StringName]), "empty")
+	assert_false(state.set_active([&"nemo", &"bram", &"lin", &"fourth"] as Array[StringName]), "too many")
+	assert_false(state.set_active([&"nemo", &"stranger"] as Array[StringName]), "not in party")
+	assert_false(state.set_active([&"nemo", &"nemo"] as Array[StringName]), "duplicate")
+	assert_eq(state.active_ids, before)
+
+
+func test_new_game_follows_the_data_file() -> void:
+	var data := NewGameData.new()
+	data.starting_party = [&"nemo"]
+	data.starting_location = &"nameless_cave"
+	var fresh := GameState.from_new_game(data)
+	assert_eq(fresh.active_ids, [&"nemo"] as Array[StringName])
+	assert_eq(fresh.location, &"nameless_cave")
+
+
+func test_real_new_game_starts_with_nemo_alone() -> void:
+	var fresh := GameState.from_new_game(load("res://data/new_game.tres"))
+	assert_eq(fresh.active_ids, [&"nemo"] as Array[StringName])
+	assert_not_null(GameDatabase.load_from().get_character(&"nemo"))
+
+
+# --- To data and back ----------------------------------------------------
+
+func test_round_trip_keeps_everything() -> void:
+	state.add_member(&"nemo")
+	state.add_member(&"bram")
+	state.find_member(&"bram").level = 4
+	state.find_member(&"bram").experience = 120
+	state.find_member(&"bram").current_hp = 77
+	state.set_flag(&"met_bram")
+	state.set_flag(&"village_phase", 2)
+	state.location = &"village"
+	state.play_time_seconds = 61.5
+
+	# Through real JSON text, as on disk.
+	var text := JSON.stringify(state.to_dict())
+	var copy := GameState.from_dict(JSON.parse_string(text))
+
+	assert_eq(copy.active_ids, state.active_ids)
+	assert_eq(copy.find_member(&"bram").level, 4)
+	assert_eq(copy.find_member(&"bram").experience, 120)
+	assert_eq(copy.find_member(&"bram").current_hp, 77)
+	assert_true(copy.get_flag(&"met_bram"))
+	assert_eq(int(copy.get_flag(&"village_phase")), 2)
+	assert_eq(copy.location, &"village")
+	assert_almost_eq(copy.play_time_seconds, 61.5, 0.001)
+
+
+func test_missing_fields_get_defaults() -> void:
+	var copy := GameState.from_dict({})
+	assert_eq(copy.members.size(), 0)
+	assert_eq(copy.location, &"")
+	assert_eq(copy.play_time_seconds, 0.0)
