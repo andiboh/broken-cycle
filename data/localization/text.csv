@@ -26,3 +26,6 @@ DLG_TEST_TRAVELER_HELLO_1,Hello there. This is a test dialogue.,Salve. Questo è
 DLG_TEST_TRAVELER_HELLO_2,"Press the action key, or tap this box, to go on.","Premi il tasto azione, o tocca questo riquadro, per andare avanti."
 DLG_TEST_TRAVELER_HELLO_3,"When we finish, the story will remember we talked.","Quando finiamo, la storia ricorderà che abbiamo parlato."
 DLG_TEST_TRAVELER_AGAIN_1,We already talked. A story flag changed what I say.,Abbiamo già parlato. Un flag di storia ha cambiato quello che dico.
+DLG_TEST_SCENE_1,Wait! This is a test scene.,Aspetta! Questa è una scena di prova.
+DLG_TEST_SCENE_2,"I walked here by myself: nobody pressed a key.","Sono arrivato qui da solo: nessuno ha premuto un tasto."
+DLG_TEST_SCENE_3,"Now I go back. This scene will not play again.","Ora torno al mio posto. Questa scena non ripartirà."

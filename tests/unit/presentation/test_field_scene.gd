@@ -86,3 +86,53 @@ func test_second_talk_uses_the_other_dialogue() -> void:
 	assert_eq(traveler.get_dialogue(Game.state).id, &"test_traveler_hello")
 	Game.state.set_flag(&"talked_to_test_traveler")
 	assert_eq(traveler.get_dialogue(Game.state).id, &"test_traveler_again")
+
+
+# --- Cutscenes --------------------------------------------------------------
+
+const TestScene := preload("res://data/cutscenes/test_traveler_runs_up.tres")
+
+
+func test_the_test_scene_plays_once_and_puts_everything_back() -> void:
+	var field := _open_field()
+	var traveler: FieldNpc = field.get_node("Traveler")
+	var start := traveler.position
+	field.play_cutscene(TestScene)
+	assert_true(field.cutscene_runner.is_running())
+	assert_false(field.player.can_move, "No walking during a scene.")
+
+	# Wait, walk... until the dialogue opens.
+	await wait_until(func(): return field.dialogue_runner.is_running(), 5.0)
+	assert_ne(traveler.position, start, "The traveler walked by himself.")
+	while field.dialogue_runner.is_running():
+		field.dialogue_runner.advance()
+	assert_false(field.player.can_move, "The scene is not over after the dialogue.")
+
+	await wait_until(func(): return not field.cutscene_runner.is_running(), 5.0)
+	assert_true(field.player.can_move)
+	assert_almost_eq(traveler.position, start, Vector2(0.01, 0.01))
+	assert_true(Game.state.has_flag(&"seen_test_scene"))
+	field.play_cutscene(TestScene)
+	assert_false(field.cutscene_runner.is_running(), "It plays only once.")
+
+
+func test_director_finds_actors_by_id() -> void:
+	var field := _open_field()
+	var director: CutsceneDirector = field.get_node("%CutsceneDirector")
+	assert_eq(director.find_actor(&"nemo"), field.player)
+	assert_eq(director.find_actor(&"traveler"), field.get_node("Traveler"))
+	assert_null(director.find_actor(&"nobody"))
+
+
+func test_a_missing_actor_is_skipped_not_stuck() -> void:
+	var field := _open_field()
+	var move := MoveStep.new()
+	move.actor_id = &"nobody"
+	move.offset = Vector2(16, 0)
+	var scene := CutsceneData.new()
+	var steps: Array[CutsceneStep] = [move]
+	scene.steps = steps
+	field.play_cutscene(scene)
+	await wait_until(func(): return not field.cutscene_runner.is_running(), 1.0)
+	assert_false(field.cutscene_runner.is_running())
+	assert_true(field.player.can_move)

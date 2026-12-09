@@ -2,8 +2,9 @@
 #
 # The map only does presentation work: it moves the player and shows the
 # place. Deciding WHEN a fight happens is the job of EncounterSystem (logic),
-# the order of dialogue lines is the job of DialogueRunner (logic), and
-# changing scene is the job of the Game autoload.
+# the order of dialogue lines and cutscene steps is the job of
+# DialogueRunner and CutsceneRunner (logic), and changing scene is the job
+# of the Game autoload.
 extends Node2D
 
 # Logical id of this place, saved in GameState.location.
@@ -12,6 +13,7 @@ extends Node2D
 
 var encounter_system: EncounterSystem
 var dialogue_runner: DialogueRunner
+var cutscene_runner: CutsceneRunner
 
 @onready var player: FieldPlayer = %Player
 @onready var _ground: TileMapLayer = %Ground
@@ -19,6 +21,7 @@ var dialogue_runner: DialogueRunner
 @onready var _camera: Camera2D = %Camera
 @onready var _hint_label: Label = %HintLabel
 @onready var _dialogue_box: DialogueBox = %DialogueBox
+@onready var _director: CutsceneDirector = %CutsceneDirector
 
 
 func _ready() -> void:
@@ -38,9 +41,15 @@ func _ready() -> void:
 	_dialogue_box.attach(dialogue_runner)
 	dialogue_runner.dialogue_finished.connect(_on_dialogue_finished)
 
+	cutscene_runner = CutsceneRunner.new(Game.state)
+	_director.setup(cutscene_runner, dialogue_runner, self)
+	cutscene_runner.cutscene_finished.connect(_on_cutscene_finished)
+	for trigger in find_children("*", "CutsceneTrigger", true, false):
+		trigger.player_entered.connect(play_cutscene)
+
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed(&"interact") or dialogue_runner.is_running():
+	if not event.is_action_pressed(&"interact") or _is_busy():
 		return
 	var npc := _npc_in_reach()
 	if npc != null:
@@ -54,8 +63,23 @@ func talk_to(npc: FieldNpc) -> void:
 		player.can_move = false
 
 
+# Plays a cutscene (if its story conditions allow it) and stops the player.
+func play_cutscene(cutscene: CutsceneData) -> void:
+	if not _is_busy() and cutscene_runner.start(cutscene):
+		player.can_move = false
+
+
 func _on_dialogue_finished(_dialogue: DialogueData) -> void:
+	# A dialogue inside a cutscene: the scene is not over yet.
+	player.can_move = not cutscene_runner.is_running()
+
+
+func _on_cutscene_finished(_cutscene: CutsceneData) -> void:
 	player.can_move = true
+
+
+func _is_busy() -> bool:
+	return dialogue_runner.is_running() or cutscene_runner.is_running()
 
 
 func _npc_in_reach() -> FieldNpc:

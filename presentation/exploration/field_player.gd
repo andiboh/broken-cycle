@@ -14,6 +14,8 @@ signal stepped
 # One "step" = one tile (16 px), the same unit the encounter tables use.
 const STEP_LENGTH := 16.0
 
+# Cutscenes find characters by this id (see CutsceneDirector).
+@export var actor_id: StringName = &"nemo"
 @export var speed: float = 80.0
 var can_move: bool = true
 
