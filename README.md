@@ -71,7 +71,8 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 - [x] Battle logic, testable without graphics (turn timeline, damage, guard and Stagger, scripted defeats)
 - [x] First playable battle screen (placeholder graphics)
 - [ ] Battle presentation with pixel art, effects and the full mechanics
-- [ ] Exploration, dialogue and save system
+- [x] Game state and save system (party, story flags, JSON saves)
+- [ ] Exploration and dialogue
 - [ ] *Chapter I – The Nameless* playable demo
 
 ---

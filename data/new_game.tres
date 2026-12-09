@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="NewGameData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/new_game_data.gd" id="1_6eqvl"]
+
+[resource]
+script = ExtResource("1_6eqvl")
+starting_party = Array[StringName]([&"nemo"])
+starting_location = &"nameless_cave"
