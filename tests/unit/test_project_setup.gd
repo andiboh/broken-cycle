@@ -12,3 +12,11 @@ func test_main_folders_exist() -> void:
 	# presentation live in separate folders. Losing one is a real mistake.
 	for folder in ["res://core", "res://data", "res://presentation", "res://assets", "res://tests"]:
 		assert_true(DirAccess.dir_exists_absolute(folder), "Missing folder: %s" % folder)
+
+
+# Code reads game actions, never keys: keyboard, controller and touch all
+# feed the same actions (the game is also played on phones and tablets).
+func test_movement_actions_exist() -> void:
+	for action in [&"move_left", &"move_right", &"move_up", &"move_down"]:
+		assert_true(InputMap.has_action(action), "Missing action %s" % action)
+		assert_gt(InputMap.action_get_events(action).size(), 0)

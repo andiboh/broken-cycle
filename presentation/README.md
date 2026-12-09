@@ -4,14 +4,23 @@ Everything the player sees and hears: scenes, UI, animations, effects.
 
 Presentation listens to signals from `core/` and shows what happened.
 It never decides game rules. Replacing the whole art style should only
-touch this folder, `assets/` and the asset registry.
+touch this folder, `assets/` and the asset registry, and the test map uses two simple tiles (grass, rock).
+
+Controls always use input actions (`move_left`, ...), never specific keys,
+because the game will also be played on phones and tablets.
 
 ## Contents
 
 | Path | What it is |
 |---|---|
-| `battle/battle_scene.tscn` | The battle screen (the scene that starts when you press Play). Plays the battle set in its `setup` property. |
+| `battle/battle_scene.tscn` | The battle screen. Plays the battle started from a map (`Game.pending_battle`) or, run on its own, the one in its `setup` property. |
 | `battle/battler_view.tscn` | One fighter on screen: sprite, name, HP and guard bars, STAGGERED. |
+| `exploration/test_field.tscn` | A test map (the scene that starts when you press Play): tile ground with rocks, the player, a camera, random encounters. |
+| `exploration/field_scene.gd` | Script for any walkable map: places the player, limits the camera, counts steps for encounters. |
+| `exploration/field_player.tscn` | The character you walk with: free movement through the `move_*` input actions, one step every 16 px. |
 
 Graphics are placeholders for now: every sprite is the magenta square from
-the asset registry.
+the asset registry, and the test map uses two simple tiles (grass, rock).
+
+Controls always use input actions (`move_left`, ...), never specific keys,
+because the game will also be played on phones and tablets.

@@ -13,4 +13,5 @@ Everything here must be testable without graphics (see `tests/`).
 | `definitions/` | Resource classes for game data (characters, enemies, skills, battle setups). |
 | `game_database.gd` | Loads all data in `res://data/` and finds it by id. |
 | `battle/` | The battle rules: `Battle`, `Combatant`, `TurnTimeline`, `BattleRules`, `EnemyAI`. |
-| `state/` | The playthrough: `GameState` (party, active team, story flags, location, play time), `SaveSystem` (JSON saves in `user://saves/`) and the `Game` autoload that holds the current state. |
+| `exploration/` | `EncounterSystem`: counts steps and decides when a random encounter starts (and which one). Repellents too. |
+| `state/` | The playthrough: `GameState` (party, active team, story flags, location, play time), `SaveSystem` (JSON saves in `user://saves/`) and the `Game` autoload that holds the current state and moves between maps and battles. |

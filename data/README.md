@@ -15,6 +15,7 @@ Text shown to the player lives in localization files, not in scripts.
 | `enemies/` | Enemy types | `EnemyData` |
 | `skills/` | Attacks, spells, techniques | `SkillData` |
 | `localization/` | `text.csv`: every visible text, one column per language | - |
+| `encounters/` | Random encounter tables: which battles an area can start and how many steps apart | `EncounterTable` |
 
 Every file has a unique `id`. `GameDatabase` (in `core/`) loads all of them
 and finds them by id. The numbers in the current files are placeholders.

@@ -25,6 +25,10 @@ var active_ids: Array[StringName] = []
 # Logical id of the current place, for example &"nameless_cave".
 var location: StringName = &""
 var play_time_seconds: float = 0.0
+# Where the player stands on the current map, so returning from a battle
+# (or loading a save) puts them back in the same spot.
+var field_position: Vector2 = Vector2.ZERO
+var has_field_position: bool = false
 # Steps left before a repellent wears off (0 = no repellent active).
 var repel_steps_left: int = 0
 
@@ -112,6 +116,7 @@ func to_dict() -> Dictionary:
 		"location": String(location),
 		"play_time_seconds": play_time_seconds,
 		"repel_steps_left": repel_steps_left,
+		"field_position": {"x": field_position.x, "y": field_position.y} if has_field_position else null,
 	}
 
 
@@ -129,4 +134,8 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.location = StringName(data.get("location", ""))
 	state.play_time_seconds = float(data.get("play_time_seconds", 0.0))
 	state.repel_steps_left = int(data.get("repel_steps_left", 0))
+	var position_data: Variant = data.get("field_position")
+	if position_data is Dictionary:
+		state.field_position = Vector2(float(position_data.get("x", 0.0)), float(position_data.get("y", 0.0)))
+		state.has_field_position = true
 	return state
