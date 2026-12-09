@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://presentation/exploration/field_player.gd" id="1_4a1id"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8gowa"]
+size = Vector2(10, 6)
+
+[node name="FieldPlayer" type="CharacterBody2D" unique_id=1436769608]
+motion_mode = 1
+script = ExtResource("1_4a1id")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=118618054]
+unique_name_in_owner = true
+offset = Vector2(0, -4)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1801450289]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_8gowa")

@@ -100,6 +100,19 @@ func test_round_trip_keeps_everything() -> void:
 	assert_almost_eq(copy.play_time_seconds, 61.5, 0.001)
 
 
+func test_round_trip_keeps_the_field_position() -> void:
+	state.field_position = Vector2(120, 88)
+	state.has_field_position = true
+	var copy := GameState.from_dict(JSON.parse_string(JSON.stringify(state.to_dict())))
+	assert_true(copy.has_field_position)
+	assert_eq(copy.field_position, Vector2(120, 88))
+
+
+func test_no_field_position_stays_empty() -> void:
+	var copy := GameState.from_dict(JSON.parse_string(JSON.stringify(state.to_dict())))
+	assert_false(copy.has_field_position)
+
+
 func test_missing_fields_get_defaults() -> void:
 	var copy := GameState.from_dict({})
 	assert_eq(copy.members.size(), 0)

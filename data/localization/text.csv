@@ -19,3 +19,5 @@ LOG_DAMAGE,%s takes %d damage.,%s subisce %d danni.
 LOG_STAGGERED,%s is STAGGERED!,%s è STAGGERED!
 LOG_RECOVERED,%s recovers its guard.,%s recupera la guardia.
 LOG_DEFEATED,%s falls.,%s cade.
+UI_CONTINUE,Continue,Continua
+UI_MOVE_HINT,Move: arrows / WASD / stick,Muoviti: frecce / WASD / levetta

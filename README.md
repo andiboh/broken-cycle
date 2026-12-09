@@ -2,7 +2,7 @@
 
 *A 2D turn-based JRPG inspired by the classic Final Fantasy games and The Legend of Dragoon.*
 
-> **Status:** early development. The story and the core design are planned; the technical foundations are being built now. There is nothing playable yet.
+> **Status:** early development. The story and the core design are planned and the foundations are in place: a test map to walk on, random encounters and a playable test battle, all with placeholder graphics.
 
 ---
 
@@ -40,6 +40,7 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 ## Built with
 
 - [Godot 4](https://godotengine.org/) and GDScript
+- Made for PC, also meant to be played in a phone or tablet browser: controls always go through Godot input actions (keyboard, controller, later touch)
 - Game logic kept fully separate from graphics, so that the battle system and the rules can be tested without any visuals and the art can be upgraded later without touching the logic
 - Game data (characters, enemies, skills, items) stored in data files, not in code
 - [GUT](https://github.com/bitwes/Gut) for automated tests
@@ -48,7 +49,7 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 
 1. Download [Godot 4.7](https://godotengine.org/download) (standard version, not .NET). No installation needed: it is a single program.
 2. Open Godot, choose **Import**, and select the `project.godot` file in this repository.
-3. Press **Play** (F5) to try the test battle: Nemo, Bram and Lin against two corrupted beasts. Graphics are placeholders.
+3. Press **Play** (F5) to walk around a test field (arrow keys, WASD or a controller). After some steps a random encounter starts a battle; win it and **Continue** to get back to the same spot. Graphics are placeholders.
 4. To run the tests, open the **GUT** panel at the bottom of the editor and press **Run All**.
 
 ## Project structure
@@ -72,7 +73,8 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 - [x] First playable battle screen (placeholder graphics)
 - [ ] Battle presentation with pixel art, effects and the full mechanics
 - [x] Game state and save system (party, story flags, JSON saves)
-- [ ] Exploration and dialogue
+- [x] Exploration: free movement on tile maps, random encounters by distance walked
+- [ ] Dialogue and cutscenes
 - [ ] *Chapter I – The Nameless* playable demo
 
 ---

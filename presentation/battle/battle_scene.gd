@@ -28,12 +28,18 @@ var _chosen_skill: SkillData
 @onready var _result_panel: Control = %ResultPanel
 @onready var _result_label: Label = %ResultLabel
 @onready var _restart_button: Button = %RestartButton
+@onready var _continue_button: Button = %ContinueButton
 @onready var _enemy_turn_timer: Timer = %EnemyTurnTimer
 
 
 func _ready() -> void:
+	# A battle started from a map wins over the one set in the Inspector.
+	if Game.pending_battle != null:
+		setup = Game.pending_battle
 	_restart_button.text = tr("UI_RESTART")
 	_restart_button.pressed.connect(start_battle)
+	_continue_button.text = tr("UI_CONTINUE")
+	_continue_button.pressed.connect(Game.finish_battle)
 	_enemy_turn_timer.timeout.connect(play_enemy_turn)
 	start_battle()
 
@@ -152,6 +158,9 @@ func _on_battle_ended(result: Battle.Result) -> void:
 		Battle.Result.SCRIPTED_END:
 			# In the real game a story scene starts here instead.
 			_result_label.text = tr("UI_SCRIPTED_END")
+	# "Continue" goes back to the map. After a defeat there is no going on
+	# (what a real defeat does is still to be decided): only Restart.
+	_continue_button.visible = Game.pending_battle != null and result != Battle.Result.DEFEAT
 	_result_panel.show()
 
 
