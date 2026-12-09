@@ -1,0 +1,16 @@
+# Describes one battle before it starts: who fights, and how it may end.
+# Encounters will be saved as data files of this type.
+class_name BattleSetup
+extends Resource
+
+@export var party: Array[CharacterData] = []
+@export var enemies: Array[EnemyData] = []
+
+# Story battles that the player must lose (for example against Vesh at the
+# end of the demo). There is no game over: the battle simply ends with
+# Result.SCRIPTED_END once only the survivors are left standing, and the
+# story scene starts.
+@export var is_scripted_defeat: bool = false
+# Party members who can never drop below 1 HP in a scripted defeat.
+# (Enemies in a scripted defeat can never fall either.)
+@export var survivor_ids: Array[StringName] = []

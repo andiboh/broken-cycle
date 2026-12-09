@@ -67,7 +67,7 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 - [x] Project skeleton and test setup
 - [x] Asset registry
 - [x] Data format (characters, enemies, skills, localization)
-- [ ] Battle logic, testable without graphics
+- [x] Battle logic, testable without graphics (turn timeline, damage, guard and Stagger, scripted defeats)
 - [ ] Battle presentation
 - [ ] Exploration, dialogue and save system
 - [ ] *Chapter I – The Nameless* playable demo
