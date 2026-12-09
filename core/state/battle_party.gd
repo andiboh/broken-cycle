@@ -36,8 +36,8 @@ static func apply_hp(battle: Battle, state: GameState) -> void:
 
 
 # After a win: remember each member's HP.
-# PROVISIONAL RULE (to decide with Andrea): a member knocked out (0 HP)
-# gets back up with 1 HP after the battle.
+# Rule (decided with Andrea, 10 Dec 2026): a member knocked out (0 HP)
+# gets back up with 1 HP after a won battle.
 static func store_hp(battle: Battle, state: GameState) -> void:
 	for combatant in battle.combatants:
 		if combatant.team != Combatant.Team.PARTY:
