@@ -44,3 +44,16 @@ func test_restart_begins_a_fresh_battle() -> void:
 	assert_false(scene.get_node("%ResultPanel").visible)
 	var views := scene.find_children("*", "BattlerView", true, false)
 	assert_eq(views.size(), scene.battle.combatants.size())
+
+
+func test_long_timeline_does_not_stretch_the_screen() -> void:
+	# Regression: long names (e.g. "Bestia corrotta 1" in Italian) used to
+	# make the timeline wider than the screen and push everything sideways.
+	var beast: Combatant = scene.battle.find(&"corrupted_beast_1")
+	var many: Array[Combatant] = []
+	for i in 12:
+		many.append(beast)
+	scene._names[beast] = "A very very long enemy name"
+	scene._on_timeline_changed(many)
+	var screen_width: float = ProjectSettings.get_setting("display/window/size/viewport_width")
+	assert_lte(scene.get_node("Margin").get_combined_minimum_size().x, screen_width)
