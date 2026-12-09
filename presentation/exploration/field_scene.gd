@@ -47,6 +47,14 @@ func _ready() -> void:
 	for trigger in find_children("*", "CutsceneTrigger", true, false):
 		trigger.player_entered.connect(play_cutscene)
 
+	# Back from a battle that a cutscene started: the scene goes on.
+	if Game.paused_cutscene != null:
+		var cutscene := Game.paused_cutscene
+		var next_step := Game.paused_cutscene_step + 1
+		Game.clear_paused_cutscene()
+		if cutscene_runner.resume(cutscene, next_step):
+			player.can_move = false
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed(&"interact") or _is_busy():

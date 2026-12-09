@@ -33,13 +33,14 @@ var _chosen_skill: SkillData
 
 
 func _ready() -> void:
-	# A battle started from a map wins over the one set in the Inspector.
-	if Game.pending_battle != null:
-		setup = Game.pending_battle
+	# A battle started from the game wins over the one set in the Inspector.
+	# An empty party in the file means "the current team" (see BattleParty).
+	if _is_from_game():
+		setup = BattleParty.prepare(Game.pending_battle, Game.state, Game.database)
 	_restart_button.text = tr("UI_RESTART")
 	_restart_button.pressed.connect(start_battle)
 	_continue_button.text = tr("UI_CONTINUE")
-	_continue_button.pressed.connect(Game.finish_battle)
+	_continue_button.pressed.connect(func(): Game.finish_battle(battle))
 	_enemy_turn_timer.timeout.connect(play_enemy_turn)
 	start_battle()
 
@@ -63,6 +64,9 @@ func start_battle() -> void:
 	battle.combatant_defeated.connect(_on_combatant_defeated)
 	battle.battle_ended.connect(_on_battle_ended)
 
+	# Wounds from earlier fights carry over.
+	if _is_from_game():
+		BattleParty.apply_hp(battle, Game.state)
 	for combatant in battle.combatants:
 		_add_view(combatant)
 	battle.start()
@@ -156,12 +160,16 @@ func _on_battle_ended(result: Battle.Result) -> void:
 		Battle.Result.DEFEAT:
 			_result_label.text = tr("UI_DEFEAT")
 		Battle.Result.SCRIPTED_END:
-			# In the real game a story scene starts here instead.
 			_result_label.text = tr("UI_SCRIPTED_END")
-	# "Continue" goes back to the map. After a defeat there is no going on
-	# (what a real defeat does is still to be decided): only Restart.
-	_continue_button.visible = Game.pending_battle != null and result != Battle.Result.DEFEAT
+	# In the game, Continue goes on (map, story, or Game Over after a defeat).
+	# Run on its own (F6, for testing), only Restart is offered.
+	_continue_button.visible = _is_from_game()
+	_restart_button.visible = not _is_from_game()
 	_result_panel.show()
+
+
+func _is_from_game() -> bool:
+	return Game.pending_battle != null
 
 
 # --- Helpers -------------------------------------------------------------

@@ -29,3 +29,8 @@ DLG_TEST_TRAVELER_AGAIN_1,We already talked. A story flag changed what I say.,Ab
 DLG_TEST_SCENE_1,Wait! This is a test scene.,Aspetta! Questa è una scena di prova.
 DLG_TEST_SCENE_2,"I walked here by myself: nobody pressed a key.","Sono arrivato qui da solo: nessuno ha premuto un tasto."
 DLG_TEST_SCENE_3,"Now I go back. This scene will not play again.","Ora torno al mio posto. Questa scena non ripartirà."
+UI_GAME_OVER,GAME OVER,GAME OVER
+UI_RETRY,Retry,Riprova
+DLG_TEST_AMBUSH_1,Something moves in the tall grass...,Qualcosa si muove nell'erba alta...
+DLG_TEST_AMBUSH_2,"The beast is gone. This scene went on after the battle.","La bestia è sparita. Questa scena è andata avanti dopo la battaglia."
+DLG_TEST_SPRING_1,The cold water of the spring heals every wound.,L'acqua fredda della sorgente guarisce ogni ferita.

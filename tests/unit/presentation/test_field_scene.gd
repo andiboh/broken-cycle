@@ -15,6 +15,7 @@ func before_each() -> void:
 
 func after_each() -> void:
 	Game.state = _saved_state
+	Game.clear_paused_cutscene()
 
 
 func _open_field() -> Node2D:
@@ -136,3 +137,30 @@ func test_a_missing_actor_is_skipped_not_stuck() -> void:
 	await wait_until(func(): return not field.cutscene_runner.is_running(), 1.0)
 	assert_false(field.cutscene_runner.is_running())
 	assert_true(field.player.can_move)
+
+
+
+# --- Battles inside cutscenes and healing -----------------------------------
+
+func test_after_the_battle_the_cutscene_goes_on() -> void:
+	# As if the ambush had started its battle (step 1) and we won it.
+	Game.paused_cutscene = load("res://data/cutscenes/test_ambush.tres")
+	Game.paused_cutscene_step = 1
+	var field := _open_field()
+	assert_true(field.cutscene_runner.is_running())
+	assert_eq(field.cutscene_runner.step_index, 2, "Goes on from the step after the battle.")
+	assert_true(field.dialogue_runner.is_running())
+	assert_false(field.player.can_move)
+	assert_null(Game.paused_cutscene, "Picked up only once.")
+	while field.dialogue_runner.is_running():
+		field.dialogue_runner.advance()
+	assert_true(Game.state.has_flag(&"seen_test_ambush"))
+	assert_true(field.player.can_move)
+
+
+func test_the_spring_heals_the_party() -> void:
+	Game.state.add_member(&"nemo")
+	Game.state.find_member(&"nemo").current_hp = 7
+	var field := _open_field()
+	field.play_cutscene(load("res://data/cutscenes/test_spring.tres"))
+	assert_eq(Game.state.find_member(&"nemo").current_hp, -1)

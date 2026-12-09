@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BattleSetup" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/enemy_data.gd" id="1_b4i36"]
+[ext_resource type="Resource" path="res://data/enemies/corrupted_beast.tres" id="2_hgjti"]
+[ext_resource type="Script" path="res://core/definitions/character_data.gd" id="3_u0gss"]
+[ext_resource type="Script" path="res://core/definitions/battle_setup.gd" id="4_h8a48"]
+
+[resource]
+script = ExtResource("4_h8a48")
+enemies = Array[ExtResource("1_b4i36")]([ExtResource("2_hgjti")])

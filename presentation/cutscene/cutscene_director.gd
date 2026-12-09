@@ -4,6 +4,8 @@
 #   MoveStep     -> slides a character with a Tween
 #   WaitStep     -> waits with a timer
 #   DialogueStep -> opens the dialogue and waits until it is closed
+#   BattleStep   -> asks Game to start the battle; the map is left, and the
+#                   cutscene goes on when the map is rebuilt after the fight
 #
 # Characters are found by their `actor_id` among the children of
 # `actors_root` (the map), so the data never needs node paths.
@@ -37,6 +39,10 @@ func _on_step_started(step: CutsceneStep) -> void:
 		_move(step)
 	elif step is WaitStep:
 		get_tree().create_timer(step.seconds).timeout.connect(_step_done)
+	elif step is BattleStep:
+		# No step_finished() here: the runner is left with this map, and the
+		# map resumes the cutscene from the NEXT step after the battle.
+		Game.start_battle(step.battle, runner.cutscene, runner.step_index)
 	elif step is DialogueStep:
 		_waiting_for_dialogue = true
 		if not dialogue_runner.start(step.dialogue):

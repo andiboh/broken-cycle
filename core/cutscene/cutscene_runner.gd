@@ -3,8 +3,8 @@
 # It decides only the ORDER of the steps and the story flags. Doing a step
 # on screen (walking, waiting, showing a dialogue) is the job of the
 # presentation: it listens to `step_started` and calls step_finished()
-# when that step is over. Flag steps need no screen, so the runner does
-# them itself and goes on.
+# when that step is over. Flag and heal steps need no screen, so the runner
+# does them itself and goes on.
 class_name CutsceneRunner
 extends RefCounted
 
@@ -44,6 +44,18 @@ func start(new_cutscene: CutsceneData) -> bool:
 	return true
 
 
+# Picks a cutscene up again from a given step, without checking its story
+# conditions (it had already started). Used after a battle inside a
+# cutscene: the map is rebuilt, and the scene must go on where it was.
+func resume(paused_cutscene: CutsceneData, from_step: int) -> bool:
+	if is_running() or paused_cutscene == null:
+		return false
+	cutscene = paused_cutscene
+	step_index = from_step - 1
+	_next_step()
+	return true
+
+
 # The presentation calls this when the current step is done.
 func step_finished() -> void:
 	if is_running():
@@ -56,6 +68,10 @@ func _next_step() -> void:
 		var step := cutscene.steps[step_index]
 		if step is SetFlagStep:
 			_state.set_flag(step.flag)
+			step_index += 1
+			continue
+		if step is HealPartyStep:
+			_state.heal_party()
 			step_index += 1
 			continue
 		step_started.emit(step)
