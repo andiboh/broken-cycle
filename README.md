@@ -76,7 +76,7 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 - [x] Exploration: free movement on tile maps, random encounters by distance walked
 - [x] Dialogue: text box with name and portrait, dialogues as data, story flags
 - [x] Cutscenes: steps as data (walk, wait, talk, set a flag), play-once scenes
-- [x] Battles in the story: battles started by cutscenes, HP that carry over, Game Over with Retry
+- [x] Battles in the story: battles started by cutscenes, HP that carry over, Game Over (random encounters: back to the last save; story battles and bosses: Retry too), autosave when entering a new place
 - [ ] *Chapter I – The Nameless* playable demo
 
 ---

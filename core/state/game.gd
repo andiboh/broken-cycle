@@ -17,7 +17,15 @@ const LOCATION_SCENES: Dictionary[StringName, String] = {
 }
 
 var state: GameState
+# Slot 0 is the automatic save, written when entering a new place.
+const AUTOSAVE_SLOT := 0
+
 var saves := SaveSystem.new()
+# The slot written most recently (by hand or automatically): Game Over's
+# "Load last save" uses it.
+var last_save_slot: int = AUTOSAVE_SLOT
+# Tests turn this off, so they never write real save files.
+var autosave_enabled: bool = true
 # The battle to play when the battle scene opens. Null when no battle was
 # started from a map (for example when you run the battle scene by itself).
 var pending_battle: BattleSetup
@@ -43,7 +51,22 @@ func new_game() -> void:
 
 
 func save(slot: int) -> bool:
-	return saves.save_game(state, slot)
+	var saved := saves.save_game(state, slot)
+	if saved:
+		last_save_slot = slot
+	return saved
+
+
+# Every map calls this when it opens. Entering a DIFFERENT place than the
+# current one writes the automatic save (a safety net for players who
+# forget to save). Coming back from a battle to the same map does not.
+func enter_location(location_id: StringName, player_position: Vector2) -> void:
+	var is_new_place := location_id != state.location or not saves.has_save(AUTOSAVE_SLOT)
+	state.location = location_id
+	if is_new_place and autosave_enabled:
+		state.field_position = player_position
+		state.has_field_position = true
+		save(AUTOSAVE_SLOT)
 
 
 # --- Moving between scenes ------------------------------------------------
@@ -55,6 +78,26 @@ func start_battle(battle: BattleSetup, cutscene: CutsceneData = null, step: int 
 	paused_cutscene = cutscene
 	paused_cutscene_step = step
 	get_tree().change_scene_to_file.call_deferred(BATTLE_SCENE)
+
+
+# Retry on Game Over only for story battles (started by a cutscene, which
+# is how bosses start too). Random encounters send you back to the last
+# save, so exploring keeps its weight. (Decided with Andrea, 10 Dec 2026.)
+func can_retry() -> bool:
+	return pending_battle != null and paused_cutscene != null
+
+
+# From the Game Over screen: back to the last save (manual or automatic).
+func load_last_save() -> void:
+	pending_battle = null
+	clear_paused_cutscene()
+	if not load_slot(last_save_slot):
+		# No save at all (should not happen thanks to the autosave):
+		# start over.
+		new_game()
+		get_tree().change_scene_to_file.call_deferred(ProjectSettings.get_setting("application/run/main_scene"))
+		return
+	go_to_location(state.location)
 
 
 # The battle screen calls this when the player presses Continue.

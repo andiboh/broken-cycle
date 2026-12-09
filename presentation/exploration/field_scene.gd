@@ -26,12 +26,13 @@ var cutscene_runner: CutsceneRunner
 
 func _ready() -> void:
 	_hint_label.text = tr("UI_MOVE_HINT")
-	Game.state.location = location_id
-	# Coming back from a battle: stand where the fight started.
+	# Coming back from a battle (or a loaded save): stand where you were.
 	if Game.state.has_field_position:
 		player.position = Game.state.field_position
 	else:
 		player.position = _spawn.position
+	# Tells the game where we are; a new place also writes the autosave.
+	Game.enter_location(location_id, player.position)
 	_fit_camera_to_map()
 
 	encounter_system = EncounterSystem.new(encounters, Game.state)

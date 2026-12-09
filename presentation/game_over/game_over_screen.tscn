@@ -22,7 +22,7 @@ anchor_bottom = 1.0
 
 [node name="Column" type="VBoxContainer" parent="Center" unique_id=667897944]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 12
 
 [node name="TitleLabel" type="Label" parent="Center/Column" unique_id=212630702]
 unique_name_in_owner = true
@@ -33,6 +33,12 @@ horizontal_alignment = 1
 
 [node name="RetryButton" type="Button" parent="Center/Column" unique_id=1251471919]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(140, 36)
+custom_minimum_size = Vector2(200, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="LoadButton" type="Button" parent="Center/Column" unique_id=1251471920]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 36)
 layout_mode = 2
 size_flags_horizontal = 4

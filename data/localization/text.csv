@@ -34,3 +34,4 @@ UI_RETRY,Retry,Riprova
 DLG_TEST_AMBUSH_1,Something moves in the tall grass...,Qualcosa si muove nell'erba alta...
 DLG_TEST_AMBUSH_2,"The beast is gone. This scene went on after the battle.","La bestia è sparita. Questa scena è andata avanti dopo la battaglia."
 DLG_TEST_SPRING_1,The cold water of the spring heals every wound.,L'acqua fredda della sorgente guarisce ogni ferita.
+UI_LOAD_LAST_SAVE,Load last save,Carica ultimo salvataggio
