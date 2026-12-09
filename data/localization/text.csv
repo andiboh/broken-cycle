@@ -20,4 +20,9 @@ LOG_STAGGERED,%s is STAGGERED!,%s è STAGGERED!
 LOG_RECOVERED,%s recovers its guard.,%s recupera la guardia.
 LOG_DEFEATED,%s falls.,%s cade.
 UI_CONTINUE,Continue,Continua
-UI_MOVE_HINT,Move: arrows / WASD / stick,Muoviti: frecce / WASD / levetta
+UI_MOVE_HINT,Move: arrows / WASD / stick  ·  Talk: Enter / Space / A,Muoviti: frecce / WASD / levetta  ·  Parla: Invio / Spazio / A
+NPC_TRAVELER_NAME,Traveler,Viandante
+DLG_TEST_TRAVELER_HELLO_1,Hello there. This is a test dialogue.,Salve. Questo è un dialogo di prova.
+DLG_TEST_TRAVELER_HELLO_2,"Press the action key, or tap this box, to go on.","Premi il tasto azione, o tocca questo riquadro, per andare avanti."
+DLG_TEST_TRAVELER_HELLO_3,"When we finish, the story will remember we talked.","Quando finiamo, la storia ricorderà che abbiamo parlato."
+DLG_TEST_TRAVELER_AGAIN_1,We already talked. A story flag changed what I say.,Abbiamo già parlato. Un flag di storia ha cambiato quello che dico.

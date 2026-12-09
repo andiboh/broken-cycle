@@ -4,7 +4,11 @@
 [ext_resource type="Resource" path="res://data/encounters/test_field.tres" id="2_ge7ge"]
 [ext_resource type="TileSet" path="res://assets/placeholder/placeholder_tiles.tres" id="3_aqggk"]
 [ext_resource type="PackedScene" path="res://presentation/exploration/field_player.tscn" id="4_fklb5"]
-[ext_resource type="Script" path="res://presentation/exploration/field_player.gd" id="5_plb8d"]
+[ext_resource type="PackedScene" path="res://presentation/exploration/field_npc.tscn" id="4_plb8d"]
+[ext_resource type="Script" path="res://core/definitions/dialogue_data.gd" id="5_kypk7"]
+[ext_resource type="Resource" path="res://data/dialogues/test_traveler_again.tres" id="6_wpvp3"]
+[ext_resource type="Resource" path="res://data/dialogues/test_traveler_hello.tres" id="7_44rbn"]
+[ext_resource type="PackedScene" path="res://presentation/dialogue/dialogue_box.tscn" id="9_jfls3"]
 
 [node name="TestField" type="Node2D" unique_id=734246047]
 script = ExtResource("1_vrvkg")
@@ -20,10 +24,13 @@ tile_set = ExtResource("3_aqggk")
 unique_name_in_owner = true
 position = Vector2(408, 280)
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1436769608 instance=ExtResource("4_fklb5")]
+[node name="Traveler" parent="." unique_id=529722642 instance=ExtResource("4_plb8d")]
+position = Vector2(440, 264)
+sprite_id = &"field_traveler"
+dialogues = Array[ExtResource("5_kypk7")]([ExtResource("6_wpvp3"), ExtResource("7_44rbn")])
+
+[node name="Player" parent="." unique_id=1436769608 instance=ExtResource("4_fklb5")]
 unique_name_in_owner = true
-motion_mode = 1
-script = ExtResource("5_plb8d")
 
 [node name="Camera" type="Camera2D" parent="Player" unique_id=2018065679]
 unique_name_in_owner = true
@@ -36,3 +43,6 @@ offset_left = 6.0
 offset_top = 4.0
 offset_right = 6.0
 offset_bottom = 4.0
+
+[node name="DialogueBox" parent="." unique_id=1729209384 instance=ExtResource("9_jfls3")]
+unique_name_in_owner = true

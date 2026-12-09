@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://presentation/exploration/field_npc.gd" id="1_jhx8w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k1bsn"]
+size = Vector2(10, 6)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o148o"]
+radius = 18.0
+
+[node name="FieldNpc" type="StaticBody2D" unique_id=529722642]
+script = ExtResource("1_jhx8w")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1462072302]
+unique_name_in_owner = true
+offset = Vector2(0, -4)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=2076563529]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_k1bsn")
+
+[node name="TalkArea" type="Area2D" parent="." unique_id=1542156234]
+unique_name_in_owner = true
+
+[node name="Shape" type="CollisionShape2D" parent="TalkArea" unique_id=311677498]
+shape = SubResource("CircleShape2D_o148o")

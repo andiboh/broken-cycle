@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/dialogue_line.gd" id="1_vwuuv"]
+[ext_resource type="Script" path="res://core/definitions/dialogue_data.gd" id="2_jxc2t"]
+
+[sub_resource type="Resource" id="Resource_xpxo5"]
+script = ExtResource("1_vwuuv")
+speaker_key = "NPC_TRAVELER_NAME"
+text_key = "DLG_TEST_TRAVELER_HELLO_1"
+portrait_id = &"portrait_traveler"
+
+[sub_resource type="Resource" id="Resource_2hpsq"]
+script = ExtResource("1_vwuuv")
+speaker_key = "NPC_TRAVELER_NAME"
+text_key = "DLG_TEST_TRAVELER_HELLO_2"
+portrait_id = &"portrait_traveler"
+
+[sub_resource type="Resource" id="Resource_41dkt"]
+script = ExtResource("1_vwuuv")
+speaker_key = "NPC_TRAVELER_NAME"
+text_key = "DLG_TEST_TRAVELER_HELLO_3"
+portrait_id = &"portrait_traveler"
+
+[resource]
+script = ExtResource("2_jxc2t")
+id = &"test_traveler_hello"
+lines = Array[ExtResource("1_vwuuv")]([SubResource("Resource_xpxo5"), SubResource("Resource_2hpsq"), SubResource("Resource_41dkt")])
+blocked_by_flag = &"talked_to_test_traveler"
+flag_on_finish = &"talked_to_test_traveler"
