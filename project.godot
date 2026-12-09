@@ -12,6 +12,7 @@ config_version=5
 
 config/name="Broken Cycle"
 config/description="A 2D turn-based JRPG."
+run/main_scene="res://presentation/battle/battle_scene.tscn"
 config/features=PackedStringArray("4.7")
 
 [autoload]
@@ -33,6 +34,11 @@ window/stretch/scale_mode="integer"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/gut/plugin.cfg")
+
+[gui]
+
+; Small text, sized for the 640x360 pixel-art screen.
+theme/default_font_size=10
 
 [internationalization]
 

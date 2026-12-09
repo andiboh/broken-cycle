@@ -5,3 +5,17 @@ CHAR_LIN_NAME,Lin,Lin
 ENEMY_CORRUPTED_BEAST_NAME,Corrupted Beast,Bestia corrotta
 SKILL_BASIC_ATTACK_NAME,Attack,Attacco
 SKILL_BASIC_ATTACK_DESC,A plain strike with your weapon.,Un semplice colpo con l'arma.
+UI_NEXT_TURNS,Next:,Prossimi:
+UI_CHOOSE_TARGET,Choose a target:,Scegli un bersaglio:
+UI_BACK,Back,Indietro
+UI_STAGGERED,STAGGERED,STAGGERED
+UI_VICTORY,Victory!,Vittoria!
+UI_DEFEAT,Defeat...,Sconfitta...
+UI_SCRIPTED_END,The story goes on...,La storia continua...
+UI_RESTART,Restart,Ricomincia
+LOG_TURN_OF,%s's turn.,Turno di %s.
+LOG_SKILL_USED,%s uses %s.,%s usa %s.
+LOG_DAMAGE,%s takes %d damage.,%s subisce %d danni.
+LOG_STAGGERED,%s is STAGGERED!,%s è STAGGERED!
+LOG_RECOVERED,%s recovers its guard.,%s recupera la guardia.
+LOG_DEFEATED,%s falls.,%s cade.

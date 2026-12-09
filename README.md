@@ -48,7 +48,8 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 
 1. Download [Godot 4.7](https://godotengine.org/download) (standard version, not .NET). No installation needed: it is a single program.
 2. Open Godot, choose **Import**, and select the `project.godot` file in this repository.
-3. To run the tests, open the **GUT** panel at the bottom of the editor and press **Run All**.
+3. Press **Play** (F5) to try the test battle: Nemo, Bram and Lin against two corrupted beasts. Graphics are placeholders.
+4. To run the tests, open the **GUT** panel at the bottom of the editor and press **Run All**.
 
 ## Project structure
 
@@ -68,7 +69,8 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 - [x] Asset registry
 - [x] Data format (characters, enemies, skills, localization)
 - [x] Battle logic, testable without graphics (turn timeline, damage, guard and Stagger, scripted defeats)
-- [ ] Battle presentation
+- [x] First playable battle screen (placeholder graphics)
+- [ ] Battle presentation with pixel art, effects and the full mechanics
 - [ ] Exploration, dialogue and save system
 - [ ] *Chapter I – The Nameless* playable demo
 
