@@ -7,6 +7,8 @@
 class_name FieldNpc
 extends StaticBody2D
 
+# Cutscenes find characters by this id (see CutsceneDirector).
+@export var actor_id: StringName = &""
 @export var sprite_id: StringName = &"placeholder"
 @export var dialogues: Array[DialogueData] = []
 

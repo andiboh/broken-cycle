@@ -18,6 +18,8 @@ because the game will also be played on phones and tablets.
 | `exploration/test_field.tscn` | A test map (the scene that starts when you press Play): tile ground with rocks, the player, a camera, random encounters. |
 | `exploration/field_scene.gd` | Script for any walkable map: places the player, limits the camera, counts steps for encounters. |
 | `exploration/field_npc.tscn` | Someone to talk to on a map: blocks the way, has a talk area and a list of dialogues. |
+| `cutscene/cutscene_director.gd` | Does the cutscene steps on screen (walks with Tweens, waits, dialogues) and tells the runner when each is done. |
+| `exploration/cutscene_trigger.gd` | An invisible zone on a map that starts a cutscene when the player walks in. |
 | `dialogue/dialogue_box.tscn` | The dialogue box: name, portrait, letters appearing one by one. Goes on with `interact` or a tap. |
 | `exploration/field_player.tscn` | The character you walk with: free movement through the `move_*` input actions, one step every 16 px. |
 

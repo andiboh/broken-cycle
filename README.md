@@ -49,7 +49,7 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 
 1. Download [Godot 4.7](https://godotengine.org/download) (standard version, not .NET). No installation needed: it is a single program.
 2. Open Godot, choose **Import**, and select the `project.godot` file in this repository.
-3. Press **Play** (F5) to walk around a test field (arrow keys, WASD or a controller). After some steps a random encounter starts a battle; win it and **Continue** to get back to the same spot. Walk next to the traveler and press Enter, Space or A to talk. Graphics are placeholders.
+3. Press **Play** (F5) to walk around a test field (arrow keys, WASD or a controller). After some steps a random encounter starts a battle; win it and **Continue** to get back to the same spot. Walk next to the traveler and press Enter, Space or A to talk. Walk a few steps up from the start and a short test cutscene plays. Graphics are placeholders.
 4. To run the tests, open the **GUT** panel at the bottom of the editor and press **Run All**.
 
 ## Project structure
@@ -75,7 +75,7 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 - [x] Game state and save system (party, story flags, JSON saves)
 - [x] Exploration: free movement on tile maps, random encounters by distance walked
 - [x] Dialogue: text box with name and portrait, dialogues as data, story flags
-- [ ] Cutscenes
+- [x] Cutscenes: steps as data (walk, wait, talk, set a flag), play-once scenes
 - [ ] *Chapter I – The Nameless* playable demo
 
 ---

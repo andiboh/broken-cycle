@@ -15,6 +15,7 @@ Text shown to the player lives in localization files, not in scripts.
 | `enemies/` | Enemy types | `EnemyData` |
 | `skills/` | Attacks, spells, techniques | `SkillData` |
 | `localization/` | `text.csv`: every visible text, one column per language | - |
+| `cutscenes/` | Cutscenes: a list of steps (move, wait, dialogue, set flag) and story conditions | `CutsceneData` |
 | `dialogues/` | Conversations: lines (speaker, text key, portrait) and story conditions | `DialogueData` |
 | `encounters/` | Random encounter tables: which battles an area can start and how many steps apart | `EncounterTable` |
 
