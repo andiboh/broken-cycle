@@ -10,8 +10,9 @@ Everything here must be testable without graphics (see `tests/`).
 
 | Path | What it is |
 |---|---|
-| `definitions/` | Resource classes for game data (characters, enemies, skills, battle setups). |
+| `definitions/` | Resource classes for game data (characters, enemies, skills, battle setups, encounters, dialogues). |
 | `game_database.gd` | Loads all data in `res://data/` and finds it by id. |
 | `battle/` | The battle rules: `Battle`, `Combatant`, `TurnTimeline`, `BattleRules`, `EnemyAI`. |
+| `dialogue/` | `DialogueRunner`: plays a dialogue line by line and sets its story flag at the end. |
 | `exploration/` | `EncounterSystem`: counts steps and decides when a random encounter starts (and which one). Repellents too. |
 | `state/` | The playthrough: `GameState` (party, active team, story flags, location, play time), `SaveSystem` (JSON saves in `user://saves/`) and the `Game` autoload that holds the current state and moves between maps and battles. |

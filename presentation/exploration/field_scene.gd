@@ -1,7 +1,8 @@
 # A map the player can walk on, with random encounters.
 #
 # The map only does presentation work: it moves the player and shows the
-# place. Deciding WHEN a fight happens is the job of EncounterSystem (logic);
+# place. Deciding WHEN a fight happens is the job of EncounterSystem (logic),
+# the order of dialogue lines is the job of DialogueRunner (logic), and
 # changing scene is the job of the Game autoload.
 extends Node2D
 
@@ -10,12 +11,14 @@ extends Node2D
 @export var encounters: EncounterTable
 
 var encounter_system: EncounterSystem
+var dialogue_runner: DialogueRunner
 
 @onready var player: FieldPlayer = %Player
 @onready var _ground: TileMapLayer = %Ground
 @onready var _spawn: Marker2D = %Spawn
 @onready var _camera: Camera2D = %Camera
 @onready var _hint_label: Label = %HintLabel
+@onready var _dialogue_box: DialogueBox = %DialogueBox
 
 
 func _ready() -> void:
@@ -30,6 +33,36 @@ func _ready() -> void:
 
 	encounter_system = EncounterSystem.new(encounters, Game.state)
 	player.stepped.connect(_on_player_stepped)
+
+	dialogue_runner = DialogueRunner.new(Game.state)
+	_dialogue_box.attach(dialogue_runner)
+	dialogue_runner.dialogue_finished.connect(_on_dialogue_finished)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed(&"interact") or dialogue_runner.is_running():
+		return
+	var npc := _npc_in_reach()
+	if npc != null:
+		get_viewport().set_input_as_handled()
+		talk_to(npc)
+
+
+# Starts the NPC's dialogue and stops the player while it runs.
+func talk_to(npc: FieldNpc) -> void:
+	if dialogue_runner.start(npc.get_dialogue(Game.state)):
+		player.can_move = false
+
+
+func _on_dialogue_finished(_dialogue: DialogueData) -> void:
+	player.can_move = true
+
+
+func _npc_in_reach() -> FieldNpc:
+	for npc in find_children("*", "FieldNpc", true, false):
+		if npc.is_in_reach(player):
+			return npc
+	return null
 
 
 func _on_player_stepped() -> void:

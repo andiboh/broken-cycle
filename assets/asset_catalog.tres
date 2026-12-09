@@ -10,5 +10,7 @@ entries = Dictionary[StringName, String]({
 &"battler_bram": "res://assets/placeholder/placeholder.svg",
 &"battler_lin": "res://assets/placeholder/placeholder.svg",
 &"battler_corrupted_beast": "res://assets/placeholder/placeholder.svg",
-&"field_nemo": "res://assets/placeholder/hero.svg"
+&"field_nemo": "res://assets/placeholder/hero.svg",
+&"field_traveler": "res://assets/placeholder/npc.svg",
+&"portrait_traveler": "res://assets/placeholder/portrait.svg"
 })

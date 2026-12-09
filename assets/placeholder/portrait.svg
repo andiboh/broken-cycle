@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <!-- Placeholder portrait for the dialogue box: a simple face on a frame. -->
+  <rect width="48" height="48" fill="#2a2a3a"/>
+  <rect x="1" y="1" width="46" height="46" fill="none" stroke="#c8c8d8" stroke-width="2"/>
+  <rect x="14" y="10" width="20" height="22" fill="#ffccaa"/>
+  <rect x="18" y="18" width="3" height="3" fill="#202020"/>
+  <rect x="27" y="18" width="3" height="3" fill="#202020"/>
+  <rect x="10" y="34" width="28" height="14" fill="#20b0a0"/>
+</svg>

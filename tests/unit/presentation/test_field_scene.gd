@@ -64,3 +64,25 @@ func test_each_step_saves_the_position() -> void:
 	assert_true(Game.state.has_field_position)
 	assert_eq(Game.state.field_position, Vector2(64, 96))
 	assert_eq(Game.state.repel_steps_left, 98)
+
+
+# --- Talking ----------------------------------------------------------------
+
+func test_talking_stops_the_player_and_sets_the_flag() -> void:
+	var field := _open_field()
+	var traveler: FieldNpc = field.get_node("Traveler")
+	field.talk_to(traveler)
+	assert_true(field.dialogue_runner.is_running())
+	assert_false(field.player.can_move, "No walking while talking.")
+	while field.dialogue_runner.is_running():
+		field.dialogue_runner.advance()
+	assert_true(field.player.can_move)
+	assert_true(Game.state.has_flag(&"talked_to_test_traveler"))
+
+
+func test_second_talk_uses_the_other_dialogue() -> void:
+	var field := _open_field()
+	var traveler: FieldNpc = field.get_node("Traveler")
+	assert_eq(traveler.get_dialogue(Game.state).id, &"test_traveler_hello")
+	Game.state.set_flag(&"talked_to_test_traveler")
+	assert_eq(traveler.get_dialogue(Game.state).id, &"test_traveler_again")

@@ -16,7 +16,7 @@ func test_main_folders_exist() -> void:
 
 # Code reads game actions, never keys: keyboard, controller and touch all
 # feed the same actions (the game is also played on phones and tablets).
-func test_movement_actions_exist() -> void:
-	for action in [&"move_left", &"move_right", &"move_up", &"move_down"]:
+func test_game_actions_exist() -> void:
+	for action in [&"move_left", &"move_right", &"move_up", &"move_down", &"interact"]:
 		assert_true(InputMap.has_action(action), "Missing action %s" % action)
 		assert_gt(InputMap.action_get_events(action).size(), 0)

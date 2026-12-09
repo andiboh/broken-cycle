@@ -2,7 +2,7 @@
 
 *A 2D turn-based JRPG inspired by the classic Final Fantasy games and The Legend of Dragoon.*
 
-> **Status:** early development. The story and the core design are planned and the foundations are in place: a test map to walk on, random encounters and a playable test battle, all with placeholder graphics.
+> **Status:** early development. The story and the core design are planned and the foundations are in place: a test map to walk on, someone to talk to, random encounters and a playable test battle, all with placeholder graphics.
 
 ---
 
@@ -49,7 +49,7 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 
 1. Download [Godot 4.7](https://godotengine.org/download) (standard version, not .NET). No installation needed: it is a single program.
 2. Open Godot, choose **Import**, and select the `project.godot` file in this repository.
-3. Press **Play** (F5) to walk around a test field (arrow keys, WASD or a controller). After some steps a random encounter starts a battle; win it and **Continue** to get back to the same spot. Graphics are placeholders.
+3. Press **Play** (F5) to walk around a test field (arrow keys, WASD or a controller). After some steps a random encounter starts a battle; win it and **Continue** to get back to the same spot. Walk next to the traveler and press Enter, Space or A to talk. Graphics are placeholders.
 4. To run the tests, open the **GUT** panel at the bottom of the editor and press **Run All**.
 
 ## Project structure
@@ -74,7 +74,8 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 - [ ] Battle presentation with pixel art, effects and the full mechanics
 - [x] Game state and save system (party, story flags, JSON saves)
 - [x] Exploration: free movement on tile maps, random encounters by distance walked
-- [ ] Dialogue and cutscenes
+- [x] Dialogue: text box with name and portrait, dialogues as data, story flags
+- [ ] Cutscenes
 - [ ] *Chapter I – The Nameless* playable demo
 
 ---
