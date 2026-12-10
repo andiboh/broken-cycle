@@ -12,12 +12,12 @@ extends StaticBody2D
 @export var sprite_id: StringName = &"placeholder"
 @export var dialogues: Array[DialogueData] = []
 
-@onready var _sprite: Sprite2D = %Sprite
+@onready var _sprite: WalkSprite = %Sprite
 @onready var _talk_area: Area2D = %TalkArea
 
 
 func _ready() -> void:
-	_sprite.texture = AssetRegistry.get_asset(sprite_id) as Texture2D
+	_sprite.use_asset(sprite_id)
 
 
 func is_in_reach(body: Node2D) -> bool:

@@ -21,11 +21,11 @@ var can_move: bool = true
 
 var _distance_walked: float = 0.0
 
-@onready var _sprite: Sprite2D = %Sprite
+@onready var _sprite: WalkSprite = %Sprite
 
 
 func _ready() -> void:
-	_sprite.texture = AssetRegistry.get_asset(&"field_nemo") as Texture2D
+	_sprite.use_asset(&"field_nemo")
 
 
 func _physics_process(_delta: float) -> void:
