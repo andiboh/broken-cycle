@@ -122,6 +122,7 @@ func _on_timeline_changed(upcoming: Array[Combatant]) -> void:
 
 
 func _on_skill_used(user: Combatant, skill: SkillData, _targets: Array[Combatant]) -> void:
+	_views[user].play_attack()
 	_write_log(tr("LOG_SKILL_USED") % [_names[user], tr(skill.name_key)])
 
 
@@ -154,6 +155,8 @@ func _on_battle_ended(result: Battle.Result) -> void:
 	_clear_children(_command_row)
 	for view in _views.values():
 		view.set_active(false)
+		if result == Battle.Result.VICTORY and view.combatant.team == Combatant.Team.PARTY:
+			view.play_victory()
 	match result:
 		Battle.Result.VICTORY:
 			_result_label.text = tr("UI_VICTORY")

@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://presentation/exploration/field_npc.gd" id="1_jhx8w"]
+[ext_resource type="Script" path="res://presentation/exploration/walk_sprite.gd" id="2_walk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k1bsn"]
 size = Vector2(10, 6)
@@ -13,7 +14,8 @@ script = ExtResource("1_jhx8w")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1462072302]
 unique_name_in_owner = true
-offset = Vector2(0, -4)
+offset = Vector2(0, -12)
+script = ExtResource("2_walk")
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=2076563529]
 position = Vector2(0, 1)

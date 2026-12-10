@@ -8,3 +8,9 @@
 # OS junk
 .DS_Store
 Thumbs.db
+
+# Bought art (Time Fantasy): licensed, must not be redistributed, so it is
+# kept out of git. Copy it in from the project's private folder
+# (see assets/time_fantasy/README.md). Only the README is tracked.
+assets/time_fantasy/*
+!assets/time_fantasy/README.md

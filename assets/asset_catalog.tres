@@ -6,12 +6,16 @@
 script = ExtResource("1_catalog")
 entries = Dictionary[StringName, String]({
 &"placeholder": "res://assets/placeholder/placeholder.svg",
-&"battler_nemo": "res://assets/placeholder/placeholder.svg",
-&"battler_bram": "res://assets/placeholder/placeholder.svg",
-&"battler_lin": "res://assets/placeholder/placeholder.svg",
+&"battler_nemo": "res://assets/time_fantasy/battlers/hero_10.png",
+&"battler_bram": "res://assets/time_fantasy/battlers/hero_12.png",
+&"battler_lin": "res://assets/time_fantasy/battlers/hero_20.png",
+&"battler_vesh": "res://assets/time_fantasy/battlers/hero_18.png",
 &"battler_corrupted_beast": "res://assets/placeholder/placeholder.svg",
-&"field_nemo": "res://assets/placeholder/hero.svg",
-&"field_traveler": "res://assets/placeholder/npc.svg",
+&"field_nemo": "res://assets/time_fantasy/field/hero_10.png",
+&"field_bram": "res://assets/time_fantasy/field/hero_12.png",
+&"field_lin": "res://assets/time_fantasy/field/hero_20.png",
+&"field_vesh": "res://assets/time_fantasy/field/hero_18.png",
+&"field_traveler": "res://assets/time_fantasy/field/npc_08.png",
 &"portrait_traveler": "res://assets/placeholder/portrait.svg",
 &"field_spring": "res://assets/placeholder/spring.svg"
 })

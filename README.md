@@ -2,7 +2,7 @@
 
 *A 2D turn-based JRPG inspired by the classic Final Fantasy games and The Legend of Dragoon.*
 
-> **Status:** early development. The story and the core design are planned and the foundations are in place: a test map to walk on, someone to talk to, random encounters and a playable test battle, all with placeholder graphics.
+> **Status:** early development. The story and the core design are planned and the foundations are in place: a test map to walk on, someone to talk to, random encounters and a playable test battle, now with Time Fantasy pixel art for maps and heroes (enemies are still placeholders).
 
 ---
 
@@ -48,9 +48,10 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 ## Getting started
 
 1. Download [Godot 4.7](https://godotengine.org/download) (standard version, not .NET). No installation needed: it is a single program.
-2. Open Godot, choose **Import**, and select the `project.godot` file in this repository.
-3. Press **Play** (F5) to walk around a test field (arrow keys, WASD or a controller). After some steps a random encounter starts a battle; win it and **Continue** to get back to the same spot. Walk next to the traveler and press Enter, Space or A to talk. Walk a few steps up from the start and a short test cutscene plays; walk left for an ambush (a cutscene with a battle in the middle); the blue pool on the right heals the party. Lose a battle to see the Game Over screen. Graphics are placeholders.
-4. To run the tests, open the **GUT** panel at the bottom of the editor and press **Run All**.
+2. Put the licensed art in `assets/time_fantasy/` (not included in the repository, see `assets/time_fantasy/README.md`). Without it the game still runs with magenta placeholders.
+3. Open Godot, choose **Import**, and select the `project.godot` file in this repository.
+4. Press **Play** (F5) to walk around a test field (arrow keys, WASD or a controller). After some steps a random encounter starts a battle; win it and **Continue** to get back to the same spot. Walk next to the traveler and press Enter, Space or A to talk. Walk a few steps up from the start and a short test cutscene plays; walk left for an ambush (a cutscene with a battle in the middle); the blue pool on the right heals the party. Lose a battle to see the Game Over screen. The heroes and maps use the Time Fantasy art; enemies, portraits and the pool are still placeholders.
+5. To run the tests, open the **GUT** panel at the bottom of the editor and press **Run All**.
 
 ## Project structure
 
@@ -77,8 +78,11 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 - [x] Dialogue: text box with name and portrait, dialogues as data, story flags
 - [x] Cutscenes: steps as data (walk, wait, talk, set a flag), play-once scenes
 - [x] Battles in the story: battles started by cutscenes, HP that carry over, Game Over (random encounters: back to the last save; story battles and bosses: Retry too), autosave when entering a new place
+- [x] Pixel art: Time Fantasy tiles (with Godot terrains for painting paths), walking characters, animated side-view battlers
 - [ ] *Chapter I – The Nameless* playable demo
 
 ---
+
+*Art: [Time Fantasy](https://finalbossblues.itch.io) by finalbossblues. The art is licensed and not included in this repository: see `assets/time_fantasy/README.md`.*
 
 *Broken Cycle is a personal project and a first game, built step by step while learning.*
