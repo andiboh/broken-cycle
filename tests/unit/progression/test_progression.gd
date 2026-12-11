@@ -18,12 +18,31 @@ func test_nothing_to_collect_at_max_level() -> void:
 	assert_eq(Progression.experience_to_next_level(Progression.MAX_LEVEL), 0)
 
 
-func test_battles_per_level_stay_about_the_same() -> void:
-	# A typical battle of the right area pays for 1/BATTLES_PER_LEVEL of a level,
-	# at the start of the game and at the end.
-	for level in [1, 20, 69]:
-		var battles := float(Progression.experience_to_next_level(level)) / Progression.battle_experience_for_level(level)
-		assert_almost_eq(battles, float(Progression.BATTLES_PER_LEVEL), 0.2)
+func test_battles_per_level_grow_from_3_to_about_17() -> void:
+	# Decided with Andrea on 11 Dec 2026: hard, but not pointlessly slow.
+	assert_eq(_battles(1), 3.0)
+	assert_almost_eq(_battles(69), 17.0, 0.5)
+	for level in range(1, Progression.MAX_LEVEL - 1):
+		assert_true(_battles(level + 1) >= _battles(level), "Level %d should not take fewer battles." % (level + 1))
+
+
+func test_the_demo_ends_around_level_10() -> void:
+	var total := 0.0
+	for level in range(1, 10):
+		total += _battles(level)
+	assert_almost_eq(total, 34.0, 1.0)
+
+
+func test_level_1_matches_the_first_enemy() -> void:
+	# Three battles against one Corrupted Beast take you to level 2.
+	var beast := db.get_enemy(&"corrupted_beast")
+	assert_eq(beast.experience, Progression.battle_experience_for_level(1))
+	assert_eq(Progression.experience_to_next_level(1), beast.experience * 3)
+
+
+# Battles of the right area needed to go from `level` to the next.
+func _battles(level: int) -> float:
+	return float(Progression.experience_to_next_level(level)) / Progression.battle_experience_for_level(level)
 
 
 func test_add_experience_levels_up_and_keeps_the_rest() -> void:

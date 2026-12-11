@@ -18,17 +18,23 @@ const FIGHTER_SHARE := 1.0
 const BENCH_SHARE := 0.75
 
 # --- Experience curve (placeholder numbers) -------------------------------
-# Experience needed to go from `level` to `level + 1`:
-#     XP_FIRST_LEVEL + XP_INCREASE_PER_LEVEL x (level - 1)
-# Level 1 -> 2 needs 40, level 2 -> 3 needs 60, ... level 69 -> 70 needs 1400.
+# The curve is built from two simple straight lines:
 #
-# The curve grows, but the number of battles per level should stay about the
-# same: that works because enemies in later areas give more experience.
-# battle_experience_for_level() tells the designer how much a typical battle
-# should give in an area meant for a given level.
-const XP_FIRST_LEVEL := 40
-const XP_INCREASE_PER_LEVEL := 20
-const BATTLES_PER_LEVEL := 4
+#   1. How much a typical battle gives in an area meant for `level`:
+#          BATTLE_XP_FIRST_LEVEL + BATTLE_XP_INCREASE x (level - 1)
+#      (10 at level 1: the Corrupted Beast; 350 at level 69).
+#   2. How many battles a level should take, growing slowly
+#      (decided with Andrea, 11 Dec 2026: "hard but not pointlessly slow"):
+#          BATTLES_FIRST_LEVEL + BATTLES_INCREASE x (level - 1)
+#      (3 battles at level 1, about 17 at level 69).
+#
+# Experience to the next level = battles x experience per battle.
+# About 34 battles take you to level 10 (the end of the demo), about 690
+# to level 70.
+const BATTLE_XP_FIRST_LEVEL := 10
+const BATTLE_XP_INCREASE := 5
+const BATTLES_FIRST_LEVEL := 3.0
+const BATTLES_INCREASE := 0.2
 
 # Tiny extra added before rounding down: 1.6 x 5 can come out as
 # 7.9999999 in a computer, and we want 8.
@@ -38,14 +44,18 @@ const ROUNDING_GUARD := 0.0001
 static func experience_to_next_level(level: int) -> int:
 	if level >= MAX_LEVEL:
 		return 0
-	return XP_FIRST_LEVEL + XP_INCREASE_PER_LEVEL * (level - 1)
+	return roundi(battles_for_level(level) * battle_experience_for_level(level))
 
 
 # Design helper: total experience a typical battle should give in an area
-# meant for characters of `level`, to keep about BATTLES_PER_LEVEL battles
-# per level.
+# meant for characters of `level`. Use it to choose enemy experience.
 static func battle_experience_for_level(level: int) -> int:
-	return experience_to_next_level(level) / BATTLES_PER_LEVEL
+	return BATTLE_XP_FIRST_LEVEL + BATTLE_XP_INCREASE * (level - 1)
+
+
+# How many typical battles it takes to go from `level` to the next.
+static func battles_for_level(level: int) -> float:
+	return BATTLES_FIRST_LEVEL + BATTLES_INCREASE * (level - 1)
 
 
 # Adds experience and levels up as many times as it pays for.
