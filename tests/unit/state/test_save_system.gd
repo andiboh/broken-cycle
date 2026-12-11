@@ -50,6 +50,14 @@ func test_slots_are_independent() -> void:
 	assert_eq(saves.load_game(2).location, &"village")
 
 
+func test_summary_of_a_slot() -> void:
+	assert_eq(saves.read_summary(2), {}, "An empty slot has no summary.")
+	saves.save_game(_sample_state(), 2)
+	var summary := saves.read_summary(2)
+	assert_eq(summary.location, _sample_state().location)
+	assert_true(summary.has("leader_level"))
+
+
 func test_delete_save() -> void:
 	saves.save_game(_sample_state(), 1)
 	saves.delete_save(1)

@@ -56,6 +56,13 @@ func load_game(slot: int) -> GameState:
 	return GameState.from_dict(data)
 
 
+# What the save and load screens show for one slot (see GameState.summary).
+# An empty or damaged slot gives an empty Dictionary.
+func read_summary(slot: int) -> Dictionary:
+	var loaded := load_game(slot)
+	return loaded.summary() if loaded != null else {}
+
+
 func delete_save(slot: int) -> void:
 	if has_save(slot):
 		DirAccess.remove_absolute(slot_path(slot))

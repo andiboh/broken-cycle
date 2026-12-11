@@ -2,7 +2,7 @@
 
 *A 2D turn-based JRPG inspired by the classic Final Fantasy games and The Legend of Dragoon.*
 
-> **Status:** early development. The story and the core design are planned and the foundations are in place: a test map to walk on, someone to talk to, random encounters and a playable test battle that gives experience, levels and Scales, a shared bag with potions you can drink in battle, now with Time Fantasy pixel art for maps and heroes (enemies are still placeholders).
+> **Status:** early development. The story and the core design are planned and the foundations are in place: a test map to walk on, someone to talk to, random encounters and a playable test battle that gives experience, levels and Scales, a shared bag with potions, a pause menu (items, equipment, skill tree, squad, status, save) and a title screen to start or load a game, with Time Fantasy pixel art for maps and heroes (enemies are still placeholders).
 
 ---
 
@@ -52,7 +52,7 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 1. Download [Godot 4.7](https://godotengine.org/download) (standard version, not .NET). No installation needed: it is a single program.
 2. Put the licensed art in `assets/time_fantasy/` (not included in the repository, see `assets/time_fantasy/README.md`). Without it the game still runs with magenta placeholders.
 3. Open Godot, choose **Import**, and select the `project.godot` file in this repository.
-4. Press **Play** (F5) to walk around a test field (arrow keys, WASD or a controller). After some steps a random encounter starts a battle; win it to see the experience and Scales gained and **Continue** to get back to the same spot. Walk next to the traveler and press Enter, Space or A to talk. Walk a few steps up from the start and a short test cutscene plays; walk left for an ambush (a cutscene with a battle in the middle); the blue pool on the right heals the party. Lose a battle to see the Game Over screen. The heroes and maps use the Time Fantasy art; enemies, portraits and the pool are still placeholders.
+4. Press **Play** (F5): the title screen opens. Choose **New game** to walk around a test field (arrow keys, WASD or a controller), or **Load game** to continue from a save. On the map, **Tab**, **Esc** or **Start** opens the pause menu: use potions, change equipment, spend skill points, choose who fights, check the stats and save in one of three slots (Esc, Backspace, X or B goes back). After some steps a random encounter starts a battle; win it to see the experience and Scales gained and **Continue** to get back to the same spot. Walk next to the traveler and press Enter, Space or A to talk. Walk a few steps up from the start and a short test cutscene plays; walk left for an ambush (a cutscene with a battle in the middle); the blue pool on the right heals the party. Lose a battle to see the Game Over screen. The heroes and maps use the Time Fantasy art; enemies, portraits and the pool are still placeholders.
 5. To run the tests, open the **GUT** panel at the bottom of the editor and press **Run All**.
 
 ## Project structure
@@ -83,7 +83,7 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 - [x] Pixel art: Time Fantasy tiles (with Godot terrains for painting paths), walking characters, animated side-view battlers
 - [x] Growth: experience and levels (up to 70), stats that grow per character, skill trees with four branches (no menu yet)
 - [x] Inventory, Scales (money) and equipment: one shared bag (up to 99 of each item), potions usable in battle, equipment with rarities, boss rewards, shop and barter logic (no menus yet)
-- [ ] Pause menu with manual saves
+- [x] Pause menu (items, equipment, skill tree, squad, status) with 3 manual save slots plus the autosave, and a title screen with New game and Load
 - [ ] Touch controls
 - [ ] *Chapter I – The Nameless* playable demo
 

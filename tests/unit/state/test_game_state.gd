@@ -174,3 +174,47 @@ func test_old_saves_without_a_bag_still_load() -> void:
 	assert_true(copy.inventory.item_ids().is_empty())
 	assert_eq(copy.transformation_fragments, 0)
 	assert_true(copy.find_member(&"nemo").equipment.is_empty())
+
+
+# --- Squad menu --------------------------------------------------------------
+
+func _party_of_four() -> GameState:
+	var state := GameState.new()
+	for id in [&"nemo", &"bram", &"lin", &"fourth"]:
+		state.add_member(id)
+	return state
+
+
+func test_toggle_moves_a_fighter_to_the_bench_and_back() -> void:
+	var state := _party_of_four()
+	assert_true(state.toggle_active(&"bram"))
+	assert_false(state.active_ids.has(&"bram"))
+	assert_true(state.toggle_active(&"fourth"))
+	assert_true(state.toggle_active(&"fourth") and state.toggle_active(&"bram"))
+	assert_true(state.active_ids.has(&"bram"))
+
+
+func test_toggle_refuses_a_fourth_fighter() -> void:
+	var state := _party_of_four()
+	assert_false(state.toggle_active(&"fourth"), "Only 3 fight at the same time.")
+	assert_eq(state.active_ids.size(), 3)
+
+
+func test_toggle_refuses_to_bench_the_last_fighter() -> void:
+	var state := GameState.new()
+	state.add_member(&"nemo")
+	assert_false(state.toggle_active(&"nemo"), "Someone must always fight.")
+	assert_eq(state.active_ids, [&"nemo"] as Array[StringName])
+
+
+func test_summary_for_the_save_screens() -> void:
+	var state := _party_of_four()
+	state.location = &"test_field"
+	state.play_time_seconds = 125.0
+	state.find_member(&"nemo").level = 4
+	var summary := state.summary()
+	assert_eq(summary.location, &"test_field")
+	assert_eq(summary.leader_id, &"nemo")
+	assert_eq(summary.leader_level, 4)
+	assert_eq(summary.member_count, 4)
+	assert_eq(summary.play_time_seconds, 125.0)

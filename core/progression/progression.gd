@@ -114,3 +114,26 @@ static func current_character(data: CharacterData, member: PartyMemberState, dat
 				sheet.skills.append(skill)
 	EquipmentRules.apply_percent_effects(worn, sheet.base_stats)
 	return sheet
+
+
+# --- HP outside battle -------------------------------------------------------
+
+# Max HP of a member right now (level, equipment and skill tree included).
+static func max_hp(member: PartyMemberState, database: GameDatabase) -> int:
+	if member == null or database == null:
+		return 0
+	var data := database.get_character(member.id)
+	if data == null:
+		return 0
+	return current_character(data, member, database).base_stats.max_hp
+
+
+# HP a member has right now. The save stores -1 for "full" (see
+# PartyMemberState.current_hp): here it becomes a real number. HP can never
+# be above the max, even if the max went down (for example by taking off
+# an armour that gave HP).
+static func current_hp(member: PartyMemberState, database: GameDatabase) -> int:
+	var maximum := max_hp(member, database)
+	if member == null or member.current_hp < 0:
+		return maximum
+	return mini(member.current_hp, maximum)
