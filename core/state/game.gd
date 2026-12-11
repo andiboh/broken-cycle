@@ -14,11 +14,18 @@ const GAME_OVER_SCENE := "res://presentation/game_over/game_over_screen.tscn"
 # game jumps to lives here, in one place.
 const LOCATION_SCENES: Dictionary[StringName, String] = {
 	&"test_field": "res://presentation/exploration/test_field.tscn",
+	# The game starts in the cave where Nemo wakes up. That map doesn't
+	# exist yet, so for now "New game" opens the test map instead.
+	&"nameless_cave": "res://presentation/exploration/test_field.tscn",
 }
+const TITLE_SCENE := "res://presentation/title/title_screen.tscn"
 
 var state: GameState
 # Slot 0 is the automatic save, written when entering a new place.
 const AUTOSAVE_SLOT := 0
+# The slots the player saves in by hand, from the pause menu
+# (decided with Andrea, 11 Dec 2026: 3 slots + the automatic one).
+const MANUAL_SLOTS: Array[int] = [1, 2, 3]
 
 var saves := SaveSystem.new()
 # The slot written most recently (by hand or automatically): Game Over's
@@ -57,6 +64,36 @@ func save(slot: int) -> bool:
 	return saved
 
 
+# The pause menu's Save. Saving is allowed anywhere on a map, never in
+# battle or during a scene: the menu only opens on a map when nothing is
+# running, so that rule is kept by WHERE the menu can open.
+# The player's spot is stored too, so loading puts them back right there.
+func save_on_map(slot: int, player_position: Vector2) -> bool:
+	state.field_position = player_position
+	state.has_field_position = true
+	return save(slot)
+
+
+# The title screen's "New game".
+func start_new_game() -> void:
+	pending_battle = null
+	clear_paused_cutscene()
+	new_game()
+	go_to_location(state.location)
+
+
+# The title screen's "Load" (and Game Over's "Load last save").
+# Returns false (and stays where it is) if the slot can't be loaded.
+func continue_from(slot: int) -> bool:
+	pending_battle = null
+	clear_paused_cutscene()
+	if not load_slot(slot):
+		return false
+	last_save_slot = slot
+	go_to_location(state.location)
+	return true
+
+
 # Every map calls this when it opens. Entering a DIFFERENT place than the
 # current one writes the automatic save (a safety net for players who
 # forget to save). Coming back from a battle to the same map does not.
@@ -89,15 +126,11 @@ func can_retry() -> bool:
 
 # From the Game Over screen: back to the last save (manual or automatic).
 func load_last_save() -> void:
-	pending_battle = null
-	clear_paused_cutscene()
-	if not load_slot(last_save_slot):
+	if not continue_from(last_save_slot):
 		# No save at all (should not happen thanks to the autosave):
-		# start over.
+		# back to the title screen.
 		new_game()
-		get_tree().change_scene_to_file.call_deferred(ProjectSettings.get_setting("application/run/main_scene"))
-		return
-	go_to_location(state.location)
+		get_tree().change_scene_to_file.call_deferred(TITLE_SCENE)
 
 
 # The battle screen calls this once, when a battle started from the game

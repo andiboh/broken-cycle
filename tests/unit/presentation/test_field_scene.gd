@@ -203,3 +203,19 @@ func test_retry_only_for_battles_started_by_a_cutscene() -> void:
 	Game.paused_cutscene = load("res://data/cutscenes/test_ambush.tres")
 	assert_true(Game.can_retry(), "Story battle: Retry is offered.")
 	Game.pending_battle = null
+
+
+func test_menu_action_opens_the_pause_menu() -> void:
+	var field := _open_field()
+	field.open_pause_menu()
+	assert_true(field.get_node("%PauseMenu").is_open())
+	assert_false(field.player.can_move, "The player stands still while the menu is open.")
+	field.get_node("%PauseMenu").close()
+	assert_true(field.player.can_move)
+
+
+func test_no_pause_menu_during_a_dialogue() -> void:
+	var field := _open_field()
+	field.talk_to(field.get_node("Traveler"))
+	field.open_pause_menu()
+	assert_false(field.get_node("%PauseMenu").is_open(), "No menu (and no saving) during a dialogue or a scene.")

@@ -20,7 +20,7 @@ LOG_STAGGERED,%s is STAGGERED!,%s è STAGGERED!
 LOG_RECOVERED,%s recovers its guard.,%s recupera la guardia.
 LOG_DEFEATED,%s falls.,%s cade.
 UI_CONTINUE,Continue,Continua
-UI_MOVE_HINT,Move: arrows / WASD / stick  ·  Talk: Enter / Space / A,Muoviti: frecce / WASD / levetta  ·  Parla: Invio / Spazio / A
+UI_MOVE_HINT,Move: arrows / WASD / stick  ·  Talk: Enter / A  ·  Menu: Tab / Start,Muoviti: frecce / WASD / levetta  ·  Parla: Invio / A  ·  Menu: Tab / Start
 NPC_TRAVELER_NAME,Traveler,Viandante
 DLG_TEST_TRAVELER_HELLO_1,Hello there. This is a test dialogue.,Salve. Questo è un dialogo di prova.
 DLG_TEST_TRAVELER_HELLO_2,"Press the action key, or tap this box, to go on.","Premi il tasto azione, o tocca questo riquadro, per andare avanti."
@@ -97,3 +97,73 @@ LOG_HEALED,%s recovers %d HP.,%s recupera %d PV.
 UI_SCALES_GAINED,+%d Scales,+%d Scaglie
 UI_ITEM_FOUND,Found: %s,Trovato: %s
 UI_FRAGMENTS_GAINED,Transformation fragments +%d,Frammenti di trasformazione +%d
+UI_MENU_EQUIPMENT,Equipment,Equipaggiamento
+UI_MENU_SKILLS,Skills,Abilità
+UI_MENU_SQUAD,Squad,Squadra
+UI_MENU_STATUS,Status,Stato
+UI_MENU_SAVE,Save,Salva
+UI_CLOSE,Close,Chiudi
+UI_PLAY_TIME,Time %s,Tempo %s
+UI_SCALES_AMOUNT,%d Scales,%d Scaglie
+UI_MEMBER_HP,%s · HP %d/%d,%s · PV %d/%d
+UI_BAG_EMPTY,The bag is empty.,La borsa è vuota.
+UI_ITEMS_HINT,Choose an item to read about it. Potions can be used here.,Scegli un oggetto per leggerne la descrizione. Le pozioni si usano anche qui.
+UI_NOT_USABLE_HERE,This can't be used now.,Questo non si può usare ora.
+UI_HP_ALREADY_FULL,%s already has full HP.,%s ha già tutti i PV.
+SLOT_WEAPON,Weapon,Arma
+SLOT_ARMOR,Armor,Armatura
+SLOT_ACCESSORY,Accessory,Accessorio
+UI_SLOT_LINE,%s: %s,%s: %s
+UI_NOTHING_WORN,—,—
+UI_UNEQUIP,Take off,Togli
+UI_NOTHING_TO_EQUIP,The bag has nothing for this slot.,Nella borsa non c'è niente per questo slot.
+UI_EQUIPPED,%s equips %s.,%s indossa %s.
+UI_UNEQUIPPED,%s takes off %s.,%s si toglie %s.
+UI_UNEQUIP_REFUSED,The bag already holds 99 of this item.,Nella borsa ce ne sono già 99.
+UI_EQUIP_HINT,Choose a slot to change what is worn.,Scegli uno slot per cambiare cosa indossa.
+UI_ITEM_RARITY,%s (%s),%s (%s)
+STAT_MAX_HP,HP,PV
+STAT_ATTACK,Attack,Attacco
+STAT_DEFENSE,Defense,Difesa
+STAT_MAGIC,Magic,Magia
+STAT_RESISTANCE,Resistance,Resistenza
+STAT_SPEED,Speed,Velocità
+UI_SKILL_POINTS,Points: %d,Punti: %d
+UI_NODE_COST,%s (%d),%s (%d)
+UI_NO_TREE,No skill tree yet.,Nessun albero delle abilità per ora.
+UI_TREE_RESET,Reset tree,Azzera albero
+UI_TREE_RESET_CONFIRM,Press again to reset: every point comes back.,Premi di nuovo per azzerare: tornano tutti i punti.
+UI_TREE_RESET_DONE,Tree reset: every point is back.,Albero azzerato: tutti i punti sono tornati.
+UI_NODE_LEARNED,Learned: %s,Imparato: %s
+UI_NODE_ALREADY,Already learned.,Già imparato.
+UI_NODE_NEEDS_PREVIOUS,Learn the node above first.,Prima impara il nodo sopra.
+UI_NODE_NEEDS_SHRINE,Needs a shrine trial.,Serve una prova del santuario.
+UI_NODE_NOT_ENOUGH_POINTS,Not enough points.,Punti insufficienti.
+UI_SQUAD_COUNT,Fighting: %d/%d,In battaglia: %d/%d
+UI_SQUAD_FIGHTS,Fights,In battaglia
+UI_SQUAD_BENCH,Bench,Riserva
+UI_SQUAD_LINE,%s · Lv %d · %s,%s · Liv. %d · %s
+UI_SQUAD_FULL,At most %d fight at the same time.,In battaglia vanno al massimo %d.
+UI_SQUAD_LAST,Someone must always fight.,Almeno uno deve combattere.
+UI_SQUAD_HINT,Choose who fights. The bench still gets 75% of the experience.,Scegli chi combatte. La riserva prende comunque il 75% dell'esperienza.
+UI_LEVEL,Level %d,Livello %d
+UI_EXPERIENCE,EXP %d / %d (next level),EXP %d / %d (prossimo livello)
+UI_EXPERIENCE_MAX,EXP: maximum level,EXP: livello massimo
+UI_STAT_VALUE,%s: %d,%s: %d
+UI_HP_VALUE,%s: %d / %d,%s: %d / %d
+UI_SLOT_N,Slot %d,Slot %d
+UI_SLOT_AUTO,Auto,Automatico
+UI_SLOT_EMPTY,Empty,Vuoto
+UI_SLOT_LEVEL,%s Lv %d,%s Liv. %d
+UI_SAVE_HINT,Choose a slot. You can save anywhere on the map.,Scegli uno slot. Puoi salvare ovunque sulla mappa.
+UI_SAVED,Saved in slot %d.,Partita salvata nello slot %d.
+UI_SAVE_FAILED,The game could not be saved.,Non è stato possibile salvare.
+UI_OVERWRITE_CONFIRM,Slot %d is in use: press again to overwrite it.,Lo slot %d è occupato: premi di nuovo per sovrascriverlo.
+UI_GAME_TITLE,BROKEN CYCLE,BROKEN CYCLE
+UI_GAME_SUBTITLE,Chapter I: The Nameless,Chapter I: The Nameless
+UI_NEW_GAME,New game,Nuova partita
+UI_LOAD_GAME,Load game,Carica partita
+UI_LOAD_HINT,Choose a save to load.,Scegli un salvataggio da caricare.
+UI_LOAD_FAILED,This save can't be loaded.,Questo salvataggio non si può caricare.
+LOCATION_TEST_FIELD,Test meadow,Prato di prova
+LOCATION_NAMELESS_CAVE,Nameless Cave,Grotta senza nome

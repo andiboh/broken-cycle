@@ -112,7 +112,36 @@ func set_active(ids: Array[StringName]) -> bool:
 	return true
 
 
+# The Squad menu: a member on the bench starts fighting (if there is
+# room), a member who fights goes to the bench (unless they are the last
+# one: someone must always fight). Returns false if nothing changed.
+func toggle_active(id: StringName) -> bool:
+	var ids := active_ids.duplicate()
+	if ids.has(id):
+		ids.erase(id)
+	else:
+		ids.append(id)
+	# set_active checks every rule (not empty, at most 3, real members).
+	return set_active(ids)
+
+
 # --- Saving --------------------------------------------------------------
+
+# A short description of this playthrough for the save and load screens:
+#     {"location": &"test_field", "play_time_seconds": 725.0,
+#      "leader_id": &"nemo", "leader_level": 3, "member_count": 3}
+# The leader is the first member who fights.
+func summary() -> Dictionary:
+	var leader_id: StringName = active_ids[0] if not active_ids.is_empty() else &""
+	var leader := find_member(leader_id)
+	return {
+		"location": location,
+		"play_time_seconds": play_time_seconds,
+		"leader_id": leader_id,
+		"leader_level": leader.level if leader != null else 1,
+		"member_count": members.size(),
+	}
+
 
 # Turns the state into plain data (text, numbers, lists) that JSON can store.
 func to_dict() -> Dictionary:

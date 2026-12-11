@@ -6,7 +6,7 @@ Presentation listens to signals from `core/` and shows what happened.
 It never decides game rules. Replacing the whole art style should only
 touch this folder, `assets/` and the asset registry, and the test map uses two simple tiles (grass, rock).
 
-Controls always use input actions (`move_left`, ...), never specific keys,
+Controls always use input actions (`move_left`, `interact`, `menu`, `cancel`...), never specific keys,
 because the game will also be played on phones and tablets.
 
 ## Contents
@@ -15,7 +15,11 @@ because the game will also be played on phones and tablets.
 |---|---|
 | `battle/battle_scene.tscn` | The battle screen. Plays the battle started from a map (`Game.pending_battle`) or, run on its own, the one in its `setup` property. |
 | `battle/battler_view.tscn` | One fighter on screen: sprite, name, HP and guard bars, STAGGERED. |
-| `exploration/test_field.tscn` | A test map (the scene that starts when you press Play): tile ground with rocks, the player, a camera, random encounters. |
+| `title/title_screen.tscn` | The title screen (the scene that starts when you press Play): New game, and Load with the automatic slot and the three manual ones. |
+| `menu/pause_menu.tscn` | The pause menu, opened on a map with the `menu` action: Items, Equipment, Skills, Squad, Status, Save. Each page is a script in `menu/pages/`, built in code from the current state. |
+| `ui/menu_theme.tres` | The shared look of menus and buttons (dark blue panels, golden focus frame). |
+| `ui/ui_text.gd` | `UiText`: the same words everywhere (names, places, play time, save slot lines). |
+| `exploration/test_field.tscn` | A test map: tile ground with rocks, the player, a camera, random encounters. |
 | `exploration/field_scene.gd` | Script for any walkable map: places the player, limits the camera, counts steps for encounters. |
 | `exploration/field_npc.tscn` | Someone to talk to on a map: blocks the way, has a talk area and a list of dialogues. |
 | `cutscene/cutscene_director.gd` | Does the cutscene steps on screen (walks with Tweens, waits, dialogues) and tells the runner when each is done. |
@@ -28,5 +32,5 @@ because the game will also be played on phones and tablets.
 Graphics are placeholders for now: every sprite is the magenta square from
 the asset registry, and the test map uses two simple tiles (grass, rock).
 
-Controls always use input actions (`move_left`, ...), never specific keys,
+Controls always use input actions (`move_left`, `interact`, `menu`, `cancel`...), never specific keys,
 because the game will also be played on phones and tablets.

@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://presentation/exploration/field_prop.gd" id="8_rkb7v"]
 [ext_resource type="PackedScene" path="res://presentation/dialogue/dialogue_box.tscn" id="9_jfls3"]
 [ext_resource type="Script" path="res://presentation/cutscene/cutscene_director.gd" id="12_guob0"]
+[ext_resource type="PackedScene" path="res://presentation/menu/pause_menu.tscn" id="13_pause"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_67ya5"]
 size = Vector2(96, 16)
@@ -99,3 +100,6 @@ unique_name_in_owner = true
 [node name="CutsceneDirector" type="Node" parent="." unique_id=1849895486]
 unique_name_in_owner = true
 script = ExtResource("12_guob0")
+
+[node name="PauseMenu" parent="." instance=ExtResource("13_pause")]
+unique_name_in_owner = true

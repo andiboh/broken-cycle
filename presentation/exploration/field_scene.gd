@@ -22,6 +22,7 @@ var cutscene_runner: CutsceneRunner
 @onready var _hint_label: Label = %HintLabel
 @onready var _dialogue_box: DialogueBox = %DialogueBox
 @onready var _director: CutsceneDirector = %CutsceneDirector
+@onready var _pause_menu: PauseMenu = %PauseMenu
 
 
 func _ready() -> void:
@@ -48,6 +49,8 @@ func _ready() -> void:
 	for trigger in find_children("*", "CutsceneTrigger", true, false):
 		trigger.player_entered.connect(play_cutscene)
 
+	_pause_menu.closed.connect(_on_pause_menu_closed)
+
 	# Back from a battle that a cutscene started: the scene goes on.
 	if Game.paused_cutscene != null:
 		var cutscene := Game.paused_cutscene
@@ -58,7 +61,13 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed(&"interact") or _is_busy():
+	if _is_busy():
+		return
+	if event.is_action_pressed(&"menu"):
+		get_viewport().set_input_as_handled()
+		open_pause_menu()
+		return
+	if not event.is_action_pressed(&"interact"):
 		return
 	var npc := _npc_in_reach()
 	if npc != null:
@@ -78,6 +87,20 @@ func play_cutscene(cutscene: CutsceneData) -> void:
 		player.can_move = false
 
 
+# The pause menu opens only when nothing else is going on: never during a
+# dialogue or a cutscene (and there is no map at all during a battle).
+# That is what makes "save anywhere, but not in battle or in a scene" true.
+func open_pause_menu() -> void:
+	if _is_busy():
+		return
+	player.can_move = false
+	_pause_menu.open(player.position)
+
+
+func _on_pause_menu_closed() -> void:
+	player.can_move = true
+
+
 func _on_dialogue_finished(_dialogue: DialogueData) -> void:
 	# A dialogue inside a cutscene: the scene is not over yet.
 	player.can_move = not cutscene_runner.is_running()
@@ -88,7 +111,7 @@ func _on_cutscene_finished(_cutscene: CutsceneData) -> void:
 
 
 func _is_busy() -> bool:
-	return dialogue_runner.is_running() or cutscene_runner.is_running()
+	return dialogue_runner.is_running() or cutscene_runner.is_running() or _pause_menu.is_open()
 
 
 func _npc_in_reach() -> FieldNpc:
