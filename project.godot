@@ -21,6 +21,12 @@ config/features=PackedStringArray("4.7")
 AssetRegistry="*res://assets/asset_registry.gd"
 Game="*res://core/state/game.gd"
 
+[broken_cycle]
+
+; Debug: show the touch controls (joystick, Interact, Menu) on a PC too.
+; A mouse click then counts as a finger. Leave it off for the real game.
+debug/touch_controls_on_pc=false
+
 [display]
 
 ; Pixel art is drawn at a small base resolution (640x360) and scaled up

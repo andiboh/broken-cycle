@@ -28,6 +28,8 @@ const AUTOSAVE_SLOT := 0
 const MANUAL_SLOTS: Array[int] = [1, 2, 3]
 
 var saves := SaveSystem.new()
+# Device settings (see GameSettings): not part of any save slot.
+var settings := GameSettings.new()
 # The slot written most recently (by hand or automatically): Game Over's
 # "Load last save" uses it.
 var last_save_slot: int = AUTOSAVE_SLOT
@@ -46,6 +48,7 @@ var database: GameDatabase
 
 func _ready() -> void:
 	database = GameDatabase.load_from()
+	settings.load_file()
 	new_game()
 
 
@@ -104,6 +107,15 @@ func enter_location(location_id: StringName, player_position: Vector2) -> void:
 		state.field_position = player_position
 		state.has_field_position = true
 		save(AUTOSAVE_SLOT)
+
+
+# The touch controls call this the first time the player uses the
+# joystick: the "where to touch" hint is never shown again on this device.
+func mark_touch_hint_seen() -> void:
+	if settings.touch_hint_seen:
+		return
+	settings.touch_hint_seen = true
+	settings.save_file()
 
 
 # --- Moving between scenes ------------------------------------------------

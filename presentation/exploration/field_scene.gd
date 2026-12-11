@@ -7,6 +7,8 @@
 # of the Game autoload.
 extends Node2D
 
+const TouchControlsScene := preload("res://presentation/touch/touch_controls.tscn")
+
 # Logical id of this place, saved in GameState.location.
 @export var location_id: StringName = &""
 @export var encounters: EncounterTable
@@ -14,6 +16,8 @@ extends Node2D
 var encounter_system: EncounterSystem
 var dialogue_runner: DialogueRunner
 var cutscene_runner: CutsceneRunner
+# Joystick + Interact/Menu buttons. Null on a PC without touch screen.
+var touch_controls: TouchControls
 
 @onready var player: FieldPlayer = %Player
 @onready var _ground: TileMapLayer = %Ground
@@ -27,6 +31,10 @@ var cutscene_runner: CutsceneRunner
 
 func _ready() -> void:
 	_hint_label.text = tr("UI_MOVE_HINT")
+	# Phones and tablets get the on-screen controls instead of the
+	# keyboard hint. Every map gets them from here, so no map can forget.
+	if TouchControls.are_wanted():
+		add_touch_controls()
 	# Coming back from a battle (or a loaded save): stand where you were.
 	if Game.state.has_field_position:
 		player.position = Game.state.field_position
@@ -58,6 +66,21 @@ func _ready() -> void:
 		Game.clear_paused_cutscene()
 		if cutscene_runner.resume(cutscene, next_step):
 			player.can_move = false
+
+
+func add_touch_controls() -> void:
+	if touch_controls != null:
+		return
+	touch_controls = TouchControlsScene.instantiate()
+	add_child(touch_controls)
+	_hint_label.visible = false
+
+
+# The touch controls show only when the player can walk: never during a
+# dialogue (a tap on the box goes on), a cutscene or the pause menu.
+func _process(_delta: float) -> void:
+	if touch_controls != null:
+		touch_controls.set_active(player.can_move and not _is_busy())
 
 
 func _unhandled_input(event: InputEvent) -> void:

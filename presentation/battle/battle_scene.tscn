@@ -78,7 +78,7 @@ text_overrun_behavior = 3
 
 [node name="CommandRow" type="HBoxContainer" parent="Margin/Layout"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 24)
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 
 [node name="ResultPanel" type="PanelContainer" parent="."]

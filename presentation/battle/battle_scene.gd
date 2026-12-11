@@ -8,6 +8,10 @@
 extends Control
 
 const BattlerViewScene := preload("res://presentation/battle/battler_view.tscn")
+# Command buttons are sized for a finger: on a phone the 640x360 screen is
+# about as big as the phone's own screen points, and 32 px is close to the
+# smallest size a thumb can hit without missing.
+const COMMAND_BUTTON_SIZE := Vector2(72, 32)
 
 # Which battle to play. Set in the Inspector (a file in data/battles/).
 @export var setup: BattleSetup
@@ -22,6 +26,11 @@ var battle: Battle
 var _views: Dictionary[Combatant, BattlerView] = {}
 var _names: Dictionary[Combatant, String] = {}
 var _chosen_skill: SkillData
+# While choosing a target, what a tap on a fighter does (an empty Callable
+# when nothing is being chosen). See _start_picking().
+var _pick: Callable
+# True when the command row has a Back button ("cancel" presses it).
+var _can_go_back: bool = false
 
 @onready var _timeline_bar: HBoxContainer = %TimelineBar
 @onready var _enemy_column: VBoxContainer = %EnemyColumn
@@ -44,6 +53,8 @@ func _ready() -> void:
 	_restart_button.pressed.connect(start_battle)
 	_continue_button.text = tr("UI_CONTINUE")
 	_continue_button.pressed.connect(func(): Game.finish_battle(battle))
+	_restart_button.custom_minimum_size = COMMAND_BUTTON_SIZE
+	_continue_button.custom_minimum_size = COMMAND_BUTTON_SIZE
 	_enemy_turn_timer.timeout.connect(play_enemy_turn)
 	start_battle()
 
@@ -111,6 +122,20 @@ func play_enemy_turn() -> void:
 	battle.run_enemy_turn()
 
 
+# Touch (or click) straight on a fighter: while a target is being chosen,
+# tapping a fighter with the gold frame is the same as pressing its name.
+func tap_combatant(combatant: Combatant) -> void:
+	if _pick.is_valid() and _views[combatant].is_selectable():
+		_pick.call(combatant)
+
+
+# "cancel" (Esc, Backspace, B on a controller) = the Back button.
+func _unhandled_input(event: InputEvent) -> void:
+	if _can_go_back and event.is_action_pressed(&"cancel"):
+		get_viewport().set_input_as_handled()
+		_show_skill_buttons(battle.current_actor())
+
+
 # --- Signals from the Battle ---------------------------------------------
 
 func _on_turn_started(actor: Combatant) -> void:
@@ -120,7 +145,7 @@ func _on_turn_started(actor: Combatant) -> void:
 	if battle.is_party_turn():
 		_show_skill_buttons(actor)
 	else:
-		_clear_children(_command_row)
+		_clear_commands()
 		_enemy_turn_timer.start(enemy_turn_delay)
 
 
@@ -181,7 +206,7 @@ func _on_combatant_defeated(combatant: Combatant) -> void:
 
 func _on_battle_ended(result: Battle.Result) -> void:
 	_enemy_turn_timer.stop()
-	_clear_children(_command_row)
+	_clear_commands()
 	for view in _views.values():
 		view.set_active(false)
 		if result == Battle.Result.VICTORY and view.combatant.team == Combatant.Team.PARTY:
@@ -203,6 +228,7 @@ func _on_battle_ended(result: Battle.Result) -> void:
 	_continue_button.visible = _is_from_game()
 	_restart_button.visible = not _is_from_game()
 	_result_panel.show()
+	(_continue_button if _continue_button.visible else _restart_button).grab_focus()
 
 
 # One line per party member under "Victory!":
@@ -244,6 +270,7 @@ func _add_view(combatant: Combatant) -> void:
 	column.add_child(view)
 	_names[combatant] = _display_name(combatant)
 	view.setup(combatant, _names[combatant])
+	view.tapped.connect(func(tapped_view: BattlerView): tap_combatant(tapped_view.combatant))
 	_views[combatant] = view
 
 
@@ -260,18 +287,13 @@ func _display_name(combatant: Combatant) -> String:
 
 
 func _show_skill_buttons(actor: Combatant) -> void:
-	_clear_children(_command_row)
+	_clear_commands()
 	for skill in actor.skills:
-		var button := Button.new()
-		button.text = tr(skill.name_key)
-		button.pressed.connect(choose_skill.bind(skill))
-		_command_row.add_child(button)
+		_add_command(tr(skill.name_key), choose_skill.bind(skill))
 	# Items: only if the bag holds something usable in battle.
 	if not _battle_items().is_empty():
-		var items_button := Button.new()
-		items_button.text = tr("UI_ITEMS")
-		items_button.pressed.connect(_show_item_buttons)
-		_command_row.add_child(items_button)
+		_add_command(tr("UI_ITEMS"), _show_item_buttons)
+	_focus_first_command()
 
 
 # The consumables in the bag that work in battle (for now: potions).
@@ -287,46 +309,78 @@ func _battle_items() -> Array[ConsumableData]:
 
 
 func _show_item_buttons() -> void:
-	_clear_children(_command_row)
+	_clear_commands()
 	for item in _battle_items():
-		var button := Button.new()
-		button.text = tr("UI_ITEM_COUNT") % [tr(item.name_key), battle.inventory.count(item.id)]
-		button.pressed.connect(choose_item.bind(item))
-		_command_row.add_child(button)
+		_add_command(tr("UI_ITEM_COUNT") % [tr(item.name_key), battle.inventory.count(item.id)], choose_item.bind(item))
 	_add_back_button()
+	_focus_first_command()
 
 
 func _show_ally_buttons(item: ConsumableData) -> void:
-	_clear_children(_command_row)
+	_clear_commands()
 	var hint := Label.new()
 	hint.text = tr("UI_CHOOSE_ALLY")
 	_command_row.add_child(hint)
-	for ally in battle.alive_on_team(Combatant.Team.PARTY):
-		var button := Button.new()
-		button.text = _names[ally]
-		button.pressed.connect(use_item_on.bind(item, ally))
-		_command_row.add_child(button)
+	var allies := battle.alive_on_team(Combatant.Team.PARTY)
+	for ally in allies:
+		_add_command(_names[ally], use_item_on.bind(item, ally))
+	_start_picking(allies, func(ally: Combatant): use_item_on(item, ally))
 	_add_back_button()
+	_focus_first_command()
 
 
 func _add_back_button() -> void:
-	var back := Button.new()
-	back.text = tr("UI_BACK")
-	back.pressed.connect(_show_skill_buttons.bind(battle.current_actor()))
-	_command_row.add_child(back)
+	_add_command(tr("UI_BACK"), _show_skill_buttons.bind(battle.current_actor()))
+	_can_go_back = true
+
+
+# One button of the command row, big enough for a finger.
+func _add_command(text: String, on_pressed: Callable) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.custom_minimum_size = COMMAND_BUTTON_SIZE
+	button.pressed.connect(on_pressed)
+	_command_row.add_child(button)
+	return button
+
+
+# Keyboard and controller start on the first button of the row.
+func _focus_first_command() -> void:
+	for child in _command_row.get_children():
+		if child is Button:
+			child.grab_focus()
+			return
+
+
+# Gold frames on the fighters that can be chosen; `pick` is called with
+# the one the player taps. Buttons with their names stay in the command
+# row too, for keyboard and controller.
+func _start_picking(choices: Array[Combatant], pick: Callable) -> void:
+	_pick = pick
+	for combatant in choices:
+		_views[combatant].set_selectable(true)
+
+
+# Empties the command row and ends any target choice.
+func _clear_commands() -> void:
+	_clear_children(_command_row)
+	_can_go_back = false
+	_pick = Callable()
+	for view in _views.values():
+		view.set_selectable(false)
 
 
 func _show_target_buttons() -> void:
-	_clear_children(_command_row)
+	_clear_commands()
 	var hint := Label.new()
 	hint.text = tr("UI_CHOOSE_TARGET")
 	_command_row.add_child(hint)
-	for target in battle.alive_on_team(Combatant.Team.ENEMY):
-		var button := Button.new()
-		button.text = _names[target]
-		button.pressed.connect(choose_target.bind(target))
-		_command_row.add_child(button)
+	var targets := battle.alive_on_team(Combatant.Team.ENEMY)
+	for target in targets:
+		_add_command(_names[target], choose_target.bind(target))
+	_start_picking(targets, choose_target)
 	_add_back_button()
+	_focus_first_command()
 
 
 func _write_log(line: String) -> void:

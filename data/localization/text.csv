@@ -167,3 +167,6 @@ UI_LOAD_HINT,Choose a save to load.,Scegli un salvataggio da caricare.
 UI_LOAD_FAILED,This save can't be loaded.,Questo salvataggio non si può caricare.
 LOCATION_TEST_FIELD,Test meadow,Prato di prova
 LOCATION_NAMELESS_CAVE,Nameless Cave,Grotta senza nome
+UI_TOUCH_HINT_MOVE,Put your thumb anywhere on this side to walk,Appoggia il pollice su questo lato per camminare
+UI_TOUCH_INTERACT,Interact,Interagisci
+UI_TOUCH_MENU,Menu,Menu
