@@ -9,7 +9,8 @@ class_name GameState
 extends RefCounted
 
 # Bump this when the save format changes, so old saves can be upgraded.
-const SAVE_VERSION := 1
+# Version 2 (PR 14): members also save unlocked skill tree nodes and shrine level.
+const SAVE_VERSION := 2
 # How many party members fight at the same time.
 const MAX_ACTIVE_MEMBERS := 3
 

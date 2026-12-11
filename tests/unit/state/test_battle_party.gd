@@ -56,3 +56,47 @@ func test_heal_party_restores_everyone() -> void:
 	state.find_member(&"nemo").current_hp = 12
 	state.heal_party()
 	assert_eq(state.find_member(&"nemo").current_hp, -1)
+
+
+# --- Levels and experience (PR 14) ----------------------------------------
+
+func test_the_team_fights_at_its_level() -> void:
+	state.find_member(&"nemo").level = 5
+	var setup := BattleParty.prepare(encounter, state, database)
+	var expected := Progression.stats_at_level(database.get_character(&"nemo"), 5)
+	assert_eq(setup.party[0].base_stats.max_hp, expected.max_hp)
+
+
+func _won_battle() -> Battle:
+	var battle := Battle.new(BattleParty.prepare(encounter, state, database))
+	for enemy in battle.alive_on_team(Combatant.Team.ENEMY):
+		enemy.hp = 0
+	return battle
+
+
+func test_experience_is_the_sum_of_the_enemies() -> void:
+	encounter.enemies.append(database.get_enemy(&"corrupted_beast"))
+	var expected := database.get_enemy(&"corrupted_beast").experience * 2
+	assert_eq(BattleParty.experience_reward(_won_battle(), database), expected)
+
+
+func test_fighters_get_everything_the_bench_75_percent() -> void:
+	state.add_member(&"bram")
+	state.add_member(&"lin")
+	var fighters: Array[StringName] = [&"nemo", &"bram"]
+	state.set_active(fighters)
+	var battle := _won_battle()
+	battle.find(&"bram").hp = 0  # knocked out still counts as fighting
+	var total := BattleParty.experience_reward(battle, database)
+	BattleParty.award_experience(battle, state, database)
+	assert_eq(state.find_member(&"nemo").experience, total)
+	assert_eq(state.find_member(&"bram").experience, total)
+	assert_eq(state.find_member(&"lin").experience, int(total * 0.75))
+
+
+func test_report_tells_who_levelled_up() -> void:
+	state.find_member(&"nemo").experience = Progression.experience_to_next_level(1) - 1
+	var report := BattleParty.award_experience(_won_battle(), state, database)
+	assert_eq(report[0].id, &"nemo")
+	assert_eq(report[0].levels_gained, 1)
+	assert_eq(report[0].level, 2)

@@ -100,6 +100,15 @@ func load_last_save() -> void:
 	go_to_location(state.location)
 
 
+# The battle screen calls this once, when a battle started from the game
+# is won, to show the experience on the results panel.
+func reward_victory(battle: Battle) -> Array[Dictionary]:
+	if battle.result != Battle.Result.VICTORY:
+		var nothing: Array[Dictionary] = []
+		return nothing
+	return BattleParty.award_experience(battle, state, database)
+
+
 # The battle screen calls this when the player presses Continue.
 #   defeat              -> Game Over (the state is untouched, so a retry
 #                          starts exactly like the first try)

@@ -11,9 +11,10 @@ Text shown to the player lives in localization files, not in scripts.
 
 | Folder | Holds | Script (in `core/definitions/`) |
 |---|---|---|
-| `characters/` | Party members | `CharacterData` |
-| `enemies/` | Enemy types | `EnemyData` |
+| `characters/` | Party members: level 1 stats, growth per level, skills, skill tree | `CharacterData`, `StatGrowth` |
+| `enemies/` | Enemy types, with the experience they give | `EnemyData` |
 | `skills/` | Attacks, spells, techniques | `SkillData` |
+| `skill_trees/` | One skill tree per character: nodes in four branches (Combo, Magic, Support, Soul), with cost, previous node, shrine level and rewards | `SkillTree`, `SkillTreeNode` |
 | `localization/` | `text.csv`: every visible text, one column per language | - |
 | `cutscenes/` | Cutscenes: a list of steps (move, wait, dialogue, set flag, battle, heal party) and story conditions | `CutsceneData` |
 | `dialogues/` | Conversations: lines (speaker, text key, portrait) and story conditions | `DialogueData` |

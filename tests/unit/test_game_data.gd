@@ -47,8 +47,57 @@ func test_every_skill_used_is_in_the_database() -> void:
 			assert_eq(db.get_skill(skill.id), skill, "%s uses an unknown skill." % owner.id)
 
 
+func test_every_character_grows() -> void:
+	for character in db.characters.values():
+		assert_not_null(character.growth, "%s has no growth per level." % character.id)
+		assert_not_null(character.skill_tree, "%s has no skill tree." % character.id)
+
+
+func test_lin_matches_the_approved_example() -> void:
+	# Approved with Andrea on 11 Dec 2026.
+	var lin := db.get_character(&"lin")
+	var base := lin.base_stats
+	assert_eq([base.max_hp, base.attack, base.defense, base.magic, base.resistance, base.speed],
+		[80, 12, 7, 9, 8, 14])
+	var g := lin.growth
+	assert_eq([g.max_hp, g.attack, g.defense, g.magic, g.resistance, g.speed],
+		[9.0, 1.6, 0.9, 1.2, 1.0, 0.3])
+	var combo_costs: Array[int] = []
+	for node in lin.skill_tree.nodes_in_branch(SkillTreeNode.Branch.COMBO):
+		combo_costs.append(node.cost)
+	assert_eq(combo_costs, [1, 2, 2, 3, 3, 5] as Array[int])
+
+
+func test_every_skill_tree_is_valid() -> void:
+	var stat_names := [&"max_hp", &"attack", &"defense", &"magic", &"resistance", &"speed"]
+	for character in db.characters.values():
+		var tree: SkillTree = character.skill_tree
+		var seen: Array[StringName] = []
+		for node in tree.nodes:
+			var where := "%s / %s" % [character.id, node.id]
+			assert_false(seen.has(node.id), "Duplicate node id: %s" % where)
+			seen.append(node.id)
+			assert_true(node.cost in [1, 2, 3, 5], "%s: cost must be 1, 2, 3 or 5." % where)
+			if node.stat != &"":
+				assert_true(node.stat in stat_names, "%s: unknown stat '%s'." % [where, node.stat])
+			if node.unlocks_skill != null:
+				assert_eq(db.get_skill(node.unlocks_skill.id), node.unlocks_skill, "%s: skill not in data/skills/." % where)
+			if node.requires != &"":
+				var previous := tree.find_node(node.requires)
+				assert_not_null(previous, "%s needs a node that does not exist." % where)
+				if previous != null:
+					assert_eq(previous.branch, node.branch, "%s: the previous node is in another branch." % where)
+					assert_true(previous.cost <= node.cost, "%s: deeper nodes must not cost less." % where)
+		for branch in SkillTreeNode.Branch.values():
+			assert_false(tree.nodes_in_branch(branch).is_empty(), "%s has an empty branch." % character.id)
+
+
 func test_every_visible_name_is_translated() -> void:
 	var keys: Array[String] = []
+	for character in db.characters.values():
+		for node in character.skill_tree.nodes:
+			keys.append(node.name_key)
+			keys.append(node.description_key)
 	for entry in db.characters.values() + db.enemies.values() + db.skills.values():
 		keys.append(entry.name_key)
 	for skill in db.skills.values():

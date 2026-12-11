@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = &"lin_air_slash"
+name_key = "SKILL_LIN_AIR_SLASH_NAME"
+description_key = "SKILL_LIN_AIR_SLASH_DESC"
+kind = 0
+target = 0
+element = 5
+power = 16
+guard_damage = 1
