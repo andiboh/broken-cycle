@@ -10,6 +10,7 @@
 #   battle.start()                       # first turn_started
 #   if battle.is_party_turn():
 #       battle.use_skill(skill, target)  # the player's choice
+#       (or battle.use_item(potion, ally): an item also costs the turn)
 #   else:
 #       battle.run_enemy_turn()          # the enemy decides by itself
 #   ...repeat until battle_ended.
@@ -25,7 +26,9 @@ signal battle_started
 signal turn_started(actor: Combatant)
 signal timeline_changed(upcoming: Array[Combatant])
 signal skill_used(user: Combatant, skill: SkillData, targets: Array[Combatant])
+signal item_used(user: Combatant, item: ConsumableData, target: Combatant)
 signal damage_dealt(target: Combatant, amount: int)
+signal healed(target: Combatant, amount: int)
 signal guard_changed(target: Combatant, guard: int)
 signal staggered(target: Combatant)
 signal recovered(target: Combatant)
@@ -34,14 +37,22 @@ signal battle_ended(result: Result)
 
 var combatants: Array[Combatant] = []
 var result: Result = Result.NONE
+# The party's bag, for the Items command. Null = no items in this battle.
+# The battle scene hands over a COPY of the real bag: if the battle is lost
+# and the player picks Retry, the potions are all still there. After a win
+# BattleParty.store_used_items takes the used ones out of the real bag.
+var inventory: Inventory
+# Ids of the items used in this battle, one entry per item.
+var used_items: Array[StringName] = []
 
-var _setup: BattleSetup
+# The description of this battle (who fights, rewards, scripted defeat).
+var setup: BattleSetup
 var _timeline := TurnTimeline.new()
 var _current: Combatant
 
 
-func _init(setup: BattleSetup) -> void:
-	_setup = setup
+func _init(battle_setup: BattleSetup) -> void:
+	setup = battle_setup
 	for data in setup.party:
 		var member := Combatant.from_character(data)
 		member.cannot_fall = setup.is_scripted_defeat and setup.survivor_ids.has(data.id)
@@ -105,6 +116,35 @@ func use_skill(skill: SkillData, target: Combatant) -> bool:
 
 	_end_turn()
 	return true
+
+
+# A party member uses an item from the bag on an ally. Like a skill, it
+# costs the turn (decided with Andrea, 11 Dec 2026). Returns false (and
+# changes nothing, the potion stays in the bag) if it is not allowed.
+func use_item(item: ConsumableData, target: Combatant) -> bool:
+	if not can_use_item(item, target):
+		return false
+	inventory.remove(item.id)
+	used_items.append(item.id)
+	item_used.emit(_current, item, target)
+	var amount := mini(item.heal_hp, target.stats.max_hp - target.hp)
+	target.hp += amount
+	healed.emit(target, amount)
+	_end_turn()
+	return true
+
+
+func can_use_item(item: ConsumableData, target: Combatant) -> bool:
+	return (is_party_turn()
+		and inventory != null
+		and item != null
+		and item.usable_in_battle()
+		and inventory.has(item.id)
+		# Potions heal living allies. (Reviving a fallen ally is not
+		# designed yet.)
+		and target != null
+		and target.team == Combatant.Team.PARTY
+		and target.is_alive())
 
 
 # Lets the enemy whose turn it is act on its own.
@@ -182,7 +222,7 @@ func _begin_next_turn() -> void:
 func _check_end() -> void:
 	if alive_on_team(Combatant.Team.ENEMY).is_empty():
 		_finish(Result.VICTORY)
-	elif _setup.is_scripted_defeat and _only_survivors_left():
+	elif setup.is_scripted_defeat and _only_survivors_left():
 		_finish(Result.SCRIPTED_END)
 	elif alive_on_team(Combatant.Team.PARTY).is_empty():
 		_finish(Result.DEFEAT)

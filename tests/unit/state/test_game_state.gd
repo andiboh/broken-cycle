@@ -143,3 +143,34 @@ func test_old_saves_without_a_tree_still_load() -> void:
 	assert_eq(member.level, 3)
 	assert_true(member.unlocked_nodes.is_empty())
 	assert_eq(member.shrine_level, 0)
+
+
+func test_real_new_game_starts_with_potions_and_scales() -> void:
+	var fresh := GameState.from_new_game(load("res://data/new_game.tres"))
+	assert_eq(fresh.inventory.count(&"potion"), 3)
+	assert_eq(fresh.inventory.scales, 50)
+
+
+func test_round_trip_keeps_the_bag_and_fragments() -> void:
+	state.add_member(&"lin")
+	state.inventory.add(&"potion", 5)
+	state.inventory.add(&"pulsing_stone")
+	state.inventory.add_scales(321)
+	state.transformation_fragments = 2
+	state.find_member(&"lin").equipment[EquipmentData.Slot.WEAPON] = &"lin_wind_blade_epic"
+	var copy := GameState.from_dict(JSON.parse_string(JSON.stringify(state.to_dict())))
+	assert_eq(copy.inventory.count(&"potion"), 5)
+	assert_eq(copy.inventory.count(&"pulsing_stone"), 1)
+	assert_eq(copy.inventory.scales, 321)
+	assert_eq(copy.transformation_fragments, 2)
+	assert_eq(copy.find_member(&"lin").equipment[EquipmentData.Slot.WEAPON], &"lin_wind_blade_epic")
+
+
+func test_old_saves_without_a_bag_still_load() -> void:
+	# A version 2 save has no inventory, fragments or equipment.
+	var old := {"save_version": 2, "members": [{"id": "nemo", "level": 3}]}
+	var copy := GameState.from_dict(old)
+	assert_eq(copy.inventory.scales, 0)
+	assert_true(copy.inventory.item_ids().is_empty())
+	assert_eq(copy.transformation_fragments, 0)
+	assert_true(copy.find_member(&"nemo").equipment.is_empty())

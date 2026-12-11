@@ -75,3 +75,27 @@ func test_from_the_game_the_current_team_fights_with_its_hp() -> void:
 	assert_eq(party[0].hp, 33)
 	Game.pending_battle = null
 	Game.state = saved_state
+
+
+func test_items_command_heals_with_a_potion() -> void:
+	# Run by itself, the scene puts 3 test potions in the bag.
+	_play_until_party_turn()
+	var actor: Combatant = scene.battle.current_actor()
+	var labels: Array[String] = []
+	for child in scene.get_node("%CommandRow").get_children():
+		if child is Button:
+			labels.append(child.text)
+	assert_has(labels, tr("UI_ITEMS"))
+	actor.hp -= 20
+	var potion: ConsumableData = Game.database.get_item(&"potion")
+	scene.choose_item(potion)
+	scene.use_item_on(potion, actor)
+	assert_eq(actor.hp, actor.stats.max_hp)
+	assert_eq(scene.battle.inventory.count(&"potion"), 2)
+
+
+func _play_until_party_turn() -> void:
+	for i in 20:
+		if scene.battle.is_party_turn():
+			return
+		scene.play_enemy_turn()

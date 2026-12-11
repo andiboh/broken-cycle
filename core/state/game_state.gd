@@ -10,7 +10,8 @@ extends RefCounted
 
 # Bump this when the save format changes, so old saves can be upgraded.
 # Version 2 (PR 14): members also save unlocked skill tree nodes and shrine level.
-const SAVE_VERSION := 2
+# Version 3 (PR 15): bag, Scales, transformation fragments, worn equipment.
+const SAVE_VERSION := 3
 # How many party members fight at the same time.
 const MAX_ACTIVE_MEMBERS := 3
 
@@ -32,6 +33,11 @@ var field_position: Vector2 = Vector2.ZERO
 var has_field_position: bool = false
 # Steps left before a repellent wears off (0 = no repellent active).
 var repel_steps_left: int = 0
+# The shared bag and the Scales (the money).
+var inventory := Inventory.new()
+# Transformation fragments collected from bosses. Only counted for now:
+# they will matter when the transformation exists.
+var transformation_fragments: int = 0
 
 
 # A fresh game, as described by a NewGameData file.
@@ -40,6 +46,10 @@ static func from_new_game(data: NewGameData) -> GameState:
 	for id in data.starting_party:
 		state.add_member(id)
 	state.location = data.starting_location
+	state.inventory.add_scales(data.starting_scales)
+	for item in data.starting_items:
+		if item != null:
+			state.inventory.add(item.id)
 	return state
 
 
@@ -123,6 +133,8 @@ func to_dict() -> Dictionary:
 		"location": String(location),
 		"play_time_seconds": play_time_seconds,
 		"repel_steps_left": repel_steps_left,
+		"inventory": inventory.to_dict(),
+		"transformation_fragments": transformation_fragments,
 		"field_position": {"x": field_position.x, "y": field_position.y} if has_field_position else null,
 	}
 
@@ -141,6 +153,8 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.location = StringName(data.get("location", ""))
 	state.play_time_seconds = float(data.get("play_time_seconds", 0.0))
 	state.repel_steps_left = int(data.get("repel_steps_left", 0))
+	state.inventory = Inventory.from_dict(data.get("inventory", {}))
+	state.transformation_fragments = int(data.get("transformation_fragments", 0))
 	var position_data: Variant = data.get("field_position")
 	if position_data is Dictionary:
 		state.field_position = Vector2(float(position_data.get("x", 0.0)), float(position_data.get("y", 0.0)))

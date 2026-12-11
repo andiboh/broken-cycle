@@ -65,3 +65,35 @@ TREE_PH_SOUL_NAME,Soul (to be designed),Anima (da progettare)
 TREE_PH_SOUL_DESC,Placeholder. Needs the first shrine trial.,Segnaposto. Richiede la prima prova del santuario.
 UI_EXPERIENCE_GAINED,%s +%d EXP,%s +%d EXP
 UI_LEVEL_UP,%s +%d EXP · Level %d!,%s +%d EXP · Livello %d!
+ITEM_CATEGORY_CONSUMABLE,Consumables,Consumabili
+ITEM_CATEGORY_EQUIPMENT,Equipment,Equipaggiamento
+ITEM_CATEGORY_KEY_ITEM,Key Items,Oggetti chiave
+ITEM_CATEGORY_MATERIAL,Materials,Materiali
+RARITY_COMMON,Common,Comune
+RARITY_UNCOMMON,Uncommon,Non comune
+RARITY_RARE,Rare,Raro
+RARITY_EPIC,Epic,Epico
+RARITY_LEGENDARY,Legendary,Leggendario
+CURRENCY_SCALES,Scales,Scaglie
+ITEM_POTION_NAME,Potion,Pozione
+ITEM_POTION_DESC,Restores 50 HP to one ally. (Placeholder),Ripristina 50 PV a un alleato. (Segnaposto)
+ITEM_CORRUPTED_FANG_NAME,Corrupted Fang,Zanna corrotta
+ITEM_CORRUPTED_FANG_DESC,"Blackened by the frost. Merchants pay a fair price for it, and some trade it.","Annerita dal gelo. I mercanti la pagano un buon prezzo, e qualcuno la baratta."
+ITEM_PULSING_STONE_NAME,Pulsing Stone,Pietra pulsante
+ITEM_PULSING_STONE_DESC,It pulses with an ancient energy. Parting with it feels like a mistake.,Pulsa di un'energia antica. Separarsene sembra un errore.
+ITEM_LIN_WIND_BLADE_NAME,Wind Blade,Lama del vento
+ITEM_LIN_WIND_BLADE_DESC,A light blade for Lin. (Placeholder),Una lama leggera per Lin. (Segnaposto)
+EQUIP_EFFECT_MAX_HP_5,Max HP +5%,PV massimi +5%
+EQUIP_EFFECT_MAX_HP_8,Max HP +8%,PV massimi +8%
+EQUIP_EFFECT_ATTACK_3,Attack +3%,Attacco +3%
+EQUIP_EFFECT_ATTACK_5,Attack +5%,Attacco +5%
+EQUIP_EFFECT_LEGENDARY_PLACEHOLDER,Unique effect (to be designed),Effetto unico (da progettare)
+SHOP_TEST_NAME,Test Shop,Negozio di prova
+UI_ITEMS,Items,Oggetti
+UI_CHOOSE_ALLY,Choose an ally:,Scegli un alleato:
+UI_ITEM_COUNT,%s x%d,%s x%d
+LOG_ITEM_USED,%s uses %s.,%s usa %s.
+LOG_HEALED,%s recovers %d HP.,%s recupera %d PV.
+UI_SCALES_GAINED,+%d Scales,+%d Scaglie
+UI_ITEM_FOUND,Found: %s,Trovato: %s
+UI_FRAGMENTS_GAINED,Transformation fragments +%d,Frammenti di trasformazione +%d

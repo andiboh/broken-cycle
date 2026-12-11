@@ -13,6 +13,9 @@ const BattlerViewScene := preload("res://presentation/battle/battler_view.tscn")
 @export var setup: BattleSetup
 # Seconds an enemy "thinks" before acting, so the player can follow.
 @export var enemy_turn_delay: float = 0.7
+# Items in the bag when this scene runs by itself (F6, for testing).
+# Started from the game, the party's real bag is used instead.
+@export var test_items: Array[ItemData] = []
 
 var battle: Battle
 
@@ -57,6 +60,8 @@ func start_battle() -> void:
 	battle.turn_started.connect(_on_turn_started)
 	battle.timeline_changed.connect(_on_timeline_changed)
 	battle.skill_used.connect(_on_skill_used)
+	battle.item_used.connect(_on_item_used)
+	battle.healed.connect(_on_healed)
 	battle.damage_dealt.connect(_on_damage_dealt)
 	battle.guard_changed.connect(_on_guard_changed)
 	battle.staggered.connect(_on_staggered)
@@ -64,9 +69,15 @@ func start_battle() -> void:
 	battle.combatant_defeated.connect(_on_combatant_defeated)
 	battle.battle_ended.connect(_on_battle_ended)
 
-	# Wounds from earlier fights carry over.
+	# Wounds from earlier fights carry over. The battle gets a COPY of the
+	# bag: a lost battle must not cost potions (see Battle.inventory).
 	if _is_from_game():
 		BattleParty.apply_hp(battle, Game.state)
+		battle.inventory = Game.state.inventory.copy()
+	else:
+		battle.inventory = Inventory.new()
+		for item in test_items:
+			battle.inventory.add(item.id)
 	for combatant in battle.combatants:
 		_add_view(combatant)
 	battle.start()
@@ -85,6 +96,15 @@ func choose_skill(skill: SkillData) -> void:
 
 func choose_target(target: Combatant) -> void:
 	battle.use_skill(_chosen_skill, target)
+
+
+# The Items command: the potions in the bag, then the ally to heal.
+func choose_item(item: ConsumableData) -> void:
+	_show_ally_buttons(item)
+
+
+func use_item_on(item: ConsumableData, ally: Combatant) -> void:
+	battle.use_item(item, ally)
 
 
 func play_enemy_turn() -> void:
@@ -126,6 +146,15 @@ func _on_skill_used(user: Combatant, skill: SkillData, _targets: Array[Combatant
 	_write_log(tr("LOG_SKILL_USED") % [_names[user], tr(skill.name_key)])
 
 
+func _on_item_used(user: Combatant, item: ConsumableData, _target: Combatant) -> void:
+	_write_log(tr("LOG_ITEM_USED") % [_names[user], tr(item.name_key)])
+
+
+func _on_healed(target: Combatant, amount: int) -> void:
+	_views[target].refresh()
+	_write_log(tr("LOG_HEALED") % [_names[target], amount])
+
+
 func _on_damage_dealt(target: Combatant, amount: int) -> void:
 	_views[target].show_damage(amount)
 	_write_log(tr("LOG_DAMAGE") % [_names[target], amount])
@@ -162,7 +191,9 @@ func _on_battle_ended(result: Battle.Result) -> void:
 			_result_label.text = tr("UI_VICTORY")
 			# Experience only counts in the real game, not in a test battle.
 			if _is_from_game():
-				_show_experience(Game.reward_victory(battle))
+				var rewards := Game.reward_victory(battle)
+				_show_experience(rewards.experience)
+				_show_loot(rewards.loot)
 		Battle.Result.DEFEAT:
 			_result_label.text = tr("UI_DEFEAT")
 		Battle.Result.SCRIPTED_END:
@@ -185,6 +216,19 @@ func _show_experience(report: Array[Dictionary]) -> void:
 			lines.append(tr("UI_LEVEL_UP") % [member_name, entry.experience, entry.level])
 		else:
 			lines.append(tr("UI_EXPERIENCE_GAINED") % [member_name, entry.experience])
+	_result_label.text = "\n".join(lines)
+
+
+# Scales, items and fragments under the experience lines.
+func _show_loot(loot: Dictionary) -> void:
+	var lines: Array[String] = [_result_label.text]
+	if loot.scales > 0:
+		lines.append(tr("UI_SCALES_GAINED") % loot.scales)
+	for item_id in loot.items:
+		var item := Game.database.get_item(item_id)
+		lines.append(tr("UI_ITEM_FOUND") % (tr(item.name_key) if item != null else String(item_id)))
+	if loot.fragments > 0:
+		lines.append(tr("UI_FRAGMENTS_GAINED") % loot.fragments)
 	_result_label.text = "\n".join(lines)
 
 
@@ -222,6 +266,54 @@ func _show_skill_buttons(actor: Combatant) -> void:
 		button.text = tr(skill.name_key)
 		button.pressed.connect(choose_skill.bind(skill))
 		_command_row.add_child(button)
+	# Items: only if the bag holds something usable in battle.
+	if not _battle_items().is_empty():
+		var items_button := Button.new()
+		items_button.text = tr("UI_ITEMS")
+		items_button.pressed.connect(_show_item_buttons)
+		_command_row.add_child(items_button)
+
+
+# The consumables in the bag that work in battle (for now: potions).
+func _battle_items() -> Array[ConsumableData]:
+	var usable: Array[ConsumableData] = []
+	if battle.inventory == null:
+		return usable
+	for item_id in battle.inventory.item_ids():
+		var item := Game.database.get_item(item_id) as ConsumableData
+		if item != null and item.usable_in_battle():
+			usable.append(item)
+	return usable
+
+
+func _show_item_buttons() -> void:
+	_clear_children(_command_row)
+	for item in _battle_items():
+		var button := Button.new()
+		button.text = tr("UI_ITEM_COUNT") % [tr(item.name_key), battle.inventory.count(item.id)]
+		button.pressed.connect(choose_item.bind(item))
+		_command_row.add_child(button)
+	_add_back_button()
+
+
+func _show_ally_buttons(item: ConsumableData) -> void:
+	_clear_children(_command_row)
+	var hint := Label.new()
+	hint.text = tr("UI_CHOOSE_ALLY")
+	_command_row.add_child(hint)
+	for ally in battle.alive_on_team(Combatant.Team.PARTY):
+		var button := Button.new()
+		button.text = _names[ally]
+		button.pressed.connect(use_item_on.bind(item, ally))
+		_command_row.add_child(button)
+	_add_back_button()
+
+
+func _add_back_button() -> void:
+	var back := Button.new()
+	back.text = tr("UI_BACK")
+	back.pressed.connect(_show_skill_buttons.bind(battle.current_actor()))
+	_command_row.add_child(back)
 
 
 func _show_target_buttons() -> void:
@@ -234,10 +326,7 @@ func _show_target_buttons() -> void:
 		button.text = _names[target]
 		button.pressed.connect(choose_target.bind(target))
 		_command_row.add_child(button)
-	var back := Button.new()
-	back.text = tr("UI_BACK")
-	back.pressed.connect(_show_skill_buttons.bind(battle.current_actor()))
-	_command_row.add_child(back)
+	_add_back_button()
 
 
 func _write_log(line: String) -> void:

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"pulsing_stone"
+name_key = "ITEM_PULSING_STONE_NAME"
+description_key = "ITEM_PULSING_STONE_DESC"
+category = 3
+price = 10

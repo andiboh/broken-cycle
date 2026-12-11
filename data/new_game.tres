@@ -1,8 +1,12 @@
 [gd_resource type="Resource" script_class="NewGameData" format=3]
 
 [ext_resource type="Script" path="res://core/definitions/new_game_data.gd" id="1_6eqvl"]
+[ext_resource type="Script" path="res://core/definitions/item_data.gd" id="2_item"]
+[ext_resource type="Resource" path="res://data/items/consumables/potion.tres" id="3_potion"]
 
 [resource]
 script = ExtResource("1_6eqvl")
 starting_party = Array[StringName]([&"nemo"])
 starting_location = &"nameless_cave"
+starting_scales = 50
+starting_items = Array[ExtResource("2_item")]([ExtResource("3_potion"), ExtResource("3_potion"), ExtResource("3_potion")])
