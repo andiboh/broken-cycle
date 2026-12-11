@@ -170,3 +170,34 @@ LOCATION_NAMELESS_CAVE,Nameless Cave,Grotta senza nome
 UI_TOUCH_HINT_MOVE,Put your thumb anywhere on this side to walk,Appoggia il pollice su questo lato per camminare
 UI_TOUCH_INTERACT,Interact,Interagisci
 UI_TOUCH_MENU,Menu,Menu
+TREE_BRAM_STEADY_GUARD_NAME,Steady Guard,Guardia salda
+TREE_BRAM_STEADY_GUARD_DESC,Defend heals 15% of max HP instead of 10%. Needs the first shrine trial. (Placeholder),Difendi cura il 15% dei PV massimi invece del 10%. Richiede la prima prova del santuario. (Segnaposto)
+COMBO_LIN_TWIN_GALE_NAME,Twin Gale,Raffica gemella
+COMBO_LIN_TWIN_GALE_DESC,Lin's secret finisher: the wind strikes twice. (Placeholder name),Il finale segreto di Lin: il vento colpisce due volte. (Nome segnaposto)
+ELEMENT_NONE,No element,Nessun elemento
+ELEMENT_WATER,Water,Acqua
+ELEMENT_FIRE,Fire,Fuoco
+ELEMENT_ICE,Ice,Ghiaccio
+ELEMENT_LIGHTNING,Lightning,Fulmine
+ELEMENT_WIND,Wind,Vento
+ELEMENT_EARTH,Earth,Terra
+ELEMENT_PRIMORDIAL,Primordial,Primordiale
+ELEMENT_ANTI,Anti-element,Anti-elemento
+UI_DEFEND,Defend,Difendi
+UI_TECHNIQUES,Techniques,Tecniche
+UI_TECHNIQUE_COST,%s %d CP,%s %d PC
+UI_COMBO_POINTS,CP %d/%d,PC %d/%d
+UI_DEFENDING,DEF,DIF
+UI_WEAK_HIT,WEAK!,DEBOLE!
+UI_RESIST_HIT,RESISTS,RESISTE
+UI_WEAK_NOTE,weak,debole
+UI_RESIST_NOTE,resists,resiste
+UI_ELEMENT_NOTE,%s · %s,%s · %s
+LOG_DEFEND,%s defends and recovers %d HP.,%s si difende e recupera %d PV.
+LOG_SECRET_COMBO,Secret combo: %s!,Combo segreta: %s!
+LOG_NEW_COMBO,Secret combo: %s! New in the Combo Book.,Combo segreta: %s! Annotata nel Libro delle combo.
+UI_COMBO_BOOK,Combo Book,Libro delle combo
+UI_COMBO_BOOK_HINT,Secret combos already pulled off. ??? = still to discover.,Le combo segrete già riuscite. ??? = ancora da scoprire.
+UI_COMBO_UNKNOWN,???,???
+UI_COMBO_BOOK_EMPTY,%s has no secret combos yet.,%s non ha ancora combo segrete.
+UI_BACK_TO_TREE,Back to the tree,Torna all'albero

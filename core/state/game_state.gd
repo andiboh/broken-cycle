@@ -11,7 +11,8 @@ extends RefCounted
 # Bump this when the save format changes, so old saves can be upgraded.
 # Version 2 (PR 14): members also save unlocked skill tree nodes and shrine level.
 # Version 3 (PR 15): bag, Scales, transformation fragments, worn equipment.
-const SAVE_VERSION := 3
+# Version 4 (PR 18): bestiary (weaknesses found) and Combo Book.
+const SAVE_VERSION := 4
 # How many party members fight at the same time.
 const MAX_ACTIVE_MEMBERS := 3
 
@@ -38,6 +39,10 @@ var inventory := Inventory.new()
 # Transformation fragments collected from bosses. Only counted for now:
 # they will matter when the transformation exists.
 var transformation_fragments: int = 0
+# Weaknesses and resistances found by hitting enemies.
+var bestiary := Bestiary.new()
+# Secret combos already pulled off.
+var combo_book := ComboBook.new()
 
 
 # A fresh game, as described by a NewGameData file.
@@ -164,6 +169,8 @@ func to_dict() -> Dictionary:
 		"repel_steps_left": repel_steps_left,
 		"inventory": inventory.to_dict(),
 		"transformation_fragments": transformation_fragments,
+		"bestiary": bestiary.to_dict(),
+		"combo_book": combo_book.to_list(),
 		"field_position": {"x": field_position.x, "y": field_position.y} if has_field_position else null,
 	}
 
@@ -184,6 +191,8 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.repel_steps_left = int(data.get("repel_steps_left", 0))
 	state.inventory = Inventory.from_dict(data.get("inventory", {}))
 	state.transformation_fragments = int(data.get("transformation_fragments", 0))
+	state.bestiary = Bestiary.from_dict(data.get("bestiary", {}))
+	state.combo_book = ComboBook.from_list(data.get("combo_book", []))
 	var position_data: Variant = data.get("field_position")
 	if position_data is Dictionary:
 		state.field_position = Vector2(float(position_data.get("x", 0.0)), float(position_data.get("y", 0.0)))

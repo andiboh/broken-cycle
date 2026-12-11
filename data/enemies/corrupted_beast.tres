@@ -17,6 +17,7 @@ speed = 9
 script = ExtResource("1_lnhj4")
 id = &"corrupted_beast"
 name_key = "ENEMY_CORRUPTED_BEAST_NAME"
+element = 6
 stats = SubResource("Resource_58llk")
 skills = Array[ExtResource("2_s2bb5")]([ExtResource("3_fsac2")])
 experience = 10

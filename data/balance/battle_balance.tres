@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="BattleBalance" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/battle_balance.gd" id="1_balance"]
+
+[resource]
+script = ExtResource("1_balance")
+timeline_scale = 1000
+minimum_damage = 1
+staggered_damage_multiplier = 1.5
+weakness_damage_multiplier = 1.5
+weakness_guard_multiplier = 2.0
+resistance_damage_multiplier = 0.5
+defend_damage_multiplier = 0.5
+defend_heal_percent = 10
+defend_heal_percent_improved = 15
+max_combo_points = 5
+combo_points_gained = Dictionary[StringName, int]({
+&"basic_attack": 1
+})
+combo_costs = Dictionary[StringName, int]({
+&"lin_air_slash": 2,
+&"lin_cyclone": 5,
+&"lin_double_strike": 1
+})
+secret_finisher_damage_multiplier = 2.0
+transformation_bar_max = 100
+transformation_charge_guard_break = 30
+transformation_charge_staggered_hit = 15
+transformation_charge_personal_trait = 10
+transformation_charge_attack = 5
+transformation_base_turns = 3
+squad_bar_max = 100
+squad_charge_heal_ally = 15
+squad_charge_support = 15
+squad_charge_defend = 5
+squad_charge_swap = 10
+squad_charge_pair_technique = 20
+squad_charge_attack = 0

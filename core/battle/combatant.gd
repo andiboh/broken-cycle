@@ -27,6 +27,19 @@ var is_staggered: bool = false
 # Story protection: in a scripted defeat, survivors and enemies never drop below 1 HP.
 var cannot_fall: bool = false
 
+# Defend: true from the Defend command until this fighter's next turn.
+var is_defending: bool = false
+# Combo points (party only): 0 at the start of every battle.
+var combo_points: int = 0
+# Ids of the skills used on this fighter's last turns, oldest first. A
+# turn spent on something else (Defend, an item) empties it: secret
+# combos need CONSECUTIVE turns.
+var recent_skills: Array[StringName] = []
+# Secret combos this fighter knows (from the character data).
+var combo_sequences: Array[ComboSequence] = []
+# Skill tree effects, for example &"better_defend".
+var passive_effects: Array[StringName] = []
+
 
 func _init(p_team: Team, p_id: StringName, p_data_id: StringName, p_name_key: String,
 		p_element: Element.Type, p_stats: Stats, p_skills: Array[SkillData]) -> void:
@@ -42,8 +55,11 @@ func _init(p_team: Team, p_id: StringName, p_data_id: StringName, p_name_key: St
 
 
 static func from_character(data: CharacterData) -> Combatant:
-	return Combatant.new(Team.PARTY, data.id, data.id, data.name_key,
+	var c := Combatant.new(Team.PARTY, data.id, data.id, data.name_key,
 		data.element, data.base_stats, data.skills)
+	c.combo_sequences = data.combo_sequences.duplicate()
+	c.passive_effects = data.passive_effects.duplicate()
+	return c
 
 
 static func from_enemy(data: EnemyData, instance_id: StringName) -> Combatant:

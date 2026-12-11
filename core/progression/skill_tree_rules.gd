@@ -90,6 +90,16 @@ static func has_effect(tree: SkillTree, member: PartyMemberState, effect: String
 	return false
 
 
+# Every special effect of the unlocked nodes (for example &"better_defend"),
+# for the battle.
+static func unlocked_effects(tree: SkillTree, member: PartyMemberState) -> Array[StringName]:
+	var result: Array[StringName] = []
+	for node in _unlocked(tree, member):
+		if node.effect != &"" and not result.has(node.effect):
+			result.append(node.effect)
+	return result
+
+
 static func _unlocked(tree: SkillTree, member: PartyMemberState) -> Array[SkillTreeNode]:
 	var result: Array[SkillTreeNode] = []
 	for node_id in member.unlocked_nodes:

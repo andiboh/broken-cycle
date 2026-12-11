@@ -20,6 +20,9 @@ const COMMAND_BUTTON_SIZE := Vector2(72, 32)
 # Items in the bag when this scene runs by itself (F6, for testing).
 # Started from the game, the party's real bag is used instead.
 @export var test_items: Array[ItemData] = []
+# Run by itself, the party knows every skill of its tree (so Lin's
+# techniques and her secret combo can be tried with F6).
+@export var test_learn_whole_tree: bool = true
 
 var battle: Battle
 
@@ -49,6 +52,8 @@ func _ready() -> void:
 	# An empty party in the file means "the current team" (see BattleParty).
 	if _is_from_game():
 		setup = BattleParty.prepare(Game.pending_battle, Game.state, Game.database)
+	elif test_learn_whole_tree:
+		setup = _with_whole_trees(setup)
 	_restart_button.text = tr("UI_RESTART")
 	_restart_button.pressed.connect(start_battle)
 	_continue_button.text = tr("UI_CONTINUE")
@@ -79,6 +84,14 @@ func start_battle() -> void:
 	battle.recovered.connect(_on_recovered)
 	battle.combatant_defeated.connect(_on_combatant_defeated)
 	battle.battle_ended.connect(_on_battle_ended)
+	battle.defended.connect(_on_defended)
+	battle.defend_ended.connect(_on_defend_ended)
+	battle.element_matchup.connect(_on_element_matchup)
+	battle.combo_points_changed.connect(_on_combo_points_changed)
+	battle.secret_combo.connect(_on_secret_combo)
+	# Weaknesses found and secret combos are written in the playthrough.
+	battle.bestiary = Game.state.bestiary
+	battle.combo_book = Game.state.combo_book
 
 	# Wounds from earlier fights carry over. The battle gets a COPY of the
 	# bag: a lost battle must not cost potions (see Battle.inventory).
@@ -98,11 +111,17 @@ func start_battle() -> void:
 # Buttons call these. They are public so tests can "press" them too.
 
 func choose_skill(skill: SkillData) -> void:
+	if not battle.can_use_skill(skill):
+		return
 	_chosen_skill = skill
 	if skill.target == SkillData.Target.SINGLE_ENEMY:
 		_show_target_buttons()
 	else:
 		battle.use_skill(skill, null)
+
+
+func choose_defend() -> void:
+	battle.defend()
 
 
 func choose_target(target: Combatant) -> void:
@@ -199,6 +218,33 @@ func _on_recovered(target: Combatant) -> void:
 	_write_log(tr("LOG_RECOVERED") % _names[target])
 
 
+func _on_defended(user: Combatant, amount: int) -> void:
+	_views[user].refresh()
+	_write_log(tr("LOG_DEFEND") % [_names[user], amount])
+
+
+func _on_defend_ended(user: Combatant) -> void:
+	_views[user].refresh()
+
+
+func _on_element_matchup(target: Combatant, _element: Element.Type, matchup: BattleRules.Matchup) -> void:
+	match matchup:
+		BattleRules.Matchup.WEAK:
+			_views[target].show_popup(tr("UI_WEAK_HIT"), BattlerView.WEAK_COLOR)
+		BattleRules.Matchup.RESISTANT:
+			_views[target].show_popup(tr("UI_RESIST_HIT"), BattlerView.RESIST_COLOR)
+
+
+func _on_combo_points_changed(combatant: Combatant, _points: int) -> void:
+	_views[combatant].refresh()
+
+
+func _on_secret_combo(_user: Combatant, sequence: ComboSequence, first_time: bool) -> void:
+	var combo_name := tr(sequence.name_key)
+	_show_banner(combo_name)
+	_write_log(tr("LOG_NEW_COMBO" if first_time else "LOG_SECRET_COMBO") % combo_name)
+
+
 func _on_combatant_defeated(combatant: Combatant) -> void:
 	_views[combatant].refresh()
 	_write_log(tr("LOG_DEFEATED") % _names[combatant])
@@ -286,13 +332,35 @@ func _display_name(combatant: Combatant) -> String:
 	return base
 
 
+# The main commands of a turn:
+#   [Attack] [Techniques] [Defend] [Items]
+# The first skill of a character is the basic attack; the others (Combo
+# branch techniques) are grouped under Techniques, with their CP cost.
 func _show_skill_buttons(actor: Combatant) -> void:
 	_clear_commands()
-	for skill in actor.skills:
-		_add_command(tr(skill.name_key), choose_skill.bind(skill))
+	if not actor.skills.is_empty():
+		_add_command(tr(actor.skills[0].name_key), choose_skill.bind(actor.skills[0]))
+	if actor.skills.size() > 1:
+		_add_command(tr("UI_TECHNIQUES"), _show_technique_buttons.bind(actor))
+	_add_command(tr("UI_DEFEND"), choose_defend)
 	# Items: only if the bag holds something usable in battle.
 	if not _battle_items().is_empty():
 		_add_command(tr("UI_ITEMS"), _show_item_buttons)
+	_focus_first_command()
+
+
+# One button per technique: "Air Slash 2 CP". A technique you can't pay
+# for yet is greyed out (a finger can't press it by mistake).
+func _show_technique_buttons(actor: Combatant) -> void:
+	_clear_commands()
+	for i in range(1, actor.skills.size()):
+		var skill := actor.skills[i]
+		var cost := BattleRules.combo_cost(skill)
+		var text := tr("UI_TECHNIQUE_COST") % [tr(skill.name_key), cost] if cost > 0 else tr(skill.name_key)
+		var button := _add_command(text, choose_skill.bind(skill))
+		button.disabled = not battle.can_use_skill(skill)
+		button.tooltip_text = tr(skill.description_key)
+	_add_back_button()
 	_focus_first_command()
 
 
@@ -347,7 +415,7 @@ func _add_command(text: String, on_pressed: Callable) -> Button:
 # Keyboard and controller start on the first button of the row.
 func _focus_first_command() -> void:
 	for child in _command_row.get_children():
-		if child is Button:
+		if child is Button and not child.disabled:
 			child.grab_focus()
 			return
 
@@ -368,6 +436,7 @@ func _clear_commands() -> void:
 	_pick = Callable()
 	for view in _views.values():
 		view.set_selectable(false)
+		view.set_note("")
 
 
 func _show_target_buttons() -> void:
@@ -378,9 +447,57 @@ func _show_target_buttons() -> void:
 	var targets := battle.alive_on_team(Combatant.Team.ENEMY)
 	for target in targets:
 		_add_command(_names[target], choose_target.bind(target))
+		_views[target].set_note(_known_matchup_note(target))
 	_start_picking(targets, choose_target)
 	_add_back_button()
 	_focus_first_command()
+
+
+# What the bestiary already knows about the chosen skill's element on this
+# enemy: "debole", "resiste", or nothing (never tried, or no effect).
+func _known_matchup_note(target: Combatant) -> String:
+	if _chosen_skill == null or battle.bestiary == null:
+		return ""
+	match battle.bestiary.known_matchup(target.data_id, _chosen_skill.element):
+		BattleRules.Matchup.WEAK:
+			return tr("UI_WEAK_NOTE")
+		BattleRules.Matchup.RESISTANT:
+			return tr("UI_RESIST_NOTE")
+	return ""
+
+
+# The name of a secret combo, big in the middle of the screen for a moment.
+func _show_banner(text: String) -> void:
+	var banner := Label.new()
+	banner.text = text
+	banner.add_theme_font_size_override("font_size", 24)
+	banner.add_theme_color_override("font_color", BattlerView.COMBO_COLOR)
+	banner.add_theme_color_override("font_outline_color", Color.BLACK)
+	banner.add_theme_constant_override("outline_size", 4)
+	banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	banner.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	banner.position.y = 40
+	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(banner)
+	var fade := create_tween()
+	fade.tween_interval(1.2)
+	fade.tween_property(banner, "modulate:a", 0.0, 0.5)
+	fade.tween_callback(banner.queue_free)
+
+
+# Test battle only: each member at level 1 as if they had bought every
+# node of their tree (its skills AND its stat bonuses).
+func _with_whole_trees(base: BattleSetup) -> BattleSetup:
+	var copy: BattleSetup = base.duplicate()
+	copy.party = []
+	for data in base.party:
+		var member := PartyMemberState.new(data.id)
+		member.shrine_level = 99
+		if data.skill_tree != null:
+			for node in data.skill_tree.nodes:
+				member.unlocked_nodes.append(node.id)
+		copy.party.append(Progression.current_character(data, member))
+	return copy
 
 
 func _write_log(line: String) -> void:
