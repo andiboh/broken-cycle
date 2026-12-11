@@ -11,3 +11,5 @@ extends Resource
 @export var skills: Array[SkillData] = []
 # Experience shared by the party when this enemy is beaten.
 @export var experience: int = 0
+# Scales (money) the party finds when this enemy is beaten.
+@export var scales: int = 0

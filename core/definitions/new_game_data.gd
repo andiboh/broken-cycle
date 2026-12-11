@@ -5,3 +5,7 @@ extends Resource
 
 @export var starting_party: Array[StringName] = []
 @export var starting_location: StringName = &""
+# Scales in the purse at the start.
+@export var starting_scales: int = 0
+# Items in the bag at the start. One entry = one item.
+@export var starting_items: Array[ItemData] = []

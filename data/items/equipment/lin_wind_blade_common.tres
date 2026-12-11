@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/equipment_data.gd" id="1_equip"]
+
+[resource]
+script = ExtResource("1_equip")
+rarity = 0
+allowed_characters = Array[StringName]([&"lin"])
+attack = 10
+id = &"lin_wind_blade_common"
+name_key = "ITEM_LIN_WIND_BLADE_NAME"
+description_key = "ITEM_LIN_WIND_BLADE_DESC"
+category = 1
+price = 100

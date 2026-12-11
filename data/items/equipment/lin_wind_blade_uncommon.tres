@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/equipment_data.gd" id="1_equip"]
+[ext_resource type="Script" path="res://core/definitions/equipment_effect.gd" id="2_effect"]
+
+[sub_resource type="Resource" id="Effect_1"]
+script = ExtResource("2_effect")
+kind = 0
+stat = &"max_hp"
+value = 5
+description_key = "EQUIP_EFFECT_MAX_HP_5"
+
+[resource]
+script = ExtResource("1_equip")
+rarity = 1
+allowed_characters = Array[StringName]([&"lin"])
+attack = 11
+effects = Array[ExtResource("2_effect")]([SubResource("Effect_1")])
+id = &"lin_wind_blade_uncommon"
+name_key = "ITEM_LIN_WIND_BLADE_NAME"
+description_key = "ITEM_LIN_WIND_BLADE_DESC"
+category = 1
+price = 150

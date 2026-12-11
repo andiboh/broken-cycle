@@ -2,7 +2,7 @@
 
 *A 2D turn-based JRPG inspired by the classic Final Fantasy games and The Legend of Dragoon.*
 
-> **Status:** early development. The story and the core design are planned and the foundations are in place: a test map to walk on, someone to talk to, random encounters and a playable test battle that gives experience and levels, now with Time Fantasy pixel art for maps and heroes (enemies are still placeholders).
+> **Status:** early development. The story and the core design are planned and the foundations are in place: a test map to walk on, someone to talk to, random encounters and a playable test battle that gives experience, levels and Scales, a shared bag with potions you can drink in battle, now with Time Fantasy pixel art for maps and heroes (enemies are still placeholders).
 
 ---
 
@@ -28,6 +28,7 @@ In a cave near a small village, a man wakes from a very long sleep. He has no me
 - **Six elements, eight reactions.** Water, Fire, Ice, Lightning, Wind and Earth, in two triangles of strengths. Marks left on enemies combine into reactions such as Steam, Shatter or Magma.
 - **A party that matters.** 3 fighters out of 7 companions, bonds that grow by fighting side by side, duo techniques and a full-party team attack.
 - **Growth.** Up to level 70, with a skill tree of four branches shared by every character (Combo, Magic, Support, Soul) and colored by each one, and nodes that can be reset at will.
+- **Bag and Scales.** One shared bag, equipment from common to legendary where rarity is about special effects, and dragon-scale coins called Scales.
 - **Exploration.** Random encounters, a world that starts linear and opens up, and nothing lost forever.
 
 ## Look and feel
@@ -51,7 +52,7 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 1. Download [Godot 4.7](https://godotengine.org/download) (standard version, not .NET). No installation needed: it is a single program.
 2. Put the licensed art in `assets/time_fantasy/` (not included in the repository, see `assets/time_fantasy/README.md`). Without it the game still runs with magenta placeholders.
 3. Open Godot, choose **Import**, and select the `project.godot` file in this repository.
-4. Press **Play** (F5) to walk around a test field (arrow keys, WASD or a controller). After some steps a random encounter starts a battle; win it to see the experience gained and **Continue** to get back to the same spot. Walk next to the traveler and press Enter, Space or A to talk. Walk a few steps up from the start and a short test cutscene plays; walk left for an ambush (a cutscene with a battle in the middle); the blue pool on the right heals the party. Lose a battle to see the Game Over screen. The heroes and maps use the Time Fantasy art; enemies, portraits and the pool are still placeholders.
+4. Press **Play** (F5) to walk around a test field (arrow keys, WASD or a controller). After some steps a random encounter starts a battle; win it to see the experience and Scales gained and **Continue** to get back to the same spot. Walk next to the traveler and press Enter, Space or A to talk. Walk a few steps up from the start and a short test cutscene plays; walk left for an ambush (a cutscene with a battle in the middle); the blue pool on the right heals the party. Lose a battle to see the Game Over screen. The heroes and maps use the Time Fantasy art; enemies, portraits and the pool are still placeholders.
 5. To run the tests, open the **GUT** panel at the bottom of the editor and press **Run All**.
 
 ## Project structure
@@ -81,7 +82,7 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 - [x] Battles in the story: battles started by cutscenes, HP that carry over, Game Over (random encounters: back to the last save; story battles and bosses: Retry too), autosave when entering a new place
 - [x] Pixel art: Time Fantasy tiles (with Godot terrains for painting paths), walking characters, animated side-view battlers
 - [x] Growth: experience and levels (up to 70), stats that grow per character, skill trees with four branches (no menu yet)
-- [ ] Inventory, Scales (money) and equipment
+- [x] Inventory, Scales (money) and equipment: one shared bag (up to 99 of each item), potions usable in battle, equipment with rarities, boss rewards, shop and barter logic (no menus yet)
 - [ ] Pause menu with manual saves
 - [ ] Touch controls
 - [ ] *Chapter I – The Nameless* playable demo

@@ -12,9 +12,12 @@ Text shown to the player lives in localization files, not in scripts.
 | Folder | Holds | Script (in `core/definitions/`) |
 |---|---|---|
 | `characters/` | Party members: level 1 stats, growth per level, skills, skill tree | `CharacterData`, `StatGrowth` |
-| `enemies/` | Enemy types, with the experience they give | `EnemyData` |
+| `enemies/` | Enemy types, with the experience and Scales they give | `EnemyData` |
+| `items/` | One sub-folder per bag pocket: `consumables/` (potions), `equipment/` (one file per rarity), `materials/`, `key_items/` | `ItemData`, `ConsumableData`, `EquipmentData`, `EquipmentEffect` |
+| `shops/` | What a merchant sells and which material trades it offers | `ShopData`, `BarterOffer` |
 | `skills/` | Attacks, spells, techniques | `SkillData` |
 | `skill_trees/` | One skill tree per character: nodes in four branches (Combo, Magic, Support, Soul), with cost, previous node, shrine level and rewards | `SkillTree`, `SkillTreeNode` |
+| `new_game.tres` | How a new game starts: party, place, Scales and items | `NewGameData` |
 | `localization/` | `text.csv`: every visible text, one column per language | - |
 | `cutscenes/` | Cutscenes: a list of steps (move, wait, dialogue, set flag, battle, heal party) and story conditions | `CutsceneData` |
 | `dialogues/` | Conversations: lines (speaker, text key, portrait) and story conditions | `DialogueData` |

@@ -1,5 +1,5 @@
 # GameDatabase: reads every data file in `res://data/` once and lets the game
-# find characters, enemies and skills by id.
+# find characters, enemies, skills and items by id.
 #
 #     var db := GameDatabase.load_from()
 #     var bram := db.get_character(&"bram")
@@ -13,6 +13,8 @@ const DEFAULT_ROOT := "res://data"
 var characters: Dictionary[StringName, CharacterData] = {}
 var enemies: Dictionary[StringName, EnemyData] = {}
 var skills: Dictionary[StringName, SkillData] = {}
+# Every item, whatever its category: potions, equipment, materials...
+var items: Dictionary[StringName, ItemData] = {}
 
 
 static func load_from(root: String = DEFAULT_ROOT) -> GameDatabase:
@@ -23,6 +25,12 @@ static func load_from(root: String = DEFAULT_ROOT) -> GameDatabase:
 		db._add(db.characters, resource as CharacterData)
 	for resource in _load_all(root.path_join("enemies")):
 		db._add(db.enemies, resource as EnemyData)
+	# Items live in one sub-folder per category (data/items/consumables/,
+	# data/items/equipment/...): read them all.
+	var items_root := root.path_join("items")
+	for folder in DirAccess.get_directories_at(items_root):
+		for resource in _load_all(items_root.path_join(folder)):
+			db._add(db.items, resource as ItemData)
 	return db
 
 
@@ -36,6 +44,10 @@ func get_enemy(id: StringName) -> EnemyData:
 
 func get_skill(id: StringName) -> SkillData:
 	return skills.get(id)
+
+
+func get_item(id: StringName) -> ItemData:
+	return items.get(id)
 
 
 # Adds one entry, refusing broken data loudly instead of hiding it.

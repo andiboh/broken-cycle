@@ -101,23 +101,27 @@ func load_last_save() -> void:
 
 
 # The battle screen calls this once, when a battle started from the game
-# is won, to show the experience on the results panel.
-func reward_victory(battle: Battle) -> Array[Dictionary]:
-	if battle.result != Battle.Result.VICTORY:
-		var nothing: Array[Dictionary] = []
-		return nothing
-	return BattleParty.award_experience(battle, state, database)
+# is won, to show the rewards on the results panel:
+#     {"experience": [...see BattleParty.award_experience...],
+#      "loot": {...see BattleParty.award_loot...}}
+func reward_victory(battle: Battle) -> Dictionary:
+	var experience: Array[Dictionary] = []
+	if battle.result == Battle.Result.VICTORY:
+		experience = BattleParty.award_experience(battle, state, database)
+	# award_loot gives nothing by itself if the battle was not won.
+	return {"experience": experience, "loot": BattleParty.award_loot(battle, state, database)}
 
 
 # The battle screen calls this when the player presses Continue.
 #   defeat              -> Game Over (the state is untouched, so a retry
 #                          starts exactly like the first try)
-#   victory / scripted  -> keep the HP, back to the map
+#   victory / scripted  -> keep the HP and the used items, back to the map
 func finish_battle(battle: Battle) -> void:
 	if battle.result == Battle.Result.DEFEAT:
 		get_tree().change_scene_to_file.call_deferred(GAME_OVER_SCENE)
 		return
 	BattleParty.store_hp(battle, state)
+	BattleParty.store_used_items(battle, state)
 	pending_battle = null
 	go_to_location(state.location)
 

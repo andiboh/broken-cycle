@@ -10,12 +10,13 @@ Everything here must be testable without graphics (see `tests/`).
 
 | Path | What it is |
 |---|---|
-| `definitions/` | Resource classes for game data (characters, stat growth, skill trees, enemies, skills, battle setups, encounters, dialogues, cutscenes and their steps). |
+| `definitions/` | Resource classes for game data (characters, stat growth, skill trees, enemies, skills, items, equipment and its effects, shops and barter offers, boss rewards, battle setups, encounters, dialogues, cutscenes and their steps). |
 | `game_database.gd` | Loads all data in `res://data/` and finds it by id. |
 | `battle/` | The battle rules: `Battle`, `Combatant`, `TurnTimeline`, `BattleRules`, `EnemyAI`. |
 | `cutscene/` | `CutsceneRunner`: goes through the steps of a cutscene in order and handles its story flags. |
 | `dialogue/` | `DialogueRunner`: plays a dialogue line by line and sets its story flag at the end. |
 | `exploration/` | `EncounterSystem`: counts steps and decides when a random encounter starts (and which one). Repellents too. |
-| `state/battle_party.gd` | `BattleParty`: who fights (the current team, at its level, when a battle file has no party), HP that carry over between battles, and experience after a win. |
+| `state/battle_party.gd` | `BattleParty`: who fights (the current team, at its level, when a battle file has no party), HP that carry over between battles, and experience, Scales and boss rewards after a win, items used in battle. |
+| `inventory/` | `Inventory` (the shared bag: items by id, at most 99 each, and the Scales), `EquipmentRules` (wearing and removing equipment, its stat bonuses and effects) and `Shop` (buy, sell at half price, barter). |
 | `progression/` | `Progression` (max level, experience curve, stats per level, the character sheet as it is now) and `SkillTreeRules` (skill points, buying nodes, reset, node bonuses). |
 | `state/` | The playthrough: `GameState` (party, active team, story flags, location, play time), `SaveSystem` (JSON saves in `user://saves/`) and the `Game` autoload that holds the current state and moves between maps and battles. |

@@ -6,7 +6,7 @@
 #
 #     Progression.add_experience(member, 25)     # -> levels gained
 #     Progression.stats_at_level(lin_data, 10)   # -> Stats at level 10
-#     Progression.current_character(data, member)  # sheet with level + tree
+#     Progression.current_character(data, member, db)  # level + gear + tree
 class_name Progression
 extends RefCounted
 
@@ -90,16 +90,27 @@ static func stats_at_level(data: CharacterData, level: int) -> Stats:
 
 
 # The character sheet as it is NOW in this playthrough: stats for the
-# member's level plus skill tree bonuses, base skills plus tree skills.
-# It is a copy: the data file never changes.
-static func current_character(data: CharacterData, member: PartyMemberState) -> CharacterData:
+# member's level, plus equipment and skill tree bonuses; base skills plus
+# tree skills. It is a copy: the data file never changes.
+#
+# The order of the bonuses matters, so it is always the same:
+#   1. stats for the level
+#   2. flat bonuses of the equipment (Attack +10)
+#   3. skill tree: flat bonuses, then percentages
+#   4. percentage effects of the equipment (Speed +3%)
+# The database is needed to read the worn equipment: without it (tests
+# of the skill tree only) equipment is ignored.
+static func current_character(data: CharacterData, member: PartyMemberState, database: GameDatabase = null) -> CharacterData:
 	var sheet: CharacterData = data.duplicate()
 	var level := member.level if member != null else 1
 	sheet.base_stats = stats_at_level(data, level)
 	sheet.skills = data.skills.duplicate()
+	var worn := EquipmentRules.worn_items(member, database)
+	EquipmentRules.apply_flat_bonuses(worn, sheet.base_stats)
 	if member != null and data.skill_tree != null:
 		SkillTreeRules.apply_bonuses(data.skill_tree, member, sheet.base_stats)
 		for skill in SkillTreeRules.unlocked_skills(data.skill_tree, member):
 			if not sheet.skills.has(skill):
 				sheet.skills.append(skill)
+	EquipmentRules.apply_percent_effects(worn, sheet.base_stats)
 	return sheet

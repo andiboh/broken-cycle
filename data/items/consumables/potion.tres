@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/consumable_data.gd" id="1_cons"]
+
+[resource]
+script = ExtResource("1_cons")
+heal_hp = 50
+id = &"potion"
+name_key = "ITEM_POTION_NAME"
+description_key = "ITEM_POTION_DESC"
+category = 0
+price = 30

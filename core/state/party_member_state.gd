@@ -18,6 +18,9 @@ var unlocked_nodes: Array[StringName] = []
 # Trials passed in the character's own shrine (= transformation level).
 # Some Soul nodes need it. Shrines don't exist yet: it stays 0 for now.
 var shrine_level: int = 0
+# What the member wears: slot -> item id. An empty slot is simply missing.
+# The items themselves are out of the bag while worn (see EquipmentRules).
+var equipment: Dictionary[EquipmentData.Slot, StringName] = {}
 
 
 func _init(member_id: StringName = &"") -> void:
@@ -28,6 +31,11 @@ func to_dict() -> Dictionary:
 	var node_list: Array = []
 	for node_id in unlocked_nodes:
 		node_list.append(String(node_id))
+	# Slots are saved by NAME ("WEAPON"), not by number, so adding a slot
+	# later can't shift the old ones.
+	var equipment_dict := {}
+	for slot in equipment:
+		equipment_dict[EquipmentData.Slot.find_key(slot)] = String(equipment[slot])
 	return {
 		"id": String(id),
 		"level": level,
@@ -35,6 +43,7 @@ func to_dict() -> Dictionary:
 		"current_hp": current_hp,
 		"unlocked_nodes": node_list,
 		"shrine_level": shrine_level,
+		"equipment": equipment_dict,
 	}
 
 
@@ -47,4 +56,8 @@ static func from_dict(data: Dictionary) -> PartyMemberState:
 	for node_id in data.get("unlocked_nodes", []):
 		member.unlocked_nodes.append(StringName(node_id))
 	member.shrine_level = int(data.get("shrine_level", 0))
+	var saved_equipment: Dictionary = data.get("equipment", {})
+	for slot_name in saved_equipment:
+		if EquipmentData.Slot.has(slot_name):
+			member.equipment[EquipmentData.Slot[slot_name]] = StringName(saved_equipment[slot_name])
 	return member

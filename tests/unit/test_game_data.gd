@@ -108,6 +108,46 @@ func test_every_visible_name_is_translated() -> void:
 			assert_ne(tr(key), key, "Key '%s' has no '%s' text in text.csv." % [key, locale])
 
 
+func test_every_item_is_valid_and_translated() -> void:
+	assert_gt(db.items.size(), 0, "There should be at least one item.")
+	for locale in ["en", "it"]:
+		TranslationServer.set_locale(locale)
+		for item in db.items.values():
+			assert_ne(tr(item.name_key), item.name_key, "%s has no '%s' name." % [item.id, locale])
+			assert_ne(tr(item.description_key), item.description_key, "%s has no '%s' description." % [item.id, locale])
+	for item in db.items.values():
+		assert_true(item.price >= 0, "%s has a negative price." % item.id)
+		if item is ConsumableData:
+			assert_eq(item.category, ItemData.Category.CONSUMABLE, "%s: wrong category." % item.id)
+		if item is EquipmentData:
+			assert_eq(item.category, ItemData.Category.EQUIPMENT, "%s: wrong category." % item.id)
+
+
+func test_equipment_effects_follow_the_rarity() -> void:
+	# Decided with Andrea (11 Dec 2026): common 0 effects, uncommon 1,
+	# rare 2, epic 2, legendary 1 unique effect.
+	var expected := {
+		EquipmentData.Rarity.COMMON: 0,
+		EquipmentData.Rarity.UNCOMMON: 1,
+		EquipmentData.Rarity.RARE: 2,
+		EquipmentData.Rarity.EPIC: 2,
+		EquipmentData.Rarity.LEGENDARY: 1,
+	}
+	for item in db.items.values():
+		if not item is EquipmentData:
+			continue
+		assert_eq(item.effects.size(), expected[item.rarity], "%s: wrong number of effects." % item.id)
+		for effect in item.effects:
+			assert_ne(tr(effect.description_key), effect.description_key, "%s: effect without text." % item.id)
+			if effect.kind == EquipmentEffect.Kind.STAT_PERCENT:
+				assert_true(effect.stat in EquipmentData.STAT_NAMES, "%s: unknown stat '%s'." % [item.id, effect.stat])
+
+
+func test_enemies_give_scales() -> void:
+	for enemy in db.enemies.values():
+		assert_true(enemy.scales >= 0, "%s gives negative Scales." % enemy.id)
+
+
 func _assert_stats_are_valid(stats: Stats, owner_id: StringName) -> void:
 	for value in [stats.max_hp, stats.attack, stats.defense, stats.magic, stats.resistance, stats.speed]:
 		assert_gt(value, 0, "%s has a stat that is not positive." % owner_id)

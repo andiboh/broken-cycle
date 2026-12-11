@@ -14,3 +14,7 @@ extends Resource
 # Party members who can never drop below 1 HP in a scripted defeat.
 # (Enemies in a scripted defeat can never fall either.)
 @export var survivor_ids: Array[StringName] = []
+
+# Extra rewards for winning THIS battle (bosses). Null = only what the
+# enemies give. A scripted defeat never gives anything.
+@export var rewards: BattleRewards

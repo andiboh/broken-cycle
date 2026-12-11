@@ -19,11 +19,12 @@ static func prepare(base: BattleSetup, state: GameState, database: GameDatabase)
 	setup.enemies = base.enemies.duplicate()
 	setup.is_scripted_defeat = base.is_scripted_defeat
 	setup.survivor_ids = base.survivor_ids.duplicate()
+	setup.rewards = base.rewards
 	for id in state.active_ids:
 		var data := database.get_character(id)
 		if data != null:
-			# Stats for the member's level and skill tree, not level 1.
-			setup.party.append(Progression.current_character(data, state.find_member(id)))
+			# Stats for the member's level, equipment and skill tree.
+			setup.party.append(Progression.current_character(data, state.find_member(id), database))
 	return setup
 
 
@@ -60,6 +61,49 @@ static func experience_reward(battle: Battle, database: GameDatabase) -> int:
 		if enemy != null:
 			total += enemy.experience
 	return total
+
+
+# After a win: Scales from every enemy, plus the special rewards of the
+# battle (bosses): items, more Scales, transformation fragments.
+# Only a real VICTORY pays: a scripted defeat gives nothing (decided with
+# Andrea, 11 Dec 2026).
+#
+# Returns what was found, for the results screen:
+#     {"scales": 40, "items": [&"potion", &"lin_wind_blade_rare"],
+#      "lost_items": [], "fragments": 1}
+# "lost_items" lists items that didn't fit (already 99 in the bag).
+static func award_loot(battle: Battle, state: GameState, database: GameDatabase) -> Dictionary:
+	var loot := {"scales": 0, "items": [] as Array[StringName], "lost_items": [] as Array[StringName], "fragments": 0}
+	if battle.result != Battle.Result.VICTORY:
+		return loot
+	for combatant in battle.combatants:
+		if combatant.team != Combatant.Team.ENEMY:
+			continue
+		var enemy := database.get_enemy(combatant.data_id)
+		if enemy != null:
+			loot.scales += enemy.scales
+	var rewards := battle.setup.rewards
+	if rewards != null:
+		loot.scales += rewards.scales
+		loot.fragments = rewards.transformation_fragments
+		for item in rewards.items:
+			if item == null:
+				continue
+			if state.inventory.add(item.id) == 1:
+				loot.items.append(item.id)
+			else:
+				loot.lost_items.append(item.id)
+	state.inventory.add_scales(loot.scales)
+	state.transformation_fragments += loot.fragments
+	return loot
+
+
+# After a battle that was not lost: the items used are gone from the real
+# bag too. (After a defeat nothing changes, so Retry starts with the same
+# potions as the first try.)
+static func store_used_items(battle: Battle, state: GameState) -> void:
+	for item_id in battle.used_items:
+		state.inventory.remove(item_id)
 
 
 # Party members start the battle with the HP they had left.
