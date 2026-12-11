@@ -5,8 +5,14 @@
 class_name BattlerView
 extends PanelContainer
 
+# The player touched (or clicked) this fighter. The battle scene decides
+# what that means: while choosing a target, it IS the choice.
+signal tapped(view: BattlerView)
+
 const DAMAGE_FLASH_COLOR := Color(1.0, 0.4, 0.4)
 const DEFEATED_COLOR := Color(0.4, 0.4, 0.4)
+# Gold frame around the fighters you can pick right now.
+const SELECTABLE_BORDER := Color(1, 0.85, 0.45)
 
 # Battler sheets (Time Fantasy side-view battlers): 3 frames per row,
 # one row per pose, each frame 48x48 px. The rows are in this order.
@@ -26,6 +32,7 @@ var _atlas: AtlasTexture
 var _pose: Pose = Pose.IDLE
 var _pose_loops: bool = true
 var _pose_time: float = 0.0
+var _selectable: bool = false
 
 @onready var _turn_marker: Label = %TurnMarker
 @onready var _sprite: TextureRect = %Sprite
@@ -48,6 +55,11 @@ func setup(target: Combatant, display_name: String) -> void:
 	_guard_bar.max_value = maxi(target.max_guard, 1)
 	_guard_bar.visible = target.has_guard()
 	_staggered_label.text = tr("UI_STAGGERED")
+	# Only the panel listens to taps: its children (picture, bars, labels)
+	# let them through, so a tap anywhere on the fighter counts.
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	for child in find_children("*", "Control", true, false):
+		child.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_active(false)
 	refresh()
 
@@ -68,6 +80,33 @@ func refresh() -> void:
 func set_active(active: bool) -> void:
 	# visible=false would make the panel jump; transparent keeps its place.
 	_turn_marker.modulate.a = 1.0 if active else 0.0
+
+
+# While choosing a target, the fighters you can pick get a gold frame,
+# so a finger knows where to tap.
+func set_selectable(selectable: bool) -> void:
+	_selectable = selectable
+	if selectable:
+		var frame := StyleBoxFlat.new()
+		frame.bg_color = Color(0.3, 0.26, 0.12, 0.6)
+		frame.set_border_width_all(2)
+		frame.border_color = SELECTABLE_BORDER
+		frame.set_content_margin_all(2)
+		add_theme_stylebox_override("panel", frame)
+	else:
+		remove_theme_stylebox_override("panel")
+
+
+func is_selectable() -> bool:
+	return _selectable
+
+
+# A tap on a phone arrives as a left mouse click too (Godot turns the
+# first finger into a mouse), so one check covers mouse and touch.
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		accept_event()
+		tapped.emit(self)
 
 
 # A red flash and a number that floats up and fades away.

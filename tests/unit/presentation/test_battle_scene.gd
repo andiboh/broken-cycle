@@ -94,6 +94,75 @@ func test_items_command_heals_with_a_potion() -> void:
 	assert_eq(scene.battle.inventory.count(&"potion"), 2)
 
 
+# --- Touch: tapping the fighters ---------------------------------------------
+
+func test_choosing_a_target_frames_the_enemies_in_gold() -> void:
+	_play_until_party_turn()
+	var actor: Combatant = scene.battle.current_actor()
+	scene.choose_skill(actor.skills[0])
+	for combatant in scene.battle.combatants:
+		var expected: bool = combatant.team == Combatant.Team.ENEMY and combatant.is_alive()
+		assert_eq(scene._views[combatant].is_selectable(), expected)
+
+
+func test_tapping_an_enemy_attacks_it() -> void:
+	_play_until_party_turn()
+	var actor: Combatant = scene.battle.current_actor()
+	var enemy: Combatant = scene.battle.alive_on_team(Combatant.Team.ENEMY)[0]
+	var hp_before := enemy.hp
+	scene.choose_skill(actor.skills[0])
+	_tap(scene._views[enemy])
+	assert_lt(enemy.hp, hp_before, "The tapped enemy took the hit.")
+	for view in scene._views.values():
+		assert_false(view.is_selectable(), "The gold frames go away after the choice.")
+
+
+func test_tapping_a_fighter_outside_a_choice_does_nothing() -> void:
+	_play_until_party_turn()
+	var actor: Combatant = scene.battle.current_actor()
+	var enemy: Combatant = scene.battle.alive_on_team(Combatant.Team.ENEMY)[0]
+	var hp_before := enemy.hp
+	_tap(scene._views[enemy])
+	assert_eq(enemy.hp, hp_before)
+	assert_eq(scene.battle.current_actor(), actor, "Still the same turn.")
+
+
+func test_tapping_an_ally_uses_the_chosen_potion() -> void:
+	_play_until_party_turn()
+	var actor: Combatant = scene.battle.current_actor()
+	actor.hp -= 20
+	scene.choose_item(Game.database.get_item(&"potion"))
+	_tap(scene._views[actor])
+	assert_eq(actor.hp, actor.stats.max_hp)
+
+
+func test_command_buttons_are_big_enough_for_a_finger() -> void:
+	_play_until_party_turn()
+	for child in scene.get_node("%CommandRow").get_children():
+		if child is Button:
+			assert_gte(child.get_combined_minimum_size().y, 32.0)
+
+
+func test_cancel_goes_back_from_the_target_choice() -> void:
+	_play_until_party_turn()
+	var actor: Combatant = scene.battle.current_actor()
+	scene.choose_skill(actor.skills[0])
+	var cancel := InputEventAction.new()
+	cancel.action = &"cancel"
+	cancel.pressed = true
+	scene._unhandled_input(cancel)
+	for view in scene._views.values():
+		assert_false(view.is_selectable())
+
+
+# A finger on a phone reaches a Control as a left mouse click.
+func _tap(view: BattlerView) -> void:
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	view._gui_input(click)
+
+
 func _play_until_party_turn() -> void:
 	for i in 20:
 		if scene.battle.is_party_turn():

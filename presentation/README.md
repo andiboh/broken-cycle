@@ -27,6 +27,7 @@ because the game will also be played on phones and tablets.
 | `game_over/game_over_screen.tscn` | Shown after losing a normal battle: Load last save, plus Retry for story battles (started by a cutscene). |
 | `exploration/field_prop.gd` | A simple picture on a map (spring, sign...), looked up by asset id. |
 | `dialogue/dialogue_box.tscn` | The dialogue box: name, portrait, letters appearing one by one. Goes on with `interact` or a tap. |
+| `touch/touch_controls.tscn` | The on-screen controls for phones and tablets, added by every map when the device has a touch screen: a floating joystick (appears under the left thumb, left half of the screen) and the Interact and Menu buttons on the right, plus a first-time hint. They press the same input actions as the keyboard. To try them on a PC with the mouse, turn on `broken_cycle/debug/touch_controls_on_pc` in the Project Settings (Advanced Settings). |
 | `exploration/field_player.tscn` | The character you walk with: free movement through the `move_*` input actions, one step every 16 px. |
 
 Graphics are placeholders for now: every sprite is the magenta square from
