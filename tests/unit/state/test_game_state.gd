@@ -118,3 +118,28 @@ func test_missing_fields_get_defaults() -> void:
 	assert_eq(copy.members.size(), 0)
 	assert_eq(copy.location, &"")
 	assert_eq(copy.play_time_seconds, 0.0)
+
+
+func test_round_trip_keeps_growth() -> void:
+	var state := GameState.new()
+	state.add_member(&"lin")
+	var lin := state.find_member(&"lin")
+	lin.level = 7
+	lin.experience = 33
+	lin.unlocked_nodes.append(&"lin_combo_double_strike")
+	lin.shrine_level = 1
+	var copy := GameState.from_dict(JSON.parse_string(JSON.stringify(state.to_dict())))
+	var loaded := copy.find_member(&"lin")
+	assert_eq(loaded.level, 7)
+	assert_eq(loaded.experience, 33)
+	assert_eq(loaded.unlocked_nodes, [&"lin_combo_double_strike"] as Array[StringName])
+	assert_eq(loaded.shrine_level, 1)
+
+
+func test_old_saves_without_a_tree_still_load() -> void:
+	# A version 1 save has no unlocked_nodes and no shrine_level.
+	var old := {"save_version": 1, "members": [{"id": "nemo", "level": 3, "experience": 5, "current_hp": -1}]}
+	var member := GameState.from_dict(old).find_member(&"nemo")
+	assert_eq(member.level, 3)
+	assert_true(member.unlocked_nodes.is_empty())
+	assert_eq(member.shrine_level, 0)

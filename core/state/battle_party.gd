@@ -1,7 +1,8 @@
 # BattleParty: the bridge between the playthrough (GameState) and a battle.
 #
-#   before the battle: who fights, and with how many HP
-#   after a win:       write the HP back, so wounds carry over
+#   before the battle: who fights, at which level, with how many HP
+#   after a win:       experience for everyone, and the HP written back
+#                      so wounds carry over
 #
 # Plain logic with static functions: no nodes, easy to test.
 class_name BattleParty
@@ -21,8 +22,44 @@ static func prepare(base: BattleSetup, state: GameState, database: GameDatabase)
 	for id in state.active_ids:
 		var data := database.get_character(id)
 		if data != null:
-			setup.party.append(data)
+			# Stats for the member's level and skill tree, not level 1.
+			setup.party.append(Progression.current_character(data, state.find_member(id)))
 	return setup
+
+
+# After a win: experience for the whole party.
+# Rule (decided with Andrea, 11 Dec 2026): the enemies' experience goes
+# 100% to everyone who took part in the battle, knocked out members too,
+# and 75% to the members on the bench.
+#
+# Returns one entry per member, for the results screen:
+#     {"id": &"lin", "experience": 10, "levels_gained": 1, "level": 3}
+static func award_experience(battle: Battle, state: GameState, database: GameDatabase) -> Array[Dictionary]:
+	var total := experience_reward(battle, database)
+	var fighters: Array[StringName] = []
+	for combatant in battle.combatants:
+		if combatant.team == Combatant.Team.PARTY:
+			fighters.append(combatant.data_id)
+
+	var report: Array[Dictionary] = []
+	for member in state.members:
+		var share := Progression.FIGHTER_SHARE if fighters.has(member.id) else Progression.BENCH_SHARE
+		var amount := int(total * share)
+		var levels := Progression.add_experience(member, amount)
+		report.append({"id": member.id, "experience": amount, "levels_gained": levels, "level": member.level})
+	return report
+
+
+# The experience of all the enemies in the battle, added up.
+static func experience_reward(battle: Battle, database: GameDatabase) -> int:
+	var total := 0
+	for combatant in battle.combatants:
+		if combatant.team != Combatant.Team.ENEMY:
+			continue
+		var enemy := database.get_enemy(combatant.data_id)
+		if enemy != null:
+			total += enemy.experience
+	return total
 
 
 # Party members start the battle with the HP they had left.

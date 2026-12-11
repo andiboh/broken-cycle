@@ -35,3 +35,33 @@ DLG_TEST_AMBUSH_1,Something moves in the tall grass...,Qualcosa si muove nell'er
 DLG_TEST_AMBUSH_2,"The beast is gone. This scene went on after the battle.","La bestia è sparita. Questa scena è andata avanti dopo la battaglia."
 DLG_TEST_SPRING_1,The cold water of the spring heals every wound.,L'acqua fredda della sorgente guarisce ogni ferita.
 UI_LOAD_LAST_SAVE,Load last save,Carica ultimo salvataggio
+SKILL_LIN_DOUBLE_STRIKE_NAME,Double Strike,Colpo doppio
+SKILL_LIN_DOUBLE_STRIKE_DESC,Two quick blows that wear down the guard. (Placeholder),Due colpi rapidi che consumano la guardia. (Segnaposto)
+SKILL_LIN_AIR_SLASH_NAME,Air Slash,Fendente d'aria
+SKILL_LIN_AIR_SLASH_DESC,A cut carried by the wind. (Placeholder),Un fendente portato dal vento. (Segnaposto)
+SKILL_LIN_CYCLONE_NAME,Cyclone,Ciclone
+SKILL_LIN_CYCLONE_DESC,A whirlwind that strikes every enemy. (Placeholder),Un turbine che colpisce tutti i nemici. (Segnaposto)
+TREE_BRANCH_COMBO,Combo,Combo
+TREE_BRANCH_MAGIC,Magic,Magia
+TREE_BRANCH_SUPPORT,Support,Supporto
+TREE_BRANCH_SOUL,Soul,Anima
+TREE_LIN_DOUBLE_STRIKE_NAME,Double Strike,Colpo doppio
+TREE_LIN_DOUBLE_STRIKE_DESC,Learn Double Strike.,Impara Colpo doppio.
+TREE_LIN_ATTACK_UP_NAME,Attack +5%,Attacco +5%
+TREE_LIN_ATTACK_UP_DESC,Attack grows by 5%.,L'attacco aumenta del 5%.
+TREE_LIN_AIR_SLASH_NAME,Air Slash,Fendente d'aria
+TREE_LIN_AIR_SLASH_DESC,Learn Air Slash.,Impara Fendente d'aria.
+TREE_LIN_STAGGER_CHARGE_NAME,Open Wounds,Varchi aperti
+TREE_LIN_STAGGER_CHARGE_DESC,Hitting a STAGGERED enemy charges the transformation more.,Colpire un nemico STAGGERED carica di più la trasformazione.
+TREE_LIN_SPEED_UP_NAME,Speed +2,Velocità +2
+TREE_LIN_SPEED_UP_DESC,Speed grows by 2.,La velocità aumenta di 2.
+TREE_LIN_CYCLONE_NAME,Cyclone,Ciclone
+TREE_LIN_CYCLONE_DESC,Learn Cyclone.,Impara Ciclone.
+TREE_PH_ATTACK_NAME,Attack +2,Attacco +2
+TREE_PH_MAGIC_NAME,Magic +2,Magia +2
+TREE_PH_DEFENSE_NAME,Defense +2,Difesa +2
+TREE_PH_DESC,Placeholder node: to be designed.,Nodo segnaposto: da progettare.
+TREE_PH_SOUL_NAME,Soul (to be designed),Anima (da progettare)
+TREE_PH_SOUL_DESC,Placeholder. Needs the first shrine trial.,Segnaposto. Richiede la prima prova del santuario.
+UI_EXPERIENCE_GAINED,%s +%d EXP,%s +%d EXP
+UI_LEVEL_UP,%s +%d EXP · Level %d!,%s +%d EXP · Livello %d!

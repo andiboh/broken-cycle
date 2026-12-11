@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="SkillTree" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/skill_tree_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://core/definitions/skill_tree.gd" id="2_tree"]
+
+[sub_resource type="Resource" id="bram_combo_attack"]
+script = ExtResource("1_node")
+id = &"bram_combo_attack"
+name_key = "TREE_PH_ATTACK_NAME"
+description_key = "TREE_PH_DESC"
+stat = &"attack"
+flat_bonus = 2
+
+[sub_resource type="Resource" id="bram_magic_magic"]
+script = ExtResource("1_node")
+id = &"bram_magic_magic"
+name_key = "TREE_PH_MAGIC_NAME"
+description_key = "TREE_PH_DESC"
+branch = 1
+stat = &"magic"
+flat_bonus = 2
+
+[sub_resource type="Resource" id="bram_support_defense"]
+script = ExtResource("1_node")
+id = &"bram_support_defense"
+name_key = "TREE_PH_DEFENSE_NAME"
+description_key = "TREE_PH_DESC"
+branch = 2
+stat = &"defense"
+flat_bonus = 2
+
+[sub_resource type="Resource" id="bram_soul_first"]
+script = ExtResource("1_node")
+id = &"bram_soul_first"
+name_key = "TREE_PH_SOUL_NAME"
+description_key = "TREE_PH_SOUL_DESC"
+branch = 3
+required_shrine_level = 1
+
+[resource]
+script = ExtResource("2_tree")
+nodes = Array[ExtResource("1_node")]([SubResource("bram_combo_attack"), SubResource("bram_magic_magic"), SubResource("bram_support_defense"), SubResource("bram_soul_first")])

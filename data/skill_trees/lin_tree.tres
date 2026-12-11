@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="SkillTree" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/skill_tree_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://core/definitions/skill_tree.gd" id="2_tree"]
+[ext_resource type="Resource" path="res://data/skills/lin_double_strike.tres" id="3_double"]
+[ext_resource type="Resource" path="res://data/skills/lin_air_slash.tres" id="4_slash"]
+[ext_resource type="Resource" path="res://data/skills/lin_cyclone.tres" id="5_cyclone"]
+
+[sub_resource type="Resource" id="lin_combo_double_strike"]
+script = ExtResource("1_node")
+id = &"lin_combo_double_strike"
+name_key = "TREE_LIN_DOUBLE_STRIKE_NAME"
+description_key = "TREE_LIN_DOUBLE_STRIKE_DESC"
+unlocks_skill = ExtResource("3_double")
+
+[sub_resource type="Resource" id="lin_combo_attack_up"]
+script = ExtResource("1_node")
+id = &"lin_combo_attack_up"
+name_key = "TREE_LIN_ATTACK_UP_NAME"
+description_key = "TREE_LIN_ATTACK_UP_DESC"
+cost = 2
+requires = &"lin_combo_double_strike"
+stat = &"attack"
+percent_bonus = 5
+
+[sub_resource type="Resource" id="lin_combo_air_slash"]
+script = ExtResource("1_node")
+id = &"lin_combo_air_slash"
+name_key = "TREE_LIN_AIR_SLASH_NAME"
+description_key = "TREE_LIN_AIR_SLASH_DESC"
+cost = 2
+requires = &"lin_combo_attack_up"
+unlocks_skill = ExtResource("4_slash")
+
+[sub_resource type="Resource" id="lin_combo_stagger_charge"]
+script = ExtResource("1_node")
+id = &"lin_combo_stagger_charge"
+name_key = "TREE_LIN_STAGGER_CHARGE_NAME"
+description_key = "TREE_LIN_STAGGER_CHARGE_DESC"
+cost = 3
+requires = &"lin_combo_air_slash"
+effect = &"soul_charge_on_stagger"
+
+[sub_resource type="Resource" id="lin_combo_speed_up"]
+script = ExtResource("1_node")
+id = &"lin_combo_speed_up"
+name_key = "TREE_LIN_SPEED_UP_NAME"
+description_key = "TREE_LIN_SPEED_UP_DESC"
+cost = 3
+requires = &"lin_combo_stagger_charge"
+stat = &"speed"
+flat_bonus = 2
+
+[sub_resource type="Resource" id="lin_combo_cyclone"]
+script = ExtResource("1_node")
+id = &"lin_combo_cyclone"
+name_key = "TREE_LIN_CYCLONE_NAME"
+description_key = "TREE_LIN_CYCLONE_DESC"
+cost = 5
+requires = &"lin_combo_speed_up"
+unlocks_skill = ExtResource("5_cyclone")
+
+[sub_resource type="Resource" id="lin_magic_magic"]
+script = ExtResource("1_node")
+id = &"lin_magic_magic"
+name_key = "TREE_PH_MAGIC_NAME"
+description_key = "TREE_PH_DESC"
+branch = 1
+stat = &"magic"
+flat_bonus = 2
+
+[sub_resource type="Resource" id="lin_support_defense"]
+script = ExtResource("1_node")
+id = &"lin_support_defense"
+name_key = "TREE_PH_DEFENSE_NAME"
+description_key = "TREE_PH_DESC"
+branch = 2
+stat = &"defense"
+flat_bonus = 2
+
+[sub_resource type="Resource" id="lin_soul_first"]
+script = ExtResource("1_node")
+id = &"lin_soul_first"
+name_key = "TREE_PH_SOUL_NAME"
+description_key = "TREE_PH_SOUL_DESC"
+branch = 3
+required_shrine_level = 1
+
+[resource]
+script = ExtResource("2_tree")
+nodes = Array[ExtResource("1_node")]([SubResource("lin_combo_double_strike"), SubResource("lin_combo_attack_up"), SubResource("lin_combo_air_slash"), SubResource("lin_combo_stagger_charge"), SubResource("lin_combo_speed_up"), SubResource("lin_combo_cyclone"), SubResource("lin_magic_magic"), SubResource("lin_support_defense"), SubResource("lin_soul_first")])

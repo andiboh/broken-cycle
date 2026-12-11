@@ -160,6 +160,9 @@ func _on_battle_ended(result: Battle.Result) -> void:
 	match result:
 		Battle.Result.VICTORY:
 			_result_label.text = tr("UI_VICTORY")
+			# Experience only counts in the real game, not in a test battle.
+			if _is_from_game():
+				_show_experience(Game.reward_victory(battle))
 		Battle.Result.DEFEAT:
 			_result_label.text = tr("UI_DEFEAT")
 		Battle.Result.SCRIPTED_END:
@@ -169,6 +172,20 @@ func _on_battle_ended(result: Battle.Result) -> void:
 	_continue_button.visible = _is_from_game()
 	_restart_button.visible = not _is_from_game()
 	_result_panel.show()
+
+
+# One line per party member under "Victory!":
+#     Lin +10 EXP · Level 3!
+func _show_experience(report: Array[Dictionary]) -> void:
+	var lines: Array[String] = [_result_label.text]
+	for entry in report:
+		var data := Game.database.get_character(entry.id)
+		var member_name := tr(data.name_key) if data != null else String(entry.id)
+		if entry.levels_gained > 0:
+			lines.append(tr("UI_LEVEL_UP") % [member_name, entry.experience, entry.level])
+		else:
+			lines.append(tr("UI_EXPERIENCE_GAINED") % [member_name, entry.experience])
+	_result_label.text = "\n".join(lines)
 
 
 func _is_from_game() -> bool:

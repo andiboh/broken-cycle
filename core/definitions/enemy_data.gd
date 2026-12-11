@@ -9,3 +9,5 @@ extends Resource
 # Size of the guard bar. When it reaches zero the enemy is STAGGERED.
 @export var max_guard: int = 3
 @export var skills: Array[SkillData] = []
+# Experience shared by the party when this enemy is beaten.
+@export var experience: int = 0

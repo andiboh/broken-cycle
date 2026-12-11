@@ -4,13 +4,26 @@
 [ext_resource type="Script" path="res://core/definitions/character_data.gd" id="2_fee6n"]
 [ext_resource type="Script" path="res://core/definitions/skill_data.gd" id="3_3k87y"]
 [ext_resource type="Resource" path="res://data/skills/basic_attack.tres" id="4_576m7"]
+[ext_resource type="Script" path="res://core/definitions/stat_growth.gd" id="5_growth"]
+[ext_resource type="Resource" path="res://data/skill_trees/nemo_tree.tres" id="6_tree"]
 
 [sub_resource type="Resource" id="Resource_jsbhv"]
 script = ExtResource("1_ou2rb")
-max_hp = 120
-attack = 14
-magic = 12
+max_hp = 90
+attack = 13
+defense = 9
+magic = 11
+resistance = 9
 speed = 12
+
+[sub_resource type="Resource" id="Resource_growth"]
+script = ExtResource("5_growth")
+max_hp = 10.0
+attack = 1.5
+defense = 1.1
+magic = 1.3
+resistance = 1.1
+speed = 0.25
 
 [resource]
 script = ExtResource("2_fee6n")
@@ -19,3 +32,5 @@ name_key = "CHAR_NEMO_NAME"
 element = 7
 base_stats = SubResource("Resource_jsbhv")
 skills = Array[ExtResource("3_3k87y")]([ExtResource("4_576m7")])
+growth = SubResource("Resource_growth")
+skill_tree = ExtResource("6_tree")

@@ -7,5 +7,10 @@ extends Resource
 @export var id: StringName = &""
 @export var name_key: String = ""
 @export var element: Element.Type = Element.Type.NONE
+# Stats at level 1.
 @export var base_stats: Stats
 @export var skills: Array[SkillData] = []
+# Stats gained at every level up (see Progression.stats_at_level).
+@export var growth: StatGrowth
+# Null = this character has no tree (yet).
+@export var skill_tree: SkillTree
