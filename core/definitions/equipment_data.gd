@@ -10,7 +10,8 @@
 class_name EquipmentData
 extends ItemData
 
-# Where it is worn. One item per slot. (Placeholder slots: to confirm.)
+# Where it is worn. One item per slot. Weapon, armour, accessory: confirmed
+# with Andrea for now (11 Dec 2026).
 enum Slot { WEAPON, ARMOR, ACCESSORY }
 enum Rarity { COMMON, UNCOMMON, RARE, EPIC, LEGENDARY }
 
