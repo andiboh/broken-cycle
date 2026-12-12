@@ -1,27 +1,58 @@
-# Every number that tunes the battle, in one place.
-# All values are PLACEHOLDERS, to be balanced once the battle can be played.
+# The battle FORMULAS: how damage, elements, guard, Defend and combo points
+# work. The NUMBERS used by the formulas are not here: they are in the
+# balance file (BattleBalance, data/balance/battle_balance.tres), so they
+# can be tuned from Godot without touching the code.
 class_name BattleRules
 extends RefCounted
 
+# How an element hits a target, seen from the target:
+#   WEAK      the target is weak to it  (Water on Fire)
+#   RESISTANT the target resists it     (Fire on Water)
+#   NEUTRAL   no effect: no element, different triangles, Primordial...
+enum Matchup { NEUTRAL, WEAK, RESISTANT }
+
+# Skill tree effect (Soul node of Bram, placeholder): Defend heals more.
+const EFFECT_BETTER_DEFEND := &"better_defend"
+
+
+static func balance() -> BattleBalance:
+	return BattleBalance.current()
+
+
 # --- Turn timeline -------------------------------------------------------
-# A fighter waits TIMELINE_SCALE / speed ticks between two turns.
-# Speed 10 -> 100 ticks, speed 20 -> 50 ticks: twice as many turns.
-const TIMELINE_SCALE := 1000
-
-# --- Damage --------------------------------------------------------------
-const ELEMENT_STRONG_MULTIPLIER := 1.5
-const ELEMENT_WEAK_MULTIPLIER := 0.75
-const STAGGERED_DAMAGE_MULTIPLIER := 1.5
-const MINIMUM_DAMAGE := 1
-
 
 static func turn_delay(speed: int) -> int:
-	return ceili(float(TIMELINE_SCALE) / maxi(speed, 1))
+	return ceili(float(balance().timeline_scale) / maxi(speed, 1))
 
+
+# --- Elements ------------------------------------------------------------
+# Water > Fire > Ice > Water, Lightning > Wind > Earth > Lightning.
+# Element (core/definitions/element.gd) knows who beats whom; Nemo's
+# Primordial is in no triangle, so it is always NEUTRAL.
+
+static func matchup(attack_element: Element.Type, target_element: Element.Type) -> Matchup:
+	if Element.is_strong_against(attack_element, target_element):
+		return Matchup.WEAK
+	if Element.is_weak_against(attack_element, target_element):
+		return Matchup.RESISTANT
+	return Matchup.NEUTRAL
+
+
+static func element_damage_multiplier(result: Matchup) -> float:
+	match result:
+		Matchup.WEAK:
+			return balance().weakness_damage_multiplier
+		Matchup.RESISTANT:
+			return balance().resistance_damage_multiplier
+	return 1.0
+
+
+# --- Damage --------------------------------------------------------------
 
 # Damage dealt by one skill to one target. No randomness for now,
 # so the same situation always gives the same number (easy to test).
-static func damage(user: Combatant, skill: SkillData, target: Combatant) -> int:
+# `is_finisher` = this hit closes a secret combo sequence.
+static func damage(user: Combatant, skill: SkillData, target: Combatant, is_finisher: bool = false) -> int:
 	var offense: int
 	var protection: int
 	if skill.kind == SkillData.Kind.PHYSICAL:
@@ -32,13 +63,45 @@ static func damage(user: Combatant, skill: SkillData, target: Combatant) -> int:
 		protection = target.stats.resistance
 
 	var amount := float(skill.power + offense) - protection / 2.0
-
-	if Element.is_strong_against(skill.element, target.element):
-		amount *= ELEMENT_STRONG_MULTIPLIER
-	elif Element.is_weak_against(skill.element, target.element):
-		amount *= ELEMENT_WEAK_MULTIPLIER
-
+	amount *= element_damage_multiplier(matchup(skill.element, target.element))
+	if is_finisher:
+		amount *= balance().secret_finisher_damage_multiplier
 	if target.is_staggered:
-		amount *= STAGGERED_DAMAGE_MULTIPLIER
+		amount *= balance().staggered_damage_multiplier
+	if target.is_defending:
+		amount *= balance().defend_damage_multiplier
 
-	return maxi(roundi(amount), MINIMUM_DAMAGE)
+	return maxi(roundi(amount), balance().minimum_damage)
+
+
+# How much of the guard bar one hit takes away. Hitting a weakness
+# breaks the guard faster.
+static func guard_damage(skill: SkillData, target: Combatant) -> int:
+	var amount := float(skill.guard_damage)
+	if matchup(skill.element, target.element) == Matchup.WEAK:
+		amount *= balance().weakness_guard_multiplier
+	return roundi(amount)
+
+
+# --- Defend --------------------------------------------------------------
+
+# HP healed by Defend: a % of max HP (more with the "better_defend" effect).
+static func defend_heal(combatant: Combatant) -> int:
+	var percent := balance().defend_heal_percent
+	if combatant.passive_effects.has(EFFECT_BETTER_DEFEND):
+		percent = balance().defend_heal_percent_improved
+	return roundi(combatant.stats.max_hp * percent / 100.0)
+
+
+# --- Combo points ----------------------------------------------------------
+
+static func combo_cost(skill: SkillData) -> int:
+	return balance().combo_cost(skill)
+
+
+static func combo_gain(skill: SkillData) -> int:
+	return balance().combo_gain(skill)
+
+
+static func max_combo_points() -> int:
+	return balance().max_combo_points

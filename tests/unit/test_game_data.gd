@@ -102,6 +102,12 @@ func test_every_visible_name_is_translated() -> void:
 		keys.append(entry.name_key)
 	for skill in db.skills.values():
 		keys.append(skill.description_key)
+	for character in db.characters.values():
+		for sequence in character.combo_sequences:
+			keys.append(sequence.name_key)
+			keys.append(sequence.description_key)
+	for element in Element.Type.keys():
+		keys.append("ELEMENT_" + element)
 	for locale in ["en", "it"]:
 		TranslationServer.set_locale(locale)
 		for key in keys:

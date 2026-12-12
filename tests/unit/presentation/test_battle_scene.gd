@@ -168,3 +168,58 @@ func _play_until_party_turn() -> void:
 		if scene.battle.is_party_turn():
 			return
 		scene.play_enemy_turn()
+
+
+# --- Defend, techniques, combo points (PR 18) ---------------------------------
+
+func _command_labels() -> Array[String]:
+	var labels: Array[String] = []
+	for child in scene.get_node("%CommandRow").get_children():
+		if child is Button:
+			labels.append(child.text)
+	return labels
+
+
+func test_every_turn_offers_defend() -> void:
+	_play_until_party_turn()
+	assert_has(_command_labels(), tr("UI_DEFEND"))
+
+
+func test_defend_button_defends() -> void:
+	_play_until_party_turn()
+	var actor: Combatant = scene.battle.current_actor()
+	scene.choose_defend()
+	assert_true(actor.is_defending)
+	assert_ne(scene.battle.current_actor(), actor, "Defend costs the turn.")
+
+
+func test_lin_has_techniques_with_their_cost() -> void:
+	# Run by itself, the test battle teaches the whole tree: Lin has her
+	# Combo techniques.
+	var lin: Combatant = scene.battle.find(&"lin")
+	assert_gt(lin.skills.size(), 1)
+	for i in 30:
+		if scene.battle.current_actor() == lin:
+			break
+		if scene.battle.is_party_turn():
+			scene.choose_defend()
+		else:
+			scene.play_enemy_turn()
+	assert_eq(scene.battle.current_actor(), lin)
+	assert_has(_command_labels(), tr("UI_TECHNIQUES"))
+	scene._show_technique_buttons(lin)
+	var disabled := 0
+	for child in scene.get_node("%CommandRow").get_children():
+		if child is Button and child.disabled:
+			disabled += 1
+	assert_eq(disabled, lin.skills.size() - 1, "With 0 CP no technique can be used yet.")
+
+
+func test_the_command_row_fits_the_screen() -> void:
+	TranslationServer.set_locale("it")
+	var lin: Combatant = scene.battle.find(&"lin")
+	lin.combo_points = 5
+	scene._show_technique_buttons(lin)
+	var screen_width: float = ProjectSettings.get_setting("display/window/size/viewport_width")
+	assert_lte(scene.get_node("Margin").get_combined_minimum_size().x, screen_width)
+	TranslationServer.set_locale("en")

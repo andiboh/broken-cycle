@@ -97,3 +97,35 @@ func test_save_page_saves_and_asks_before_overwriting() -> void:
 	assert_eq(Game.saves.read_summary(1).location, &"test_field", "Not overwritten yet.")
 	page._on_slot_pressed(1)
 	assert_eq(Game.saves.read_summary(1).location, &"somewhere_else")
+
+
+func _page_texts(page: MenuPage) -> Array[String]:
+	var texts: Array[String] = []
+	for button in page._buttons():
+		texts.append(button.text)
+	return texts
+
+
+func test_combo_book_shows_unknown_then_discovered_combos() -> void:
+	menu.open()
+	var page: SkillsPage = menu._pages[2]
+	page.selected_member = &"lin"
+	menu.show_page(page, true)
+	page._show_book()
+	assert_has(_page_texts(page), tr("UI_COMBO_UNKNOWN"), "Not pulled off yet: ???")
+	Game.state.combo_book.discover(&"lin_twin_gale")
+	page.refresh()
+	var found := false
+	for text in _page_texts(page):
+		if text.begins_with(tr("COMBO_LIN_TWIN_GALE_NAME")):
+			found = true
+	assert_true(found, "Once discovered, the name and the steps are shown.")
+
+
+func test_back_from_the_combo_book_returns_to_the_tree() -> void:
+	menu.open()
+	var page: SkillsPage = menu._pages[2]
+	menu.show_page(page, true)
+	page._show_book()
+	assert_true(page.go_back(), "The page handles Back by itself.")
+	assert_has(_page_texts(page), tr("UI_COMBO_BOOK"), "Back on the tree, with its Combo Book button.")

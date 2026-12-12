@@ -4,6 +4,14 @@ extends GutTest
 const H := preload("res://tests/unit/battle/battle_test_helpers.gd")
 
 
+func before_each() -> void:
+	BattleBalance.use(BattleBalance.new())
+
+
+func after_all() -> void:
+	BattleBalance.use(null)
+
+
 func _party(members: Array[CharacterData]) -> Array[CharacterData]:
 	return members
 

@@ -32,10 +32,11 @@ flat_bonus = 2
 [sub_resource type="Resource" id="bram_soul_first"]
 script = ExtResource("1_node")
 id = &"bram_soul_first"
-name_key = "TREE_PH_SOUL_NAME"
-description_key = "TREE_PH_SOUL_DESC"
+name_key = "TREE_BRAM_STEADY_GUARD_NAME"
+description_key = "TREE_BRAM_STEADY_GUARD_DESC"
 branch = 3
 required_shrine_level = 1
+effect = &"better_defend"
 
 [resource]
 script = ExtResource("2_tree")

@@ -14,3 +14,10 @@ extends Resource
 @export var growth: StatGrowth
 # Null = this character has no tree (yet).
 @export var skill_tree: SkillTree
+# Secret combos this character can pull off (see ComboSequence).
+@export var combo_sequences: Array[ComboSequence] = []
+
+# Special effects active right now, from the skill tree (for example
+# &"better_defend"). NOT written in the data file: Progression.current_character
+# fills it in from the nodes the member has unlocked.
+var passive_effects: Array[StringName] = []

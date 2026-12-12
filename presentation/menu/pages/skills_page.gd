@@ -1,4 +1,6 @@
 # Skills page: the skill tree of one member, four branches side by side.
+# A button at the bottom opens the member's Combo Book (the secret combos
+# already pulled off in battle); Back returns to the tree.
 #
 # Press a node to buy it with skill points. The rules (cost, the node
 # above first, shrine trials) are SkillTreeRules
@@ -18,6 +20,8 @@ const COLOR_LOCKED := Color(0.55, 0.55, 0.65)
 
 # True after the first press on "Reset tree": the second press resets.
 var _confirm_reset: bool = false
+# True while the Combo Book is on show instead of the tree.
+var _showing_book: bool = false
 
 
 func title_key() -> String:
@@ -26,7 +30,16 @@ func title_key() -> String:
 
 func open() -> void:
 	_confirm_reset = false
+	_showing_book = false
 	super.open()
+
+
+# Back from the Combo Book goes to the tree first.
+func go_back() -> bool:
+	if _showing_book:
+		_show_tree()
+		return true
+	return false
 
 
 func refresh() -> void:
@@ -34,6 +47,9 @@ func refresh() -> void:
 	if selected_member == &"":
 		return
 	add_member_tabs()
+	if _showing_book:
+		_build_book()
+		return
 	var member := state.find_member(selected_member)
 	var tree := database.get_character(selected_member).skill_tree
 	if tree == null:
@@ -64,7 +80,45 @@ func refresh() -> void:
 		for node in tree.nodes_in_branch(branch):
 			_add_node_button(column, tree, member, node)
 
-	add_button(self, tr("UI_TREE_RESET"), _on_reset_pressed, tr("UI_TREE_RESET_CONFIRM"))
+	var bottom := HBoxContainer.new()
+	bottom.add_theme_constant_override("separation", 4)
+	add_child(bottom)
+	add_button(bottom, tr("UI_TREE_RESET"), _on_reset_pressed, tr("UI_TREE_RESET_CONFIRM")).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	add_button(bottom, tr("UI_COMBO_BOOK"), _show_book, tr("UI_COMBO_BOOK_HINT")).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+
+# --- Combo Book ---------------------------------------------------------------
+
+func _show_book() -> void:
+	_showing_book = true
+	refresh()
+	focus_button(state.members.size())
+	hint_changed.emit(tr("UI_COMBO_BOOK_HINT"))
+
+
+func _show_tree() -> void:
+	_showing_book = false
+	refresh()
+	focus_first()
+
+
+# One line per secret combo of the member: name and steps once found,
+# "???" before. The steps are the skill names joined by ">".
+func _build_book() -> void:
+	add_label(self, tr("UI_COMBO_BOOK"), Color(1, 0.85, 0.45))
+	var data := database.get_character(selected_member)
+	var list := add_scroll_list()
+	if data.combo_sequences.is_empty():
+		add_label(list, tr("UI_COMBO_BOOK_EMPTY") % tr(data.name_key))
+	for sequence in data.combo_sequences:
+		if state.combo_book.has(sequence.id):
+			var steps: Array[String] = []
+			for step in sequence.steps:
+				steps.append(tr(step.name_key))
+			add_button(list, "%s: %s" % [tr(sequence.name_key), " > ".join(steps)], hint_changed.emit.bind(tr(sequence.description_key)), tr(sequence.description_key))
+		else:
+			add_button(list, tr("UI_COMBO_UNKNOWN"), hint_changed.emit.bind(tr("UI_COMBO_BOOK_HINT")), tr("UI_COMBO_BOOK_HINT"))
+	add_button(self, tr("UI_BACK_TO_TREE"), _show_tree)
 
 
 func _add_node_button(column: Node, tree: SkillTree, member: PartyMemberState, node: SkillTreeNode) -> void:
@@ -114,4 +168,5 @@ func _on_reset_pressed() -> void:
 
 func _select_member(member_id: StringName) -> void:
 	_confirm_reset = false
+	# The book stays open while switching member: each one has their own.
 	super._select_member(member_id)

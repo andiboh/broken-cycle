@@ -47,3 +47,18 @@ static func setup(party: Array[CharacterData], enemies: Array[EnemyData]) -> Bat
 	s.party = party
 	s.enemies = enemies
 	return s
+
+
+# A skill with its own id (combo tests need different skills).
+static func named_skill(id: StringName, power: int = 10, element := Element.Type.NONE) -> SkillData:
+	var s := skill(power, 1, element)
+	s.id = id
+	return s
+
+
+# A balance with known combo numbers: basic attack +1 CP, "slash" costs 2.
+static func combo_balance() -> BattleBalance:
+	var balance := BattleBalance.new()
+	balance.combo_points_gained = {&"basic_attack": 1}
+	balance.combo_costs = {&"slash": 2, &"spin": 1}
+	return balance

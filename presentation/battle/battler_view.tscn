@@ -47,6 +47,12 @@ unique_name_in_owner = true
 modulate = Color(1, 0.85, 0.2, 1)
 layout_mode = 2
 
+[node name="DefendLabel" type="Label" parent="Row/Info/NameRow"]
+unique_name_in_owner = true
+visible = false
+modulate = Color(0.55, 0.8, 1, 1)
+layout_mode = 2
+
 [node name="HpBar" type="ProgressBar" parent="Row/Info"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 6)
@@ -55,7 +61,15 @@ theme_override_styles/background = SubResource("BarBackground")
 theme_override_styles/fill = SubResource("HpFill")
 show_percentage = false
 
-[node name="HpLabel" type="Label" parent="Row/Info"]
+[node name="HpRow" type="HBoxContainer" parent="Row/Info"]
+layout_mode = 2
+
+[node name="HpLabel" type="Label" parent="Row/Info/HpRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TagLabel" type="Label" parent="Row/Info/HpRow"]
 unique_name_in_owner = true
 layout_mode = 2
 

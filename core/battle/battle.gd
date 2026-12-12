@@ -11,6 +11,7 @@
 #   if battle.is_party_turn():
 #       battle.use_skill(skill, target)  # the player's choice
 #       (or battle.use_item(potion, ally): an item also costs the turn)
+#       (or battle.defend(): costs the turn, halves damage, heals a bit)
 #   else:
 #       battle.run_enemy_turn()          # the enemy decides by itself
 #   ...repeat until battle_ended.
@@ -21,6 +22,9 @@ enum Result { NONE, VICTORY, DEFEAT, SCRIPTED_END }
 
 # How many upcoming turns the timeline shows.
 const TIMELINE_PREVIEW_LENGTH := 8
+# How many past skills each fighter remembers, to spot secret sequences.
+# No sequence may be longer than this.
+const SEQUENCE_MEMORY := 8
 
 signal battle_started
 signal turn_started(actor: Combatant)
@@ -33,6 +37,15 @@ signal guard_changed(target: Combatant, guard: int)
 signal staggered(target: Combatant)
 signal recovered(target: Combatant)
 signal combatant_defeated(combatant: Combatant)
+# Defend was used: `healed_amount` HP back, damage halved until the next turn.
+signal defended(user: Combatant, healed_amount: int)
+# The defender's next turn came: Defend is over.
+signal defend_ended(user: Combatant)
+# A hit with an element: WEAK / RESISTANT / NEUTRAL, for the "Weak!" popup.
+signal element_matchup(target: Combatant, element: Element.Type, matchup: BattleRules.Matchup)
+signal combo_points_changed(combatant: Combatant, points: int)
+# A secret sequence landed. `first_time` = it was just written in the Combo Book.
+signal secret_combo(user: Combatant, sequence: ComboSequence, first_time: bool)
 signal battle_ended(result: Result)
 
 var combatants: Array[Combatant] = []
@@ -44,6 +57,11 @@ var result: Result = Result.NONE
 var inventory: Inventory
 # Ids of the items used in this battle, one entry per item.
 var used_items: Array[StringName] = []
+# Where weaknesses found in this battle are written down, and where secret
+# combos are recorded. The battle scene passes the ones of the playthrough
+# (GameState); they may stay null (tests, a battle run by itself).
+var bestiary: Bestiary
+var combo_book: ComboBook
 
 # The description of this battle (who fights, rewards, scripted defeat).
 var setup: BattleSetup
@@ -102,18 +120,50 @@ func alive_on_team(team: Combatant.Team) -> Array[Combatant]:
 
 
 # The current actor uses a skill. Returns false (and changes nothing)
-# if the action is not allowed, for example a dead target.
+# if the action is not allowed, for example a dead target or not enough
+# combo points.
 func use_skill(skill: SkillData, target: Combatant) -> bool:
-	if is_over() or _current == null or not _current.skills.has(skill):
+	if not can_use_skill(skill):
 		return false
 	var targets := _resolve_targets(skill, target)
 	if targets.is_empty():
 		return false
 
-	skill_used.emit(_current, skill, targets)
-	for t in targets:
-		_hit(_current, skill, t)
+	var user := _current
+	_pay_combo_points(user, skill)
+	var finisher := _track_sequence(user, skill)
 
+	skill_used.emit(user, skill, targets)
+	if finisher != null:
+		secret_combo.emit(user, finisher, combo_book.discover(finisher.id) if combo_book != null else false)
+	for t in targets:
+		_hit(user, skill, t, finisher != null)
+	_gain_combo_points(user, skill)
+
+	_end_turn()
+	return true
+
+
+# True if the current actor knows the skill and has the combo points for it.
+func can_use_skill(skill: SkillData) -> bool:
+	if is_over() or _current == null or skill == null or not _current.skills.has(skill):
+		return false
+	return _current.combo_points >= BattleRules.combo_cost(skill)
+
+
+# Defend, like in The Legend of Dragoon (decided with Andrea, 12 Dec 2026):
+# costs the turn, halves the damage taken until this fighter's next turn,
+# and heals a little (10% of max HP; the numbers are in the balance file).
+func defend() -> bool:
+	if is_over() or _current == null:
+		return false
+	var user := _current
+	user.is_defending = true
+	# A turn spent defending breaks any secret sequence.
+	user.recent_skills.clear()
+	var amount := mini(BattleRules.defend_heal(user), user.stats.max_hp - user.hp)
+	user.hp += amount
+	defended.emit(user, amount)
 	_end_turn()
 	return true
 
@@ -126,6 +176,8 @@ func use_item(item: ConsumableData, target: Combatant) -> bool:
 		return false
 	inventory.remove(item.id)
 	used_items.append(item.id)
+	# A turn spent on an item breaks any secret sequence.
+	_current.recent_skills.clear()
 	item_used.emit(_current, item, target)
 	var amount := mini(item.heal_hp, target.stats.max_hp - target.hp)
 	target.hp += amount
@@ -179,14 +231,21 @@ func _resolve_targets(skill: SkillData, target: Combatant) -> Array[Combatant]:
 	return none
 
 
-func _hit(user: Combatant, skill: SkillData, target: Combatant) -> void:
-	var amount := BattleRules.damage(user, skill, target)
+func _hit(user: Combatant, skill: SkillData, target: Combatant, is_finisher: bool = false) -> void:
+	# Elements first: the "Weak!" popup appears with the damage number.
+	var result := BattleRules.matchup(skill.element, target.element)
+	if skill.element != Element.Type.NONE:
+		if bestiary != null and user.team == Combatant.Team.PARTY and target.team == Combatant.Team.ENEMY:
+			bestiary.record(target.data_id, skill.element, result)
+		element_matchup.emit(target, skill.element, result)
+
+	var amount := BattleRules.damage(user, skill, target, is_finisher)
 	var floor_hp := 1 if target.cannot_fall else 0
 	target.hp = maxi(target.hp - amount, floor_hp)
 	damage_dealt.emit(target, amount)
 
 	if target.has_guard() and not target.is_staggered:
-		target.guard = maxi(target.guard - skill.guard_damage, 0)
+		target.guard = maxi(target.guard - BattleRules.guard_damage(skill, target), 0)
 		guard_changed.emit(target, target.guard)
 		if target.guard == 0:
 			target.is_staggered = true
@@ -195,6 +254,42 @@ func _hit(user: Combatant, skill: SkillData, target: Combatant) -> void:
 	if not target.is_alive():
 		_timeline.remove(target)
 		combatant_defeated.emit(target)
+
+
+# --- Combo points and secret sequences ------------------------------------
+# Only the party uses combo points (decided with Andrea, 12 Dec 2026):
+# the basic attack gives +1 (up to 5), techniques of the Combo branch
+# spend them. They are not saved: every battle starts from 0.
+
+func _pay_combo_points(user: Combatant, skill: SkillData) -> void:
+	var cost := BattleRules.combo_cost(skill)
+	if cost > 0:
+		user.combo_points -= cost
+		combo_points_changed.emit(user, user.combo_points)
+
+
+func _gain_combo_points(user: Combatant, skill: SkillData) -> void:
+	var gain := BattleRules.combo_gain(skill)
+	if gain <= 0 or user.team != Combatant.Team.PARTY:
+		return
+	var points := mini(user.combo_points + gain, BattleRules.max_combo_points())
+	if points != user.combo_points:
+		user.combo_points = points
+		combo_points_changed.emit(user, points)
+
+
+# Remembers the skill and returns the secret sequence it completes, if any.
+# After a finisher the memory starts again from empty, so the same last
+# step can't trigger the finisher twice in a row.
+func _track_sequence(user: Combatant, skill: SkillData) -> ComboSequence:
+	user.recent_skills.append(skill.id)
+	for sequence in user.combo_sequences:
+		if sequence != null and sequence.matches(user.recent_skills):
+			user.recent_skills.clear()
+			return sequence
+	while user.recent_skills.size() > SEQUENCE_MEMORY:
+		user.recent_skills.remove_at(0)
+	return null
 
 
 func _end_turn() -> void:
@@ -215,6 +310,10 @@ func _begin_next_turn() -> void:
 		guard_changed.emit(_current, _current.guard)
 		_timeline.advance(_current)
 		_current = _timeline.peek()
+	# Defend lasts until the defender's own next turn.
+	if _current.is_defending:
+		_current.is_defending = false
+		defend_ended.emit(_current)
 	timeline_changed.emit(upcoming_turns())
 	turn_started.emit(_current)
 

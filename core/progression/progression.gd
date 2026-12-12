@@ -105,6 +105,7 @@ static func current_character(data: CharacterData, member: PartyMemberState, dat
 	var level := member.level if member != null else 1
 	sheet.base_stats = stats_at_level(data, level)
 	sheet.skills = data.skills.duplicate()
+	sheet.passive_effects = []
 	var worn := EquipmentRules.worn_items(member, database)
 	EquipmentRules.apply_flat_bonuses(worn, sheet.base_stats)
 	if member != null and data.skill_tree != null:
@@ -112,6 +113,7 @@ static func current_character(data: CharacterData, member: PartyMemberState, dat
 		for skill in SkillTreeRules.unlocked_skills(data.skill_tree, member):
 			if not sheet.skills.has(skill):
 				sheet.skills.append(skill)
+		sheet.passive_effects = SkillTreeRules.unlocked_effects(data.skill_tree, member)
 	EquipmentRules.apply_percent_effects(worn, sheet.base_stats)
 	return sheet
 
