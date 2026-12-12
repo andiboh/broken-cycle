@@ -1,7 +1,7 @@
 # Inventory: the party's shared bag and purse.
 #
 #   - one bag for everyone, no weight limit,
-#   - at most MAX_STACK (99) of each item,
+#   - at most max_stack() (99, in the balance file) of each item,
 #   - Scales are the money.
 # (Decided with Andrea, 11 Dec 2026.)
 #
@@ -18,7 +18,9 @@
 class_name Inventory
 extends RefCounted
 
-const MAX_STACK := 99
+# How many of one item fit in the bag (99, from the balance file).
+static func max_stack() -> int:
+	return GameBalance.current().max_stack
 
 signal items_changed
 signal scales_changed(scales: int)
@@ -46,7 +48,7 @@ func item_ids() -> Array[StringName]:
 
 # How many more of this item fit before reaching 99.
 func room_for(item_id: StringName) -> int:
-	return MAX_STACK - count(item_id)
+	return max_stack() - count(item_id)
 
 
 # Adds up to `amount` items. Anything above 99 is lost, so the function

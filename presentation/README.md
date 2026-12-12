@@ -14,7 +14,7 @@ because the game will also be played on phones and tablets.
 | Path | What it is |
 |---|---|
 | `battle/battle_scene.tscn` | The battle screen. Plays the battle started from a map (`Game.pending_battle`) or, run on its own, the one in its `setup` property. |
-| `battle/battler_view.tscn` | One fighter on screen: sprite, name, HP and guard bars, STAGGERED. |
+| `battle/battler_view.tscn` | One fighter on screen: sprite, name, HP and guard bars, STAGGERED, transformation bar, and the dragon form look (element colour, glowing outline from `form_glow.gdshader`, halo and rising sparks). |
 | `title/title_screen.tscn` | The title screen (the scene that starts when you press Play): New game, and Load with the automatic slot and the three manual ones. |
 | `menu/pause_menu.tscn` | The pause menu, opened on a map with the `menu` action: Items, Equipment, Skills, Squad, Status, Save. Each page is a script in `menu/pages/`, built in code from the current state. |
 | `ui/menu_theme.tres` | The shared look of menus and buttons (dark blue panels, golden focus frame). |

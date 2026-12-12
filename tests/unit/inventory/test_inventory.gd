@@ -19,7 +19,7 @@ func test_add_and_count() -> void:
 func test_at_most_99_of_each_item() -> void:
 	bag.add(&"potion", 97)
 	assert_eq(bag.add(&"potion", 5), 2, "Only 2 more fit.")
-	assert_eq(bag.count(&"potion"), Inventory.MAX_STACK)
+	assert_eq(bag.count(&"potion"), Inventory.max_stack())
 	assert_eq(bag.add(&"potion"), 0)
 	assert_eq(bag.add(&"corrupted_fang", 99), 99, "The limit is per item, not for the whole bag.")
 

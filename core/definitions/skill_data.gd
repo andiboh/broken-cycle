@@ -4,6 +4,12 @@ extends Resource
 
 enum Kind { PHYSICAL, MAGICAL }
 enum Target { SINGLE_ENEMY, ALL_ENEMIES, SELF, SINGLE_ALLY, ALL_ALLIES }
+# What kind of action this is. Some battle bars care about it:
+#   BASIC_ATTACK    the plain Attack command: charges the transformation a little
+#   TECHNIQUE       any other attack (Combo branch, form techniques...)
+#   SUPPORT         buffs and help for allies: charges the squad bar
+#   PAIR_TECHNIQUE  a technique done by two companions: charges the squad bar more
+enum Category { TECHNIQUE, BASIC_ATTACK, SUPPORT, PAIR_TECHNIQUE }
 
 # Logical id, unique among skills. Code refers to skills by this id.
 @export var id: StringName = &""
@@ -18,3 +24,9 @@ enum Target { SINGLE_ENEMY, ALL_ENEMIES, SELF, SINGLE_ALLY, ALL_ALLIES }
 @export var power: int = 10
 # How much of an enemy's guard bar this skill breaks.
 @export var guard_damage: int = 1
+@export var category: Category = Category.TECHNIQUE
+
+
+# True for skills used on the party (support, healing), false for attacks.
+func targets_allies() -> bool:
+	return target in [Target.SELF, Target.SINGLE_ALLY, Target.ALL_ALLIES]

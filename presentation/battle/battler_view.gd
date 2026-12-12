@@ -1,5 +1,6 @@
 # Shows ONE fighter on screen: sprite, name, HP bar, guard bar, STAGGERED,
-# combo points (party) or element (enemies), DEF while defending.
+# combo points (party) or element (enemies), DEF while defending, the
+# transformation bar (members with a dragon form) and the form itself.
 #
 # It only READS the Combatant (the logic object) to know what to draw.
 # It never changes HP or guard: that is the Battle's job.
@@ -31,6 +32,19 @@ const ELEMENT_COLORS: Dictionary[Element.Type, Color] = {
 	Element.Type.ANTI: Color(0.6, 0.45, 0.8),
 }
 
+# The colour of each dragon form: the colour of its element, a little
+# brighter. Wind is green-silver (decided with Andrea, 12 Dec 2026).
+const FORM_COLORS: Dictionary[Element.Type, Color] = {
+	Element.Type.WATER: Color(0.45, 0.75, 1),
+	Element.Type.FIRE: Color(1, 0.55, 0.3),
+	Element.Type.ICE: Color(0.75, 0.97, 1),
+	Element.Type.LIGHTNING: Color(1, 0.95, 0.45),
+	Element.Type.WIND: Color(0.72, 1, 0.86),
+	Element.Type.EARTH: Color(0.95, 0.75, 0.45),
+	Element.Type.PRIMORDIAL: Color(1, 1, 1),
+}
+const FormGlowShader := preload("res://presentation/battle/form_glow.gdshader")
+
 # Battler sheets (Time Fantasy side-view battlers): 3 frames per row,
 # one row per pose, each frame 48x48 px. The rows are in this order.
 enum Pose { IDLE, IDLE_READY, WALK, ATTACK, ATTACK_2, BOW, MAGIC, ITEM, HIT, STATUS, CROUCH, CHEER, DEAD }
@@ -61,6 +75,14 @@ var _selectable: bool = false
 @onready var _defend_label: Label = %DefendLabel
 # Combo points for the party, element for the enemies.
 @onready var _tag_label: Label = %TagLabel
+@onready var _form_bar: ProgressBar = %FormBar
+@onready var _form_label: Label = %FormLabel
+
+# The form effects, made when the member transforms (see set_transformed).
+var _glow: ShaderMaterial
+var _aura: CPUParticles2D
+var _halo: TextureRect
+var _normal_picture: Texture2D
 
 # While a target is being chosen: what the bestiary knows about the chosen
 # skill's element on this enemy ("debole" / "resiste"). Empty otherwise.
@@ -78,6 +100,9 @@ func setup(target: Combatant, display_name: String) -> void:
 	_hp_bar.max_value = target.stats.max_hp
 	_guard_bar.max_value = maxi(target.max_guard, 1)
 	_guard_bar.visible = target.has_guard()
+	_form_bar.max_value = GameBalance.current().transformation_bar_max
+	_form_bar.visible = target.has_transformation()
+	_form_label.add_theme_color_override("font_color", form_color())
 	_staggered_label.text = tr("UI_STAGGERED")
 	_defend_label.text = tr("UI_DEFENDING")
 	if target.team == Combatant.Team.ENEMY:
@@ -100,6 +125,11 @@ func refresh() -> void:
 	_guard_bar.value = combatant.guard
 	_staggered_label.visible = combatant.is_staggered and combatant.is_alive()
 	_defend_label.visible = combatant.is_defending and combatant.is_alive()
+	_form_bar.value = combatant.transformation_charge
+	# A full bar shines: the Transform command is ready.
+	_form_bar.modulate = Color(1.6, 1.6, 1.6) if _form_bar.value >= _form_bar.max_value else Color.WHITE
+	_form_label.visible = combatant.is_transformed
+	_form_label.text = tr("UI_FORM_TURNS") % combatant.form_turns_left
 	if combatant.team == Combatant.Team.ENEMY:
 		# The element is always visible (decided with Andrea, 12 Dec 2026).
 		var element_name := tr("ELEMENT_" + Element.Type.find_key(combatant.element))
@@ -142,6 +172,117 @@ func is_selectable() -> bool:
 func set_note(note: String) -> void:
 	_note = note
 	refresh()
+
+
+# --- Dragon form ---------------------------------------------------------
+# For the demo the form is the SAME sprite with Godot effects on top
+# (decided with Andrea, 12 Dec 2026): the colour of the element, a glowing
+# outline (form_glow.gdshader), an aura of rising sparks, a flash when it
+# starts. If the catalog one day has a picture "battler_form_<id>", it is
+# used instead of the normal sprite: new art needs no code change.
+
+func form_color() -> Color:
+	return FORM_COLORS.get(combatant.element, Color.WHITE)
+
+
+func set_transformed(on: bool) -> void:
+	if on:
+		_enter_form_look()
+	else:
+		_leave_form_look()
+	refresh()
+
+
+func _enter_form_look() -> void:
+	var color := form_color()
+	var form_id := StringName("battler_form_%s" % combatant.data_id)
+	if AssetRegistry.has_asset(form_id):
+		_normal_picture = _atlas.atlas if _atlas != null else _sprite.texture
+		_use_picture(AssetRegistry.get_asset(form_id) as Texture2D)
+	_glow = ShaderMaterial.new()
+	_glow.shader = FormGlowShader
+	_glow.set_shader_parameter(&"glow_color", color)
+	_sprite.material = _glow
+	_halo = _make_halo(color)
+	_sprite.add_child(_halo)
+	_aura = _make_aura(color)
+	_sprite.add_child(_aura)
+	# The flash: the sprite grows for a moment and the glow starts at full.
+	_sprite.pivot_offset = _sprite.size / 2
+	var pop := create_tween()
+	pop.tween_property(_sprite, "scale", Vector2(1.35, 1.35), 0.12)
+	pop.tween_property(_sprite, "scale", Vector2.ONE, 0.25)
+
+
+func _leave_form_look() -> void:
+	if _normal_picture != null:
+		_use_picture(_normal_picture)
+		_normal_picture = null
+	_sprite.material = null
+	_glow = null
+	if _aura != null:
+		_aura.queue_free()
+		_aura = null
+	if _halo != null:
+		_halo.queue_free()
+		_halo = null
+
+
+# A soft circle of light behind the character, breathing slowly.
+# GradientTexture2D draws the gradient by itself: no image file needed.
+func _make_halo(color: Color) -> TextureRect:
+	var gradient := Gradient.new()
+	gradient.set_color(0, Color(color, 0.75))
+	gradient.set_color(1, Color(color, 0.0))
+	var circle := GradientTexture2D.new()
+	circle.gradient = gradient
+	circle.fill = GradientTexture2D.FILL_RADIAL
+	circle.fill_from = Vector2(0.5, 0.5)
+	circle.fill_to = Vector2(1.0, 0.5)
+	circle.width = 72
+	circle.height = 72
+	var halo := TextureRect.new()
+	halo.texture = circle
+	halo.show_behind_parent = true
+	halo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	halo.size = Vector2(72, 72)
+	halo.position = (_sprite.size - halo.size) / 2
+	var breathe := halo.create_tween().set_loops()
+	breathe.tween_property(halo, "modulate:a", 0.55, 0.8)
+	breathe.tween_property(halo, "modulate:a", 1.0, 0.8)
+	return halo
+
+
+# Sparks of the element colour rising around the character. CPUParticles2D
+# is used (not GPUParticles2D) because it works the same everywhere,
+# Safari on iPhone included.
+func _make_aura(color: Color) -> CPUParticles2D:
+	var aura := CPUParticles2D.new()
+	aura.texture = AssetRegistry.get_asset(&"fx_spark") as Texture2D
+	aura.amount = 30
+	aura.lifetime = 1.1
+	# Behind the sprite, around its feet and body.
+	aura.show_behind_parent = true
+	aura.position = Vector2(_sprite.size.x / 2, _sprite.size.y * 0.75)
+	aura.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	aura.emission_rect_extents = Vector2(18, 14)
+	aura.direction = Vector2.UP
+	aura.spread = 15.0
+	aura.gravity = Vector2(0, -40)
+	aura.initial_velocity_min = 12.0
+	aura.initial_velocity_max = 24.0
+	aura.scale_amount_min = 0.8
+	aura.scale_amount_max = 1.6
+	# The sparks fade out while they rise.
+	var fade := Gradient.new()
+	fade.set_color(0, Color(color, 0.9))
+	fade.set_color(1, Color(color, 0.0))
+	aura.color_ramp = fade
+	return aura
+
+
+func is_showing_form() -> bool:
+	return _glow != null
 
 
 # A tap on a phone arrives as a left mouse click too (Godot turns the

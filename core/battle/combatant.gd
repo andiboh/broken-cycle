@@ -40,6 +40,33 @@ var combo_sequences: Array[ComboSequence] = []
 # Skill tree effects, for example &"better_defend".
 var passive_effects: Array[StringName] = []
 
+# --- Transformation (party only) ---
+# The personal trait that also charges the bar (CharacterData.PersonalTrait).
+var personal_trait: CharacterData.PersonalTrait = CharacterData.PersonalTrait.NONE
+# The dragon form and the level the shrine gave it. Null = no form, or
+# still locked by the story.
+var transformation: TransformationData
+var form_level: TransformationLevel
+# The bar: 0..GameBalance.transformation_bar_max. It starts with the
+# value kept from the last battle.
+var transformation_charge: int = 0
+# Fragments found (they make the form last longer).
+var transformation_fragments: int = 0
+var is_transformed: bool = false
+# Own turns of form left, the current one included.
+var form_turns_left: int = 0
+# Stats and skills before the transformation, to go back to them.
+var _normal_stats: Stats
+var _normal_skills: Array[SkillData] = []
+
+# --- Field and bench (party only) ---
+# False while waiting on the bench: a benched member can't be hit and has
+# no turns on the timeline.
+var in_field: bool = true
+# Number of the last battle turn this fighter acted in (-1 = not yet).
+# Lin's trait compares these to know if she is "faster" than her target.
+var last_turn: int = -1
+
 
 func _init(p_team: Team, p_id: StringName, p_data_id: StringName, p_name_key: String,
 		p_element: Element.Type, p_stats: Stats, p_skills: Array[SkillData]) -> void:
@@ -59,6 +86,14 @@ static func from_character(data: CharacterData) -> Combatant:
 		data.element, data.base_stats, data.skills)
 	c.combo_sequences = data.combo_sequences.duplicate()
 	c.passive_effects = data.passive_effects.duplicate()
+	c.personal_trait = data.personal_trait
+	if data.transformation != null:
+		c.form_level = data.transformation.level_for(data.shrine_level)
+		# Locked by the story: as if there were no form at all.
+		if c.form_level != null:
+			c.transformation = data.transformation
+	c.transformation_charge = data.transformation_charge
+	c.transformation_fragments = data.transformation_fragments
 	return c
 
 
@@ -76,3 +111,39 @@ func is_alive() -> bool:
 
 func has_guard() -> bool:
 	return max_guard > 0
+
+
+# True if this member has a dragon form unlocked by the story.
+func has_transformation() -> bool:
+	return transformation != null and form_level != null
+
+
+# Takes on the dragon form: stats go up by the form's bonus, the skills
+# become the form's skills. HP stay the same number (the max goes up).
+func enter_form(turns: int) -> void:
+	_normal_stats = stats
+	_normal_skills = skills
+	stats = stats.duplicate()
+	var bonus := form_level.bonus
+	if bonus != null:
+		stats.max_hp += bonus.max_hp
+		stats.attack += bonus.attack
+		stats.defense += bonus.defense
+		stats.magic += bonus.magic
+		stats.resistance += bonus.resistance
+		stats.speed += bonus.speed
+	if not form_level.skills.is_empty():
+		skills = form_level.skills.duplicate()
+	is_transformed = true
+	form_turns_left = turns
+
+
+# Back to normal: the old stats and skills. HP can't stay above the normal max.
+func leave_form() -> void:
+	if not is_transformed:
+		return
+	stats = _normal_stats
+	skills = _normal_skills
+	hp = mini(hp, stats.max_hp)
+	is_transformed = false
+	form_turns_left = 0

@@ -16,8 +16,12 @@ var current_hp: int = -1
 # of these nodes, so they can never get out of sync.
 var unlocked_nodes: Array[StringName] = []
 # Trials passed in the character's own shrine (= transformation level).
-# Some Soul nodes need it. Shrines don't exist yet: it stays 0 for now.
+# 0 = the dragon form is still locked; the story sets it to 1 when the
+# first trial is passed (in the demo: Lin). Some Soul nodes need it too.
 var shrine_level: int = 0
+# The transformation bar, KEPT from one battle to the next (decided with
+# Andrea, 12 Dec 2026): 0..GameBalance.transformation_bar_max.
+var transformation_charge: int = 0
 # What the member wears: slot -> item id. An empty slot is simply missing.
 # The items themselves are out of the bag while worn (see EquipmentRules).
 var equipment: Dictionary[EquipmentData.Slot, StringName] = {}
@@ -43,6 +47,7 @@ func to_dict() -> Dictionary:
 		"current_hp": current_hp,
 		"unlocked_nodes": node_list,
 		"shrine_level": shrine_level,
+		"transformation_charge": transformation_charge,
 		"equipment": equipment_dict,
 	}
 
@@ -56,6 +61,7 @@ static func from_dict(data: Dictionary) -> PartyMemberState:
 	for node_id in data.get("unlocked_nodes", []):
 		member.unlocked_nodes.append(StringName(node_id))
 	member.shrine_level = int(data.get("shrine_level", 0))
+	member.transformation_charge = int(data.get("transformation_charge", 0))
 	var saved_equipment: Dictionary = data.get("equipment", {})
 	for slot_name in saved_equipment:
 		if EquipmentData.Slot.has(slot_name):

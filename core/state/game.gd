@@ -160,12 +160,14 @@ func reward_victory(battle: Battle) -> Dictionary:
 # The battle screen calls this when the player presses Continue.
 #   defeat              -> Game Over (the state is untouched, so a retry
 #                          starts exactly like the first try)
-#   victory / scripted  -> keep the HP and the used items, back to the map
+#   victory / scripted  -> keep the HP, the transformation bars and the
+#                          used items, back to the map
 func finish_battle(battle: Battle) -> void:
 	if battle.result == Battle.Result.DEFEAT:
 		get_tree().change_scene_to_file.call_deferred(GAME_OVER_SCENE)
 		return
 	BattleParty.store_hp(battle, state)
+	BattleParty.store_transformation(battle, state)
 	BattleParty.store_used_items(battle, state)
 	pending_battle = null
 	go_to_location(state.location)

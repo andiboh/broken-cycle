@@ -18,7 +18,7 @@ func refresh() -> void:
 	var sheet := Progression.current_character(data, member, database)
 
 	add_label(self, "%s · %s" % [UiText.member_name(member.id, database), tr("UI_LEVEL") % member.level], Color(1, 0.85, 0.45))
-	if member.level >= Progression.MAX_LEVEL:
+	if member.level >= Progression.max_level():
 		add_label(self, tr("UI_EXPERIENCE_MAX"))
 	else:
 		add_label(self, tr("UI_EXPERIENCE") % [member.experience, Progression.experience_to_next_level(member.level)])

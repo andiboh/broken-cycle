@@ -157,3 +157,18 @@ func test_enemies_give_scales() -> void:
 func _assert_stats_are_valid(stats: Stats, owner_id: StringName) -> void:
 	for value in [stats.max_hp, stats.attack, stats.defense, stats.magic, stats.resistance, stats.speed]:
 		assert_gt(value, 0, "%s has a stat that is not positive." % owner_id)
+
+
+func test_lin_has_her_wind_form() -> void:
+	var lin: CharacterData = load("res://data/characters/lin.tres")
+	assert_not_null(lin.transformation)
+	assert_eq(lin.personal_trait, CharacterData.PersonalTrait.FIRST_STRIKE)
+	var level := lin.transformation.level_for(1)
+	assert_not_null(level)
+	assert_eq(level.skills[0].category, SkillData.Category.BASIC_ATTACK, "The form keeps a plain Attack.")
+
+
+func test_the_demo_has_a_squad_attack_for_any_trio() -> void:
+	var db := GameDatabase.load_from()
+	assert_true(db.team_attacks.has(&"unity_strike"))
+	assert_true(db.team_attacks[&"unity_strike"].fits([&"nemo", &"bram", &"lin"] as Array[StringName]))

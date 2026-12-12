@@ -20,11 +20,21 @@ static func prepare(base: BattleSetup, state: GameState, database: GameDatabase)
 	setup.is_scripted_defeat = base.is_scripted_defeat
 	setup.survivor_ids = base.survivor_ids.duplicate()
 	setup.rewards = base.rewards
-	for id in state.active_ids:
-		var data := database.get_character(id)
-		if data != null:
-			# Stats for the member's level, equipment and skill tree.
-			setup.party.append(Progression.current_character(data, state.find_member(id), database))
+	for member in state.members:
+		var data := database.get_character(member.id)
+		if data == null:
+			continue
+		# Stats for the member's level, equipment and skill tree.
+		var sheet := Progression.current_character(data, member, database)
+		sheet.transformation_fragments = state.transformation_fragments
+		# Who is not in the active team waits on the bench (Swap command).
+		if state.active_ids.has(member.id):
+			setup.party.append(sheet)
+		else:
+			setup.bench.append(sheet)
+	# The fighters in the order of the active team, not of arrival.
+	setup.party.sort_custom(func(a: CharacterData, b: CharacterData) -> bool:
+		return state.active_ids.find(a.id) < state.active_ids.find(b.id))
 	return setup
 
 
@@ -44,7 +54,7 @@ static func award_experience(battle: Battle, state: GameState, database: GameDat
 
 	var report: Array[Dictionary] = []
 	for member in state.members:
-		var share := Progression.FIGHTER_SHARE if fighters.has(member.id) else Progression.BENCH_SHARE
+		var share := Progression.fighter_share() if fighters.has(member.id) else Progression.bench_share()
 		var amount := int(total * share)
 		var levels := Progression.add_experience(member, amount)
 		report.append({"id": member.id, "experience": amount, "levels_gained": levels, "level": member.level})
@@ -107,10 +117,9 @@ static func store_used_items(battle: Battle, state: GameState) -> void:
 
 
 # Party members start the battle with the HP they had left.
+# (Bench members too: they come in with their own wounds.)
 static func apply_hp(battle: Battle, state: GameState) -> void:
-	for combatant in battle.combatants:
-		if combatant.team != Combatant.Team.PARTY:
-			continue
+	for combatant in battle.party_members():
 		var member := state.find_member(combatant.data_id)
 		if member != null and member.current_hp >= 0:
 			combatant.hp = clampi(member.current_hp, 1, combatant.stats.max_hp)
@@ -120,9 +129,7 @@ static func apply_hp(battle: Battle, state: GameState) -> void:
 # Rule (decided with Andrea, 10 Dec 2026): a member knocked out (0 HP)
 # gets back up with 1 HP after a won battle.
 static func store_hp(battle: Battle, state: GameState) -> void:
-	for combatant in battle.combatants:
-		if combatant.team != Combatant.Team.PARTY:
-			continue
+	for combatant in battle.party_members():
 		var member := state.find_member(combatant.data_id)
 		if member == null:
 			continue
@@ -130,3 +137,13 @@ static func store_hp(battle: Battle, state: GameState) -> void:
 			member.current_hp = -1
 		else:
 			member.current_hp = maxi(combatant.hp, 1)
+
+
+# After a battle that was not lost: remember each member's transformation
+# bar, so it carries over to the next battle (decided with Andrea, 12 Dec
+# 2026). After a defeat nothing changes, like the HP.
+static func store_transformation(battle: Battle, state: GameState) -> void:
+	for combatant in battle.party_members():
+		var member := state.find_member(combatant.data_id)
+		if member != null:
+			member.transformation_charge = combatant.transformation_charge

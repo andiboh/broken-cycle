@@ -28,6 +28,19 @@ func has(combatant: Combatant) -> bool:
 	return _next_turn.has(combatant)
 
 
+# Someone takes another fighter's place (a swap): the newcomer gets the
+# SAME spot on the clock, so it acts right away if the other one was
+# about to act.
+func replace(old: Combatant, newcomer: Combatant) -> void:
+	var index := _order.find(old)
+	if index == -1:
+		add(newcomer)
+		return
+	_order[index] = newcomer
+	_next_turn[newcomer] = _next_turn[old]
+	_next_turn.erase(old)
+
+
 # Who acts now, without changing anything.
 func peek() -> Combatant:
 	return _earliest(_next_turn)

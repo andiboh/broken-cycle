@@ -201,3 +201,22 @@ UI_COMBO_BOOK_HINT,Secret combos already pulled off. ??? = still to discover.,Le
 UI_COMBO_UNKNOWN,???,???
 UI_COMBO_BOOK_EMPTY,%s has no secret combos yet.,%s non ha ancora combo segrete.
 UI_BACK_TO_TREE,Back to the tree,Torna all'albero
+FORM_LIN_NAME,Wind Form,Forma del Vento
+SKILL_LIN_FORM_GALE_CLAW_NAME,Gale Claw,Artiglio di burrasca
+SKILL_LIN_FORM_GALE_CLAW_DESC,Wind form only: a wind claw that tears the guard. (Placeholder),Solo nella forma: un artiglio di vento che squarcia la guardia. (Segnaposto)
+SKILL_LIN_FORM_TEMPEST_DANCE_NAME,Tempest Dance,Danza della tempesta
+SKILL_LIN_FORM_TEMPEST_DANCE_DESC,Wind form only: a storm that hits every enemy. (Placeholder),Solo nella forma: una tempesta che colpisce tutti i nemici. (Segnaposto)
+SKILL_TEAM_UNITY_STRIKE_NAME,Unity Strike,Assalto unito
+SKILL_TEAM_UNITY_STRIKE_DESC,The whole squad strikes together. (Placeholder name),Tutta la squadra colpisce insieme. (Nome segnaposto)
+UI_TRANSFORM,Transform,Trasforma
+UI_SWAP,Swap,Cambia
+UI_CHOOSE_SWAP,Who comes in?,Chi entra?
+UI_BENCH_ENTRY,%s %d HP,%s %d PV
+UI_SQUAD_BAR,SQUAD,SQUADRA
+UI_FORM_BAR,FORM,FORMA
+UI_FORM_TURNS,FORM %d,FORMA %d
+LOG_TRANSFORM,%s takes the %s!,%s assume la %s!
+LOG_FORM_ENDED,%s is back to normal.,%s torna normale.
+LOG_TEAM_ATTACK,Squad attack: %s!,Attacco di squadra: %s!
+LOG_SWAP,%s steps back: %s comes in!,%s si ritira: entra %s!
+LOG_FORM_READY,%s can transform!,%s può trasformarsi!

@@ -4,14 +4,14 @@ extends GutTest
 const H := preload("res://tests/unit/battle/battle_test_helpers.gd")
 
 
-# The factory numbers of BattleBalance, whatever the .tres file says:
+# The factory numbers of GameBalance, whatever the .tres file says:
 # Andrea can rebalance the game without breaking these tests.
 func before_each() -> void:
-	BattleBalance.use(BattleBalance.new())
+	GameBalance.use(GameBalance.new())
 
 
 func after_all() -> void:
-	BattleBalance.use(null)
+	GameBalance.use(null)
 
 
 func _combatant(attack: int, defense: int, element := Element.Type.NONE) -> Combatant:
@@ -27,7 +27,7 @@ func test_basic_damage() -> void:
 
 
 func test_damage_is_never_below_minimum() -> void:
-	assert_eq(BattleRules.damage(_combatant(1, 0), H.skill(1), _combatant(0, 500)), BattleBalance.current().minimum_damage)
+	assert_eq(BattleRules.damage(_combatant(1, 0), H.skill(1), _combatant(0, 500)), GameBalance.current().minimum_damage)
 
 
 func test_element_advantage_increases_damage() -> void:
@@ -109,8 +109,8 @@ func test_finisher_hits_harder() -> void:
 
 
 func test_balance_numbers_are_read_from_the_balance() -> void:
-	var custom := BattleBalance.new()
+	var custom := GameBalance.new()
 	custom.weakness_damage_multiplier = 3.0
-	BattleBalance.use(custom)
+	GameBalance.use(custom)
 	var water_skill := H.skill(10, 1, Element.Type.WATER)
 	assert_eq(BattleRules.damage(_combatant(10, 0), water_skill, _combatant(0, 0, Element.Type.FIRE)), 60)

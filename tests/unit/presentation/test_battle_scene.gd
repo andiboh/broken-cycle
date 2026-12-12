@@ -223,3 +223,69 @@ func test_the_command_row_fits_the_screen() -> void:
 	var screen_width: float = ProjectSettings.get_setting("display/window/size/viewport_width")
 	assert_lte(scene.get_node("Margin").get_combined_minimum_size().x, screen_width)
 	TranslationServer.set_locale("en")
+
+
+# --- Transformation, squad attack, swap (PR 19) -------------------------------
+
+func _until_turn_of(battle_scene: Control, id: StringName) -> Combatant:
+	for i in 50:
+		var actor: Combatant = battle_scene.battle.current_actor()
+		if battle_scene.battle.is_party_turn() and actor.data_id == id:
+			return actor
+		if battle_scene.battle.is_party_turn():
+			battle_scene.choose_defend()
+		else:
+			battle_scene.play_enemy_turn()
+	return null
+
+
+func _command_texts(battle_scene: Control) -> Array[String]:
+	var texts: Array[String] = []
+	for child in battle_scene.get_node("%CommandRow").get_children():
+		if child is Button:
+			texts.append(child.text)
+	return texts
+
+
+func test_transform_command_appears_with_a_full_bar_and_shows_the_form() -> void:
+	var full: Control = BattleSceneFile.instantiate()
+	full.test_full_bars = true
+	add_child_autofree(full)
+	var lin := _until_turn_of(full, &"lin")
+	assert_not_null(lin)
+	assert_has(_command_texts(full), tr("UI_TRANSFORM"))
+	full.choose_transform()
+	assert_true(lin.is_transformed)
+	assert_eq(full.battle.current_actor(), lin, "Still Lin's turn.")
+	assert_does_not_have(_command_texts(full), tr("UI_TRANSFORM"))
+	assert_true(full._views[lin].is_showing_form())
+
+
+func test_squad_attack_command_appears_with_a_full_bar() -> void:
+	var full: Control = BattleSceneFile.instantiate()
+	full.test_full_bars = true
+	add_child_autofree(full)
+	assert_has(_command_texts(full), tr("SKILL_TEAM_UNITY_STRIKE_NAME"))
+	full.choose_team_attack()
+	assert_eq(full.battle.squad_bar, 0)
+
+
+func test_swap_puts_the_newcomer_in_the_same_slot() -> void:
+	var saved_state := Game.state
+	Game.state = GameState.new()
+	for id in [&"nemo", &"bram", &"lin"]:
+		Game.state.add_member(id)
+	Game.state.set_active([&"nemo", &"lin"] as Array[StringName])
+	Game.pending_battle = load("res://data/battles/test_encounter.tres")
+	var game_scene: Control = BattleSceneFile.instantiate()
+	add_child_autofree(game_scene)
+	var actor := _until_turn_of(game_scene, &"nemo")
+	assert_has(_command_texts(game_scene), tr("UI_SWAP"))
+	var bram: Combatant = game_scene.battle.bench[0]
+	var slot: int = game_scene._views[actor].get_index()
+	game_scene.choose_swap(bram)
+	assert_eq(game_scene._views[bram].get_index(), slot)
+	assert_false(game_scene._views.has(actor))
+	assert_eq(game_scene.battle.current_actor(), bram)
+	Game.pending_battle = null
+	Game.state = saved_state

@@ -10,13 +10,13 @@ Everything here must be testable without graphics (see `tests/`).
 
 | Path | What it is |
 |---|---|
-| `definitions/` | Resource classes for game data (characters, stat growth, skill trees, enemies, skills, items, equipment and its effects, shops and barter offers, boss rewards, battle setups, encounters, dialogues, cutscenes and their steps, secret combo sequences, and `BattleBalance`, the class of the balance file). |
+| `definitions/` | Resource classes for game data (characters, stat growth, skill trees, enemies, skills, items, equipment and its effects, shops and barter offers, boss rewards, battle setups, encounters, dialogues, cutscenes and their steps, secret combo sequences, dragon forms and their levels, squad attacks, and `GameBalance`, the class of the balance file with every general rule number). |
 | `game_database.gd` | Loads all data in `res://data/` and finds it by id. |
-| `battle/` | The battle rules: `Battle` (turns, skills, items, Defend, combo points, secret combos), `Combatant`, `TurnTimeline`, `BattleRules` (the formulas: damage, elements, guard, Defend; the numbers come from `BattleBalance`), `EnemyAI`. |
+| `battle/` | The battle rules: `Battle` (turns, skills, items, Defend, combo points, secret combos, transformation, squad bar and squad attack, swapping with the bench), `Combatant`, `TurnTimeline`, `BattleRules` (the formulas: damage, elements, guard, Defend; the numbers come from `GameBalance`), `EnemyAI`. |
 | `cutscene/` | `CutsceneRunner`: goes through the steps of a cutscene in order and handles its story flags. |
 | `dialogue/` | `DialogueRunner`: plays a dialogue line by line and sets its story flag at the end. |
 | `exploration/` | `EncounterSystem`: counts steps and decides when a random encounter starts (and which one). Repellents too. |
-| `state/battle_party.gd` | `BattleParty`: who fights (the current team, at its level, when a battle file has no party), HP that carry over between battles, and experience, Scales and boss rewards after a win, items used in battle. |
+| `state/battle_party.gd` | `BattleParty`: who fights (the current team, at its level, when a battle file has no party), HP and transformation bars that carry over between battles, the bench, and experience, Scales and boss rewards after a win, items used in battle. |
 | `inventory/` | `Inventory` (the shared bag: items by id, at most 99 each, and the Scales), `EquipmentRules` (wearing and removing equipment, its stat bonuses and effects), `ItemUse` (potions used outside battle, from the menu) and `Shop` (buy, sell at half price, barter). |
 | `input/` | `VirtualStick`: the maths of the touch joystick (thumb position -> strength of each `move_*` action), tested without a screen. |
 | `progression/` | `Progression` (max level, experience curve, stats per level, the character sheet as it is now) and `SkillTreeRules` (skill points, buying nodes, reset, node bonuses). |

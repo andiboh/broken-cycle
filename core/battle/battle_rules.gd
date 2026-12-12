@@ -1,6 +1,6 @@
 # The battle FORMULAS: how damage, elements, guard, Defend and combo points
 # work. The NUMBERS used by the formulas are not here: they are in the
-# balance file (BattleBalance, data/balance/battle_balance.tres), so they
+# balance file (GameBalance, data/balance/game_balance.tres), so they
 # can be tuned from Godot without touching the code.
 class_name BattleRules
 extends RefCounted
@@ -15,8 +15,8 @@ enum Matchup { NEUTRAL, WEAK, RESISTANT }
 const EFFECT_BETTER_DEFEND := &"better_defend"
 
 
-static func balance() -> BattleBalance:
-	return BattleBalance.current()
+static func balance() -> GameBalance:
+	return GameBalance.current()
 
 
 # --- Turn timeline -------------------------------------------------------
@@ -105,3 +105,27 @@ static func combo_gain(skill: SkillData) -> int:
 
 static func max_combo_points() -> int:
 	return balance().max_combo_points
+
+
+# --- Transformation and squad bar -------------------------------------------
+
+# How many of the member's own turns the dragon form lasts: the base turns
+# of the balance file, plus the extra turns of the shrine level, plus one
+# turn every few fragments.
+static func form_turns(member: Combatant) -> int:
+	var turns := balance().transformation_base_turns
+	if member.form_level != null:
+		turns += member.form_level.extra_turns
+	if balance().transformation_fragments_per_extra_turn > 0:
+		turns += member.transformation_fragments / balance().transformation_fragments_per_extra_turn
+	return maxi(turns, 1)
+
+
+# How much a skill charges the squad bar: teamwork charges it, attacks don't.
+static func squad_charge_for_skill(skill: SkillData) -> int:
+	match skill.category:
+		SkillData.Category.SUPPORT:
+			return balance().squad_charge_support
+		SkillData.Category.PAIR_TECHNIQUE:
+			return balance().squad_charge_pair_technique
+	return balance().squad_charge_attack

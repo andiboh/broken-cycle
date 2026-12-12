@@ -36,7 +36,7 @@ func _node(id: StringName, cost: int, requires: StringName, stat: StringName = &
 
 func test_one_point_per_level_after_the_first() -> void:
 	assert_eq(SkillTreeRules.points_earned(member), 0)
-	member.level = Progression.MAX_LEVEL
+	member.level = Progression.max_level()
 	assert_eq(SkillTreeRules.points_earned(member), 69)
 
 

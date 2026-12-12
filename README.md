@@ -24,10 +24,10 @@ In a cave near a small village, a man wakes from a very long sleep. He has no me
 - **Guard and Stagger.** Breaking an enemy's guard leaves it **STAGGERED** and opens it to heavy punishment.
 - **Defend.** Spend a turn to halve the damage you take until your next turn and recover a little health.
 - **Combos.** Basic attacks build combo points, techniques spend them, and some techniques chained in the right order on consecutive turns end in a secret finisher, recorded in a Combo Book.
-- **Transformation.** Each chosen can unlock a dragon-born form that lasts several turns, charged by fighting and grown through personal trials in their sanctuary.
+- **Transformation.** Each chosen can unlock a dragon-born form that lasts a few turns. Its bar fills by breaking guards, punishing staggered enemies and playing to each character's personal trait, and it carries over from one battle to the next. Transforming doesn't cost the turn; the form grows through personal trials in each sanctuary.
 - **Corruption.** Power has a price: the more Blackfrost a character absorbs, the stronger and more fragile they become.
 - **Six elements, eight reactions.** Water, Fire, Ice, Lightning, Wind and Earth, in two triangles of strengths. An enemy's element is always shown; its weaknesses are found by hitting it, and remembered. Marks left on enemies combine into reactions such as Steam, Shatter or Magma.
-- **A party that matters.** 3 fighters out of 7 companions, bonds that grow by fighting side by side, duo techniques and a full-party team attack.
+- **A party that matters.** 3 fighters out of 7 companions. Swapping someone in from the bench uses your turn, but the newcomer acts right away. Healing, defending and swapping fill a shared squad bar that unleashes a full-party attack. Bonds grow by fighting side by side, with duo techniques.
 - **Growth.** Up to level 70, with a skill tree of four branches shared by every character (Combo, Magic, Support, Soul) and colored by each one, and nodes that can be reset at will.
 - **Bag and Scales.** One shared bag, equipment from common to legendary where rarity is about special effects, and dragon-scale coins called Scales.
 - **Exploration.** Random encounters, a world that starts linear and opens up, and nothing lost forever.
@@ -45,7 +45,7 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 - [Godot 4](https://godotengine.org/) and GDScript
 - Made for PC, also meant to be played in a phone or tablet browser: controls always go through Godot input actions (keyboard, controller, touch)
 - Game logic kept fully separate from graphics, so that the battle system and the rules can be tested without any visuals and the art can be upgraded later without touching the logic
-- Game data (characters, enemies, skills, items) stored in data files, not in code, and every battle balance number in a single file (`data/balance/battle_balance.tres`) that can be tuned from the editor
+- Game data (characters, enemies, skills, items) stored in data files, not in code, and every general balance rule (battle numbers, experience curve, bag and shop rules, equipment rarity) in a single file (`data/balance/game_balance.tres`) that can be tuned from the editor
 - [GUT](https://github.com/bitwes/Gut) for automated tests
 
 ## Getting started
@@ -53,7 +53,7 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 1. Download [Godot 4.7](https://godotengine.org/download) (standard version, not .NET). No installation needed: it is a single program.
 2. Put the licensed art in `assets/time_fantasy/` (not included in the repository, see `assets/time_fantasy/README.md`). Without it the game still runs with magenta placeholders.
 3. Open Godot, choose **Import**, and select the `project.godot` file in this repository.
-4. Press **Play** (F5): the title screen opens. Choose **New game** to walk around a test field (arrow keys, WASD or a controller), or **Load game** to continue from a save. On the map, **Tab**, **Esc** or **Start** opens the pause menu: use potions, change equipment, spend skill points, choose who fights, check the stats and save in one of three slots (Esc, Backspace, X or B goes back). After some steps a random encounter starts a battle; in battle every hero can attack, **Defend** or use an item, and Lin also has **Techniques** that spend combo points (the test battle run by itself with F6 teaches her the whole tree: try Double Strike, then Attack, then Air Slash); win it to see the experience and Scales gained and **Continue** to get back to the same spot. Walk next to the traveler and press Enter, Space or A to talk. Walk a few steps up from the start and a short test cutscene plays; walk left for an ambush (a cutscene with a battle in the middle); the blue pool on the right heals the party. Lose a battle to see the Game Over screen. On a phone or tablet a joystick appears under your left thumb and two buttons on the right open the menu and talk; in battle, tap a command and then the enemy (to try this on a PC, turn on **Broken Cycle > Debug > Touch Controls On PC** in the Project Settings with Advanced Settings shown). The heroes and maps use the Time Fantasy art; enemies, portraits and the pool are still placeholders.
+4. Press **Play** (F5): the title screen opens. Choose **New game** to walk around a test field (arrow keys, WASD or a controller), or **Load game** to continue from a save. On the map, **Tab**, **Esc** or **Start** opens the pause menu: use potions, change equipment, spend skill points, choose who fights, check the stats and save in one of three slots (Esc, Backspace, X or B goes back). After some steps a random encounter starts a battle; in battle every hero can attack, **Defend** or use an item, and Lin also has **Techniques** that spend combo points (the test battle run by itself with F6 teaches her the whole tree: try Double Strike, then Attack, then Air Slash; tick **Test Full Bars** on the battle scene to start with Lin ready to **Transform** and the squad attack ready); win it to see the experience and Scales gained and **Continue** to get back to the same spot. Walk next to the traveler and press Enter, Space or A to talk. Walk a few steps up from the start and a short test cutscene plays; walk left for an ambush (a cutscene with a battle in the middle); the blue pool on the right heals the party. Lose a battle to see the Game Over screen. On a phone or tablet a joystick appears under your left thumb and two buttons on the right open the menu and talk; in battle, tap a command and then the enemy (to try this on a PC, turn on **Broken Cycle > Debug > Touch Controls On PC** in the Project Settings with Advanced Settings shown). The heroes and maps use the Time Fantasy art; enemies, portraits and the pool are still placeholders.
 5. To run the tests, open the **GUT** panel at the bottom of the editor and press **Run All**.
 
 ## Project structure
@@ -87,7 +87,7 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 - [x] Pause menu (items, equipment, skill tree, squad, status) with 3 manual save slots plus the autosave, and a title screen with New game and Load
 - [x] Touch controls: floating joystick and Interact/Menu buttons on maps, tap commands and targets in battle
 - [x] Battle mechanics, part 1: Defend, elemental weaknesses and resistances (remembered once found), combo points, techniques, secret combos and the Combo Book, one balance file for every battle number
-- [ ] Battle mechanics, part 2: transformation, team bar and team attack, switching fighters in battle
+- [x] Battle mechanics, part 2: transformation (Lin's Wind Form), squad bar and squad attack, swapping fighters in battle; every general balance rule in one file
 - [ ] *Chapter I – The Nameless* playable demo
 
 ---

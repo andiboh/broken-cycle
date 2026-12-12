@@ -9,20 +9,20 @@ func before_all() -> void:
 
 
 func test_curve_grows_level_after_level() -> void:
-	for level in range(1, Progression.MAX_LEVEL - 1):
+	for level in range(1, Progression.max_level() - 1):
 		assert_gt(Progression.experience_to_next_level(level + 1), Progression.experience_to_next_level(level),
 			"Level %d should need more experience than level %d." % [level + 1, level])
 
 
 func test_nothing_to_collect_at_max_level() -> void:
-	assert_eq(Progression.experience_to_next_level(Progression.MAX_LEVEL), 0)
+	assert_eq(Progression.experience_to_next_level(Progression.max_level()), 0)
 
 
 func test_battles_per_level_grow_from_3_to_about_17() -> void:
 	# Decided with Andrea on 11 Dec 2026: hard, but not pointlessly slow.
 	assert_eq(_battles(1), 3.0)
 	assert_almost_eq(_battles(69), 17.0, 0.5)
-	for level in range(1, Progression.MAX_LEVEL - 1):
+	for level in range(1, Progression.max_level() - 1):
 		assert_true(_battles(level + 1) >= _battles(level), "Level %d should not take fewer battles." % (level + 1))
 
 
@@ -65,7 +65,7 @@ func test_add_experience_can_give_many_levels_at_once() -> void:
 func test_level_never_goes_past_the_max() -> void:
 	var member := PartyMemberState.new(&"lin")
 	Progression.add_experience(member, 10_000_000)
-	assert_eq(member.level, Progression.MAX_LEVEL)
+	assert_eq(member.level, Progression.max_level())
 	assert_eq(member.experience, 0)
 	assert_eq(Progression.add_experience(member, 500), 0)
 

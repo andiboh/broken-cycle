@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="TransformationData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/transformation_data.gd" id="1_form"]
+[ext_resource type="Script" path="res://core/definitions/transformation_level.gd" id="2_level"]
+[ext_resource type="Script" path="res://core/definitions/stats.gd" id="3_stats"]
+[ext_resource type="Script" path="res://core/definitions/skill_data.gd" id="4_skill"]
+[ext_resource type="Resource" path="res://data/skills/basic_attack.tres" id="5_attack"]
+[ext_resource type="Resource" path="res://data/skills/lin_form_gale_claw.tres" id="6_claw"]
+[ext_resource type="Resource" path="res://data/skills/lin_form_tempest_dance.tres" id="7_dance"]
+
+[sub_resource type="Resource" id="Resource_bonus1"]
+script = ExtResource("3_stats")
+max_hp = 20
+attack = 6
+defense = 4
+magic = 6
+resistance = 4
+speed = 4
+
+[sub_resource type="Resource" id="Resource_level1"]
+script = ExtResource("2_level")
+bonus = SubResource("Resource_bonus1")
+skills = Array[ExtResource("4_skill")]([ExtResource("5_attack"), ExtResource("6_claw"), ExtResource("7_dance")])
+
+[resource]
+script = ExtResource("1_form")
+id = &"lin_form"
+name_key = "FORM_LIN_NAME"
+levels = Array[ExtResource("2_level")]([SubResource("Resource_level1")])

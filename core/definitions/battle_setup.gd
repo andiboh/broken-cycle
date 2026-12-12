@@ -5,6 +5,10 @@ extends Resource
 
 @export var party: Array[CharacterData] = []
 @export var enemies: Array[EnemyData] = []
+# Members waiting on the bench: the Swap command brings them in.
+# Filled by BattleParty.prepare with everyone in the party who is not in
+# the active team.
+@export var bench: Array[CharacterData] = []
 
 # Story battles that the player must lose (for example against Vesh at the
 # end of the demo). There is no game over: the battle simply ends with
