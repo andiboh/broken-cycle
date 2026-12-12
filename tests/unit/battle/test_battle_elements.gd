@@ -10,7 +10,7 @@ var beast: Combatant
 
 
 func before_each() -> void:
-	BattleBalance.use(BattleBalance.new())
+	GameBalance.use(GameBalance.new())
 	var hero := H.hero(&"lin", 100, 10, 20)
 	hero.skills = [H.named_skill(&"gust", 10, Element.Type.WIND), H.named_skill(&"spark", 10, Element.Type.LIGHTNING), H.named_skill(&"punch")]
 	var foe := H.foe(&"beast", 1000, 1, 1, 10)
@@ -23,7 +23,7 @@ func before_each() -> void:
 
 
 func after_all() -> void:
-	BattleBalance.use(null)
+	GameBalance.use(null)
 
 
 func test_hitting_a_weakness_announces_it() -> void:

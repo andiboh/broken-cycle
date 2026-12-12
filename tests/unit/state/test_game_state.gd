@@ -128,8 +128,10 @@ func test_round_trip_keeps_growth() -> void:
 	lin.experience = 33
 	lin.unlocked_nodes.append(&"lin_combo_double_strike")
 	lin.shrine_level = 1
+	lin.transformation_charge = 65
 	var copy := GameState.from_dict(JSON.parse_string(JSON.stringify(state.to_dict())))
 	var loaded := copy.find_member(&"lin")
+	assert_eq(loaded.transformation_charge, 65, "The transformation bar is saved.")
 	assert_eq(loaded.level, 7)
 	assert_eq(loaded.experience, 33)
 	assert_eq(loaded.unlocked_nodes, [&"lin_combo_double_strike"] as Array[StringName])
@@ -143,6 +145,7 @@ func test_old_saves_without_a_tree_still_load() -> void:
 	assert_eq(member.level, 3)
 	assert_true(member.unlocked_nodes.is_empty())
 	assert_eq(member.shrine_level, 0)
+	assert_eq(member.transformation_charge, 0)
 
 
 func test_real_new_game_starts_with_potions_and_scales() -> void:

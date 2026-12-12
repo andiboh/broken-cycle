@@ -34,3 +34,4 @@ base_stats = SubResource("Resource_gxjaq")
 skills = Array[ExtResource("3_m1ruu")]([ExtResource("4_yfwh6")])
 growth = SubResource("Resource_growth")
 skill_tree = ExtResource("6_tree")
+personal_trait = 2

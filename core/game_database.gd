@@ -15,6 +15,8 @@ var enemies: Dictionary[StringName, EnemyData] = {}
 var skills: Dictionary[StringName, SkillData] = {}
 # Every item, whatever its category: potions, equipment, materials...
 var items: Dictionary[StringName, ItemData] = {}
+# The squad attacks (one per trio; one for any trio in the demo).
+var team_attacks: Dictionary[StringName, TeamAttackData] = {}
 
 
 static func load_from(root: String = DEFAULT_ROOT) -> GameDatabase:
@@ -25,6 +27,8 @@ static func load_from(root: String = DEFAULT_ROOT) -> GameDatabase:
 		db._add(db.characters, resource as CharacterData)
 	for resource in _load_all(root.path_join("enemies")):
 		db._add(db.enemies, resource as EnemyData)
+	for resource in _load_all(root.path_join("team_attacks")):
+		db._add(db.team_attacks, resource as TeamAttackData)
 	# Items live in one sub-folder per category (data/items/consumables/,
 	# data/items/equipment/...): read them all.
 	var items_root := root.path_join("items")
@@ -48,6 +52,13 @@ func get_skill(id: StringName) -> SkillData:
 
 func get_item(id: StringName) -> ItemData:
 	return items.get(id)
+
+
+# Every squad attack, for Battle.team_attacks.
+func all_team_attacks() -> Array[TeamAttackData]:
+	var list: Array[TeamAttackData] = []
+	list.assign(team_attacks.values())
+	return list
 
 
 # Adds one entry, refusing broken data loudly instead of hiding it.

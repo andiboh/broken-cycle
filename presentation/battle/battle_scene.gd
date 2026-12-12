@@ -23,6 +23,9 @@ const COMMAND_BUTTON_SIZE := Vector2(72, 32)
 # Run by itself, the party knows every skill of its tree (so Lin's
 # techniques and her secret combo can be tried with F6).
 @export var test_learn_whole_tree: bool = true
+# Run by itself: every transformation bar and the squad bar start full,
+# to try Transform and the squad attack at once.
+@export var test_full_bars: bool = false
 
 var battle: Battle
 
@@ -45,6 +48,9 @@ var _can_go_back: bool = false
 @onready var _restart_button: Button = %RestartButton
 @onready var _continue_button: Button = %ContinueButton
 @onready var _enemy_turn_timer: Timer = %EnemyTurnTimer
+@onready var _squad_label: Label = %SquadLabel
+@onready var _squad_bar: ProgressBar = %SquadBar
+@onready var _flash: ColorRect = %Flash
 
 
 func _ready() -> void:
@@ -61,6 +67,8 @@ func _ready() -> void:
 	_restart_button.custom_minimum_size = COMMAND_BUTTON_SIZE
 	_continue_button.custom_minimum_size = COMMAND_BUTTON_SIZE
 	_enemy_turn_timer.timeout.connect(play_enemy_turn)
+	_squad_label.text = tr("UI_SQUAD_BAR")
+	_squad_bar.max_value = GameBalance.current().squad_bar_max
 	start_battle()
 
 
@@ -89,6 +97,14 @@ func start_battle() -> void:
 	battle.element_matchup.connect(_on_element_matchup)
 	battle.combo_points_changed.connect(_on_combo_points_changed)
 	battle.secret_combo.connect(_on_secret_combo)
+	battle.transformation_charged.connect(_on_transformation_charged)
+	battle.transformed.connect(_on_transformed)
+	battle.transformation_ended.connect(_on_transformation_ended)
+	battle.form_turns_changed.connect(func(c: Combatant, _turns: int): _refresh(c))
+	battle.squad_bar_changed.connect(_on_squad_bar_changed)
+	battle.team_attack_used.connect(_on_team_attack_used)
+	battle.swapped.connect(_on_swapped)
+	battle.team_attacks = Game.database.all_team_attacks()
 	# Weaknesses found and secret combos are written in the playthrough.
 	battle.bestiary = Game.state.bestiary
 	battle.combo_book = Game.state.combo_book
@@ -102,8 +118,13 @@ func start_battle() -> void:
 		battle.inventory = Inventory.new()
 		for item in test_items:
 			battle.inventory.add(item.id)
+	if test_full_bars and not _is_from_game():
+		for member in battle.party_members():
+			member.transformation_charge = GameBalance.current().transformation_bar_max
+		battle.squad_bar = GameBalance.current().squad_bar_max
 	for combatant in battle.combatants:
 		_add_view(combatant)
+	_on_squad_bar_changed(battle.squad_bar)
 	battle.start()
 
 
@@ -122,6 +143,20 @@ func choose_skill(skill: SkillData) -> void:
 
 func choose_defend() -> void:
 	battle.defend()
+
+
+# Transform does not end the turn: the commands come back with the
+# form's skills (see _on_transformed).
+func choose_transform() -> void:
+	battle.transform()
+
+
+func choose_team_attack() -> void:
+	battle.team_attack()
+
+
+func choose_swap(incoming: Combatant) -> void:
+	battle.swap(incoming)
 
 
 func choose_target(target: Combatant) -> void:
@@ -157,6 +192,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # --- Signals from the Battle ---------------------------------------------
 
+# Redraws a fighter, if it is on screen (a member on the bench is not).
+func _refresh(combatant: Combatant) -> void:
+	if _views.has(combatant):
+		_views[combatant].refresh()
+
+
 func _on_turn_started(actor: Combatant) -> void:
 	for combatant in _views:
 		_views[combatant].set_active(combatant == actor)
@@ -183,6 +224,60 @@ func _on_timeline_changed(upcoming: Array[Combatant]) -> void:
 		if combatant.team == Combatant.Team.ENEMY:
 			entry.modulate = Color(1, 0.55, 0.55)
 		_timeline_bar.add_child(entry)
+
+
+func _on_transformation_charged(member: Combatant, charge: int) -> void:
+	_refresh(member)
+	if charge >= GameBalance.current().transformation_bar_max:
+		_write_log(tr("LOG_FORM_READY") % _names[member])
+
+
+# The big moment: white flash on the whole screen, the form's name in its
+# colour, the effects on the sprite, then the commands of the form.
+func _on_transformed(member: Combatant) -> void:
+	var view := _views[member]
+	view.set_transformed(true)
+	_flash_screen(view.form_color())
+	var form_name := tr(member.transformation.name_key)
+	_show_banner(form_name, view.form_color())
+	_write_log(tr("LOG_TRANSFORM") % [_names[member], form_name])
+	if battle.current_actor() == member:
+		_show_skill_buttons(member)
+
+
+func _on_transformation_ended(member: Combatant) -> void:
+	if _views.has(member):
+		_views[member].set_transformed(false)
+	if member.is_alive():
+		_write_log(tr("LOG_FORM_ENDED") % _names[member])
+
+
+func _on_squad_bar_changed(value: int) -> void:
+	_squad_bar.value = value
+	# Full: the bar shines, the squad attack is ready.
+	_squad_bar.modulate = Color(1.5, 1.5, 1.5) if value >= _squad_bar.max_value else Color.WHITE
+
+
+func _on_team_attack_used(_user: Combatant, attack: TeamAttackData, participants: Array[Combatant]) -> void:
+	for member in participants:
+		_views[member].play_attack()
+	var attack_name := tr(attack.name_key)
+	_flash_screen(BattlerView.COMBO_COLOR)
+	_show_banner(attack_name)
+	_write_log(tr("LOG_TEAM_ATTACK") % attack_name)
+
+
+# The member from the bench takes the place (and the screen slot) of the
+# one who goes out.
+func _on_swapped(outgoing: Combatant, incoming: Combatant) -> void:
+	var old_view := _views[outgoing]
+	var slot := old_view.get_index()
+	_views.erase(outgoing)
+	_party_column.remove_child(old_view)
+	old_view.queue_free()
+	_add_view(incoming)
+	_party_column.move_child(_views[incoming], slot)
+	_write_log(tr("LOG_SWAP") % [_names[outgoing], _names[incoming]])
 
 
 func _on_skill_used(user: Combatant, skill: SkillData, _targets: Array[Combatant]) -> void:
@@ -236,7 +331,7 @@ func _on_element_matchup(target: Combatant, _element: Element.Type, matchup: Bat
 
 
 func _on_combo_points_changed(combatant: Combatant, _points: int) -> void:
-	_views[combatant].refresh()
+	_refresh(combatant)
 
 
 func _on_secret_combo(_user: Combatant, sequence: ComboSequence, first_time: bool) -> void:
@@ -246,7 +341,7 @@ func _on_secret_combo(_user: Combatant, sequence: ComboSequence, first_time: boo
 
 
 func _on_combatant_defeated(combatant: Combatant) -> void:
-	_views[combatant].refresh()
+	_refresh(combatant)
 	_write_log(tr("LOG_DEFEATED") % _names[combatant])
 
 
@@ -333,11 +428,17 @@ func _display_name(combatant: Combatant) -> String:
 
 
 # The main commands of a turn:
-#   [Attack] [Techniques] [Defend] [Items]
+#   [Transform] [Squad attack] [Attack] [Techniques] [Defend] [Items] [Swap]
+# Transform and the squad attack appear only when their bar is full, at
+# the FRONT of the row and in gold, so they can't be missed.
 # The first skill of a character is the basic attack; the others (Combo
-# branch techniques) are grouped under Techniques, with their CP cost.
+# branch techniques, or the form's techniques) are grouped under Techniques.
 func _show_skill_buttons(actor: Combatant) -> void:
 	_clear_commands()
+	if battle.can_transform():
+		_highlight(_add_command(tr("UI_TRANSFORM"), choose_transform), _views[actor].form_color())
+	if battle.can_team_attack():
+		_highlight(_add_command(tr(battle.current_team_attack().name_key), choose_team_attack), BattlerView.COMBO_COLOR)
 	if not actor.skills.is_empty():
 		_add_command(tr(actor.skills[0].name_key), choose_skill.bind(actor.skills[0]))
 	if actor.skills.size() > 1:
@@ -346,7 +447,42 @@ func _show_skill_buttons(actor: Combatant) -> void:
 	# Items: only if the bag holds something usable in battle.
 	if not _battle_items().is_empty():
 		_add_command(tr("UI_ITEMS"), _show_item_buttons)
+	# Swap: only if someone waits on the bench. Greyed out while
+	# transformed (a member in dragon form can't go out).
+	if not battle.bench.is_empty():
+		var swap_button := _add_command(tr("UI_SWAP"), _show_swap_buttons)
+		swap_button.disabled = not _can_swap_anyone()
 	_focus_first_command()
+
+
+func _can_swap_anyone() -> bool:
+	for benched in battle.bench:
+		if battle.can_swap(benched):
+			return true
+	return false
+
+
+# One button per member on the bench, with their HP. A knocked out
+# member is greyed out.
+func _show_swap_buttons() -> void:
+	_clear_commands()
+	var hint := Label.new()
+	hint.text = tr("UI_CHOOSE_SWAP")
+	_command_row.add_child(hint)
+	for benched in battle.bench:
+		if not _names.has(benched):
+			_names[benched] = tr(benched.name_key)
+		var button := _add_command(tr("UI_BENCH_ENTRY") % [_names[benched], benched.hp], choose_swap.bind(benched))
+		button.disabled = not battle.can_swap(benched)
+	_add_back_button()
+	_focus_first_command()
+
+
+# Gold (or element) text and frame for the special commands.
+func _highlight(button: Button, color: Color) -> void:
+	button.add_theme_color_override("font_color", color)
+	button.add_theme_color_override("font_focus_color", color)
+	button.add_theme_color_override("font_hover_color", color)
 
 
 # One button per technique: "Air Slash 2 CP". A technique you can't pay
@@ -466,12 +602,22 @@ func _known_matchup_note(target: Combatant) -> String:
 	return ""
 
 
-# The name of a secret combo, big in the middle of the screen for a moment.
-func _show_banner(text: String) -> void:
+# A full-screen flash of colour that fades in a moment.
+func _flash_screen(color: Color) -> void:
+	_flash.color = Color(color, 0.7)
+	_flash.show()
+	var fade := create_tween()
+	fade.tween_property(_flash, "color:a", 0.0, 0.35)
+	fade.tween_callback(_flash.hide)
+
+
+# A name (secret combo, form, squad attack) big in the middle of the
+# screen for a moment.
+func _show_banner(text: String, color: Color = BattlerView.COMBO_COLOR) -> void:
 	var banner := Label.new()
 	banner.text = text
 	banner.add_theme_font_size_override("font_size", 24)
-	banner.add_theme_color_override("font_color", BattlerView.COMBO_COLOR)
+	banner.add_theme_color_override("font_color", color)
 	banner.add_theme_color_override("font_outline_color", Color.BLACK)
 	banner.add_theme_constant_override("outline_size", 4)
 	banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -490,14 +636,22 @@ func _show_banner(text: String) -> void:
 func _with_whole_trees(base: BattleSetup) -> BattleSetup:
 	var copy: BattleSetup = base.duplicate()
 	copy.party = []
+	copy.bench = []
 	for data in base.party:
-		var member := PartyMemberState.new(data.id)
-		member.shrine_level = 99
-		if data.skill_tree != null:
-			for node in data.skill_tree.nodes:
-				member.unlocked_nodes.append(node.id)
-		copy.party.append(Progression.current_character(data, member))
+		copy.party.append(_whole_tree_sheet(data))
+	for data in base.bench:
+		copy.bench.append(_whole_tree_sheet(data))
 	return copy
+
+
+# Shrine level 99 also unlocks every dragon form (Lin's, in the demo).
+func _whole_tree_sheet(data: CharacterData) -> CharacterData:
+	var member := PartyMemberState.new(data.id)
+	member.shrine_level = 99
+	if data.skill_tree != null:
+		for node in data.skill_tree.nodes:
+			member.unlocked_nodes.append(node.id)
+	return Progression.current_character(data, member)
 
 
 func _write_log(line: String) -> void:

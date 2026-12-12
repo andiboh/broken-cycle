@@ -12,7 +12,8 @@ extends RefCounted
 # Version 2 (PR 14): members also save unlocked skill tree nodes and shrine level.
 # Version 3 (PR 15): bag, Scales, transformation fragments, worn equipment.
 # Version 4 (PR 18): bestiary (weaknesses found) and Combo Book.
-const SAVE_VERSION := 4
+# Version 5 (PR 19): each member's transformation bar.
+const SAVE_VERSION := 5
 # How many party members fight at the same time.
 const MAX_ACTIVE_MEMBERS := 3
 
@@ -36,8 +37,9 @@ var has_field_position: bool = false
 var repel_steps_left: int = 0
 # The shared bag and the Scales (the money).
 var inventory := Inventory.new()
-# Transformation fragments collected from bosses. Only counted for now:
-# they will matter when the transformation exists.
+# Transformation fragments collected from bosses. For now ONE counter for
+# the whole party (to be confirmed): every few fragments, the dragon forms
+# last one turn longer (GameBalance.transformation_fragments_per_extra_turn).
 var transformation_fragments: int = 0
 # Weaknesses and resistances found by hitting enemies.
 var bestiary := Bestiary.new()

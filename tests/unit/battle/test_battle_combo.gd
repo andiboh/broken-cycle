@@ -15,7 +15,7 @@ var sequence: ComboSequence
 
 
 func before_each() -> void:
-	BattleBalance.use(H.combo_balance())
+	GameBalance.use(H.combo_balance())
 	attack = H.named_skill(&"basic_attack")
 	slash = H.named_skill(&"slash") # costs 2 CP
 	spin = H.named_skill(&"spin") # costs 1 CP
@@ -35,7 +35,7 @@ func before_each() -> void:
 
 
 func after_all() -> void:
-	BattleBalance.use(null)
+	GameBalance.use(null)
 
 
 func _use(skill: SkillData) -> bool:

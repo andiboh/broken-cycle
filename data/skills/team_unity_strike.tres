@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = &"team_unity_strike"
+name_key = "SKILL_TEAM_UNITY_STRIKE_NAME"
+description_key = "SKILL_TEAM_UNITY_STRIKE_DESC"
+kind = 0
+target = 1
+element = 0
+power = 20
+guard_damage = 3

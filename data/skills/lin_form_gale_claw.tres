@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = &"lin_form_gale_claw"
+name_key = "SKILL_LIN_FORM_GALE_CLAW_NAME"
+description_key = "SKILL_LIN_FORM_GALE_CLAW_DESC"
+kind = 0
+target = 0
+element = 5
+power = 28
+guard_damage = 3

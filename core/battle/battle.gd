@@ -12,6 +12,11 @@
 #       battle.use_skill(skill, target)  # the player's choice
 #       (or battle.use_item(potion, ally): an item also costs the turn)
 #       (or battle.defend(): costs the turn, halves damage, heals a bit)
+#       (or battle.swap(benched): a member from the bench comes in and
+#        acts at once, in place of the current one)
+#       (or battle.team_attack(): squad bar full, the whole squad strikes)
+#       (battle.transform() does NOT end the turn: the member takes the
+#        dragon form and then chooses an action as usual)
 #   else:
 #       battle.run_enemy_turn()          # the enemy decides by itself
 #   ...repeat until battle_ended.
@@ -46,9 +51,32 @@ signal element_matchup(target: Combatant, element: Element.Type, matchup: Battle
 signal combo_points_changed(combatant: Combatant, points: int)
 # A secret sequence landed. `first_time` = it was just written in the Combo Book.
 signal secret_combo(user: Combatant, sequence: ComboSequence, first_time: bool)
+# The transformation bar of a party member changed (0..max).
+signal transformation_charged(combatant: Combatant, charge: int)
+# A member took the dragon form / went back to normal.
+signal transformed(combatant: Combatant)
+signal transformation_ended(combatant: Combatant)
+# One turn of form used: `turns_left` of the member's own turns remain.
+signal form_turns_changed(combatant: Combatant, turns_left: int)
+# The shared squad bar changed (0..max).
+signal squad_bar_changed(value: int)
+# The squad attack: `user` launched it, `participants` struck together.
+signal team_attack_used(user: Combatant, attack: TeamAttackData, participants: Array[Combatant])
+# `outgoing` went to the bench, `incoming` came in and acts now.
+signal swapped(outgoing: Combatant, incoming: Combatant)
 signal battle_ended(result: Result)
 
+# Everyone who is or WAS in the field (a member swapped out stays here,
+# with in_field = false: they fought, so they get the fighters' experience).
 var combatants: Array[Combatant] = []
+# Party members waiting on the bench right now.
+var bench: Array[Combatant] = []
+# The shared squad bar (0..GameBalance.squad_bar_max). Every battle starts
+# with it empty (decided with Andrea, 12 Dec 2026).
+var squad_bar: int = 0
+# The squad attacks the party knows. The battle scene fills it from the
+# data folder (data/team_attacks/); empty = no squad attack.
+var team_attacks: Array[TeamAttackData] = []
 var result: Result = Result.NONE
 # The party's bag, for the Items command. Null = no items in this battle.
 # The battle scene hands over a COPY of the real bag: if the battle is lost
@@ -67,6 +95,11 @@ var combo_book: ComboBook
 var setup: BattleSetup
 var _timeline := TurnTimeline.new()
 var _current: Combatant
+# Counts the turns of the battle: 1, 2, 3... (see Combatant.last_turn).
+var _turn_number: int = 0
+# The member who just came in from the bench: they can't swap again on
+# this same turn (it would be an endless loop of free turns).
+var _just_entered: Combatant
 
 
 func _init(battle_setup: BattleSetup) -> void:
@@ -75,6 +108,11 @@ func _init(battle_setup: BattleSetup) -> void:
 		var member := Combatant.from_character(data)
 		member.cannot_fall = setup.is_scripted_defeat and setup.survivor_ids.has(data.id)
 		_join(member)
+	for data in setup.bench:
+		var benched := Combatant.from_character(data)
+		benched.cannot_fall = setup.is_scripted_defeat and setup.survivor_ids.has(data.id)
+		benched.in_field = false
+		bench.append(benched)
 	for i in setup.enemies.size():
 		var data := setup.enemies[i]
 		var enemy := Combatant.from_enemy(data, StringName("%s_%d" % [data.id, i + 1]))
@@ -111,12 +149,26 @@ func find(id: StringName) -> Combatant:
 	return null
 
 
+# The fighters of a team who are standing IN THE FIELD (not on the bench).
 func alive_on_team(team: Combatant.Team) -> Array[Combatant]:
 	var alive: Array[Combatant] = []
 	for combatant in combatants:
-		if combatant.team == team and combatant.is_alive():
+		if combatant.team == team and combatant.is_alive() and combatant.in_field:
 			alive.append(combatant)
 	return alive
+
+
+# Every party member of this battle: in the field, swapped out, or on the
+# bench. Used to carry HP and transformation bars over to the next battle.
+func party_members() -> Array[Combatant]:
+	var members: Array[Combatant] = []
+	for combatant in combatants:
+		if combatant.team == Combatant.Team.PARTY:
+			members.append(combatant)
+	for benched in bench:
+		if not members.has(benched):
+			members.append(benched)
+	return members
 
 
 # The current actor uses a skill. Returns false (and changes nothing)
@@ -136,9 +188,23 @@ func use_skill(skill: SkillData, target: Combatant) -> bool:
 	skill_used.emit(user, skill, targets)
 	if finisher != null:
 		secret_combo.emit(user, finisher, combo_book.discover(finisher.id) if combo_book != null else false)
+	# Lin's trait is checked BEFORE the hits (a hit can't change who acted when).
+	var first_strike := _is_first_strike(user, targets)
+	var soul_charge := 0
 	for t in targets:
-		_hit(user, skill, t, finisher != null)
+		if t.team != user.team:
+			soul_charge += _hit(user, skill, t, finisher != null)
+		# Skills on allies (support) have no effect of their own yet: they
+		# arrive with the characters that use them. They already charge
+		# the squad bar.
 	_gain_combo_points(user, skill)
+	if user.team == Combatant.Team.PARTY:
+		if skill.category == SkillData.Category.BASIC_ATTACK:
+			soul_charge += GameBalance.current().transformation_charge_attack
+		if first_strike:
+			soul_charge += GameBalance.current().transformation_charge_personal_trait
+		_charge_transformation(user, soul_charge)
+		_charge_squad(BattleRules.squad_charge_for_skill(skill))
 
 	_end_turn()
 	return true
@@ -164,6 +230,11 @@ func defend() -> bool:
 	var amount := mini(BattleRules.defend_heal(user), user.stats.max_hp - user.hp)
 	user.hp += amount
 	defended.emit(user, amount)
+	if user.team == Combatant.Team.PARTY:
+		_charge_squad(GameBalance.current().squad_charge_defend)
+		# Bram's trait: defending charges his transformation too.
+		if user.personal_trait == CharacterData.PersonalTrait.GUARDIAN:
+			_charge_transformation(user, GameBalance.current().transformation_charge_personal_trait)
 	_end_turn()
 	return true
 
@@ -182,6 +253,8 @@ func use_item(item: ConsumableData, target: Combatant) -> bool:
 	var amount := mini(item.heal_hp, target.stats.max_hp - target.hp)
 	target.hp += amount
 	healed.emit(target, amount)
+	# Healing an ally is teamwork: it charges the squad bar.
+	_charge_squad(GameBalance.current().squad_charge_heal_ally)
 	_end_turn()
 	return true
 
@@ -197,6 +270,127 @@ func can_use_item(item: ConsumableData, target: Combatant) -> bool:
 		and target != null
 		and target.team == Combatant.Team.PARTY
 		and target.is_alive())
+
+
+# --- Transformation ---------------------------------------------------------
+# Decided with Andrea (12 Dec 2026): with a full bar the Transform command
+# appears. It does NOT cost the turn: the member takes the form and acts
+# right away. The form lasts a few of the member's own turns (3 at shrine
+# level 1), then the member goes back to normal with the bar at 0.
+
+func can_transform() -> bool:
+	return (is_party_turn()
+		and _current.has_transformation()
+		and not _current.is_transformed
+		and _current.transformation_charge >= GameBalance.current().transformation_bar_max)
+
+
+func transform() -> bool:
+	if not can_transform():
+		return false
+	var user := _current
+	# The bar is spent now: during the form it doesn't charge, and after
+	# the form it starts again from 0.
+	user.transformation_charge = 0
+	transformation_charged.emit(user, 0)
+	user.enter_form(BattleRules.form_turns(user))
+	transformed.emit(user)
+	# The form is faster: the next turns may change.
+	timeline_changed.emit(upcoming_turns())
+	return true
+
+
+# --- Squad bar --------------------------------------------------------------
+# One bar shared by the squad, charged by teamwork (heals, support, Defend,
+# swaps, pair techniques). Full: whoever's turn it is launches the attack of
+# the whole squad. It costs only the launcher's turn.
+
+# The squad attack of the members in the field: the one written for this
+# exact trio, otherwise the one for any trio. Null if there is none.
+func current_team_attack() -> TeamAttackData:
+	var ids: Array[StringName] = []
+	for member in alive_on_team(Combatant.Team.PARTY):
+		ids.append(member.data_id)
+	var any_trio: TeamAttackData = null
+	for attack in team_attacks:
+		if attack == null or attack.skill == null or not attack.fits(ids):
+			continue
+		if not attack.members.is_empty():
+			return attack
+		if any_trio == null:
+			any_trio = attack
+	return any_trio
+
+
+func can_team_attack() -> bool:
+	return (is_party_turn()
+		and squad_bar >= GameBalance.current().squad_bar_max
+		and current_team_attack() != null)
+
+
+func team_attack() -> bool:
+	if not can_team_attack():
+		return false
+	var user := _current
+	var attack := current_team_attack()
+	var participants := alive_on_team(Combatant.Team.PARTY)
+	squad_bar = 0
+	squad_bar_changed.emit(squad_bar)
+	user.recent_skills.clear()
+	team_attack_used.emit(user, attack, participants)
+	# Every member in the field strikes: their damage adds up into one
+	# big hit on each enemy, and the guard takes the attack's guard damage.
+	var helpers := participants.duplicate()
+	helpers.erase(user)
+	for target in alive_on_team(Combatant.Team.ENEMY):
+		_hit(user, attack.skill, target, false, helpers)
+	_end_turn()
+	return true
+
+
+# --- Swap -------------------------------------------------------------------
+# Decided with Andrea (12 Dec 2026), in the style of FFX: the Swap command
+# uses the turn of who goes out, and who comes in from the bench ACTS AT
+# ONCE (to make swapping worth it, and to bring in someone's special skill
+# at the right moment). Who goes out keeps HP and transformation bar, but
+# loses the combo points. A transformed member can't go out, a knocked out
+# member can't come in. A swap charges the squad bar.
+
+func can_swap(incoming: Combatant) -> bool:
+	return (is_party_turn()
+		and not _current.is_transformed
+		and _current != _just_entered
+		and incoming != null
+		and bench.has(incoming)
+		and incoming.is_alive())
+
+
+func swap(incoming: Combatant) -> bool:
+	if not can_swap(incoming):
+		return false
+	var outgoing := _current
+	outgoing.last_turn = _turn_number
+	outgoing.recent_skills.clear()
+	outgoing.is_defending = false
+	if outgoing.combo_points > 0:
+		outgoing.combo_points = 0
+		combo_points_changed.emit(outgoing, 0)
+	# The newcomer takes the outgoing member's spot on the clock: since it
+	# was the outgoing member's turn, the newcomer acts now.
+	_timeline.replace(outgoing, incoming)
+	outgoing.in_field = false
+	incoming.in_field = true
+	bench.erase(incoming)
+	bench.append(outgoing)
+	if not combatants.has(incoming):
+		combatants.append(incoming)
+	_charge_squad(GameBalance.current().squad_charge_swap)
+	swapped.emit(outgoing, incoming)
+	_current = incoming
+	_just_entered = incoming
+	timeline_changed.emit(upcoming_turns())
+	turn_started.emit(incoming)
+	return true
 
 
 # Lets the enemy whose turn it is act on its own.
@@ -226,12 +420,26 @@ func _resolve_targets(skill: SkillData, target: Combatant) -> Array[Combatant]:
 				return single
 		SkillData.Target.ALL_ENEMIES:
 			return alive_on_team(opponents)
-	# Healing and support targets arrive with the skills that need them.
+		SkillData.Target.SELF:
+			var self_only: Array[Combatant] = [_current]
+			return self_only
+		SkillData.Target.SINGLE_ALLY:
+			if target != null and target.is_alive() and target.in_field and target.team == _current.team:
+				var ally: Array[Combatant] = [target]
+				return ally
+		SkillData.Target.ALL_ALLIES:
+			return alive_on_team(_current.team)
 	var none: Array[Combatant] = []
 	return none
 
 
-func _hit(user: Combatant, skill: SkillData, target: Combatant, is_finisher: bool = false) -> void:
+# One hit of `skill` on `target`. `helpers` strike together with the user
+# (the squad attack): their damage is added to the user's.
+# Returns the transformation charge the hit earned through the "soul
+# openings" (decided with Andrea): breaking the guard, or hitting an enemy
+# that is already STAGGERED.
+func _hit(user: Combatant, skill: SkillData, target: Combatant, is_finisher: bool = false,
+		helpers: Array[Combatant] = []) -> int:
 	# Elements first: the "Weak!" popup appears with the damage number.
 	var result := BattleRules.matchup(skill.element, target.element)
 	if skill.element != Element.Type.NONE:
@@ -239,7 +447,13 @@ func _hit(user: Combatant, skill: SkillData, target: Combatant, is_finisher: boo
 			bestiary.record(target.data_id, skill.element, result)
 		element_matchup.emit(target, skill.element, result)
 
+	var charge := 0
+	if target.is_staggered:
+		charge += GameBalance.current().transformation_charge_staggered_hit
+
 	var amount := BattleRules.damage(user, skill, target, is_finisher)
+	for helper in helpers:
+		amount += BattleRules.damage(helper, skill, target)
 	var floor_hp := 1 if target.cannot_fall else 0
 	target.hp = maxi(target.hp - amount, floor_hp)
 	damage_dealt.emit(target, amount)
@@ -250,10 +464,50 @@ func _hit(user: Combatant, skill: SkillData, target: Combatant, is_finisher: boo
 		if target.guard == 0:
 			target.is_staggered = true
 			staggered.emit(target)
+			charge += GameBalance.current().transformation_charge_guard_break
 
 	if not target.is_alive():
 		_timeline.remove(target)
+		# A member knocked out in dragon form loses the form.
+		if target.is_transformed:
+			target.leave_form()
+			transformation_ended.emit(target)
 		combatant_defeated.emit(target)
+	return charge
+
+
+# --- Transformation bar and squad bar ------------------------------------------
+
+# Adds to a member's transformation bar. Only members with an unlocked
+# form charge it, and not while they are in the form.
+func _charge_transformation(member: Combatant, amount: int) -> void:
+	if amount <= 0 or not member.has_transformation() or member.is_transformed:
+		return
+	var charge := mini(member.transformation_charge + amount, GameBalance.current().transformation_bar_max)
+	if charge != member.transformation_charge:
+		member.transformation_charge = charge
+		transformation_charged.emit(member, charge)
+
+
+func _charge_squad(amount: int) -> void:
+	if amount <= 0:
+		return
+	var value := mini(squad_bar + amount, GameBalance.current().squad_bar_max)
+	if value != squad_bar:
+		squad_bar = value
+		squad_bar_changed.emit(squad_bar)
+
+
+# Lin's trait (FIRST_STRIKE): she hits an enemy that has not acted since
+# her own previous turn, so she is "quicker" than it. The very first hit
+# on an enemy that never acted counts too.
+func _is_first_strike(user: Combatant, targets: Array[Combatant]) -> bool:
+	if user.personal_trait != CharacterData.PersonalTrait.FIRST_STRIKE:
+		return false
+	for t in targets:
+		if t.team != user.team and (t.last_turn == -1 or t.last_turn < user.last_turn):
+			return true
+	return false
 
 
 # --- Combo points and secret sequences ------------------------------------
@@ -293,14 +547,26 @@ func _track_sequence(user: Combatant, skill: SkillData) -> ComboSequence:
 
 
 func _end_turn() -> void:
+	_current.last_turn = _turn_number
 	if _timeline.has(_current):
 		_timeline.advance(_current)
+	# One turn of dragon form is used up (the turn of the transformation
+	# counts as the first one).
+	if _current.is_transformed:
+		_current.form_turns_left -= 1
+		if _current.form_turns_left <= 0:
+			_current.leave_form()
+			transformation_ended.emit(_current)
+		else:
+			form_turns_changed.emit(_current, _current.form_turns_left)
 	_check_end()
 	if not is_over():
 		_begin_next_turn()
 
 
 func _begin_next_turn() -> void:
+	_turn_number += 1
+	_just_entered = null
 	_current = _timeline.peek()
 	# A STAGGERED enemy loses its next turn, then its guard comes back.
 	while _current.is_staggered:
@@ -337,4 +603,10 @@ func _only_survivors_left() -> bool:
 func _finish(final_result: Result) -> void:
 	result = final_result
 	_current = null
+	# Forms end with the battle: HP and stats go back to normal before
+	# they are written in the playthrough.
+	for combatant in party_members():
+		if combatant.is_transformed:
+			combatant.leave_form()
+			transformation_ended.emit(combatant)
 	battle_ended.emit(result)

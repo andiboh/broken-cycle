@@ -17,7 +17,24 @@ extends Resource
 # Secret combos this character can pull off (see ComboSequence).
 @export var combo_sequences: Array[ComboSequence] = []
 
+# The personal trait that ALSO charges the transformation bar, on top of
+# the "soul openings" everyone shares (decided with Andrea, 12 Dec 2026):
+#   NONE         no personal trait (yet)
+#   FIRST_STRIKE Lin: she hits an enemy before it could act again
+#   GUARDIAN     Bram: he defends (later also: he protects an ally)
+enum PersonalTrait { NONE, FIRST_STRIKE, GUARDIAN }
+@export var personal_trait: PersonalTrait = PersonalTrait.NONE
+# The dragon form (Dragoon-style). Null = this character has no form.
+# Having one is not enough: the story unlocks it (shrine level 1 or more).
+@export var transformation: TransformationData
+
 # Special effects active right now, from the skill tree (for example
 # &"better_defend"). NOT written in the data file: Progression.current_character
 # fills it in from the nodes the member has unlocked.
 var passive_effects: Array[StringName] = []
+# Filled in the same way from the playthrough, before a battle:
+# trials passed in the shrine (0 = the form is still locked), the
+# transformation bar kept from the last battle, and the fragments found.
+var shrine_level: int = 0
+var transformation_charge: int = 0
+var transformation_fragments: int = 0

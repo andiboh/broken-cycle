@@ -11,13 +11,15 @@ Text shown to the player lives in localization files, not in scripts.
 
 | Folder | Holds | Script (in `core/definitions/`) |
 |---|---|---|
-| `characters/` | Party members: level 1 stats, growth per level, skills, skill tree | `CharacterData`, `StatGrowth` |
+| `characters/` | Party members: level 1 stats, growth per level, skills, skill tree, personal trait, dragon form | `CharacterData`, `StatGrowth` |
 | `enemies/` | Enemy types, with the experience and Scales they give | `EnemyData` |
 | `items/` | One sub-folder per bag pocket: `consumables/` (potions), `equipment/` (one file per rarity), `materials/`, `key_items/` | `ItemData`, `ConsumableData`, `EquipmentData`, `EquipmentEffect` |
 | `shops/` | What a merchant sells and which material trades it offers | `ShopData`, `BarterOffer` |
 | `skills/` | Attacks, spells, techniques | `SkillData` |
 | `combos/` | Secret combos: skills in a precise order that end in a powered-up finisher | `ComboSequence` |
-| `balance/` | `battle_balance.tres`: EVERY number that tunes a battle (element multipliers, Defend, combo points and technique costs, and the transformation and team bar charges used next) | `BattleBalance` |
+| `balance/` | `game_balance.tres`: EVERY general rule number of the game: battle (element multipliers, Defend, combo points and technique costs, transformation bar and duration, squad bar), levels and experience curve, bag and shop rules, effects per equipment rarity. The numbers of one single thing (a character's stats, a sword's attack) stay in that thing's own file | `GameBalance` |
+| `transformations/` | Dragon forms: per shrine level, the stat bonus, the form's skills and extra turns | `TransformationData`, `TransformationLevel` |
+| `team_attacks/` | Squad attacks: the trio they belong to (empty = any trio) and the skill they use | `TeamAttackData` |
 | `skill_trees/` | One skill tree per character: nodes in four branches (Combo, Magic, Support, Soul), with cost, previous node, shrine level and rewards | `SkillTree`, `SkillTreeNode` |
 | `new_game.tres` | How a new game starts: party, place, Scales and items | `NewGameData` |
 | `localization/` | `text.csv`: every visible text, one column per language | - |

@@ -7,3 +7,4 @@ script = ExtResource("1_ggvdl")
 id = &"basic_attack"
 name_key = "SKILL_BASIC_ATTACK_NAME"
 description_key = "SKILL_BASIC_ATTACK_DESC"
+category = 1

@@ -100,3 +100,55 @@ func test_report_tells_who_levelled_up() -> void:
 	assert_eq(report[0].id, &"nemo")
 	assert_eq(report[0].levels_gained, 1)
 	assert_eq(report[0].level, 2)
+
+
+# --- Bench and transformation bar (PR 19) ------------------------------------
+
+func test_members_not_in_the_team_wait_on_the_bench() -> void:
+	state.add_member(&"bram")
+	state.add_member(&"lin")
+	state.set_active([&"lin", &"nemo"] as Array[StringName])
+	var setup := BattleParty.prepare(encounter, state, database)
+	assert_eq(setup.party.size(), 2)
+	assert_eq(setup.party[0].id, &"lin", "The order of the active team.")
+	assert_eq(setup.bench.size(), 1)
+	assert_eq(setup.bench[0].id, &"bram")
+
+
+func test_bench_members_bring_their_wounds() -> void:
+	state.add_member(&"bram")
+	state.add_member(&"lin")
+	state.set_active([&"nemo", &"lin"] as Array[StringName])
+	state.find_member(&"bram").current_hp = 20
+	var battle := Battle.new(BattleParty.prepare(encounter, state, database))
+	BattleParty.apply_hp(battle, state)
+	assert_eq(battle.bench[0].hp, 20)
+
+
+func test_lin_form_is_locked_until_the_shrine() -> void:
+	state.add_member(&"lin")
+	var battle := Battle.new(BattleParty.prepare(encounter, state, database))
+	assert_false(battle.find(&"lin").has_transformation())
+	state.find_member(&"lin").shrine_level = 1
+	battle = Battle.new(BattleParty.prepare(encounter, state, database))
+	assert_true(battle.find(&"lin").has_transformation())
+
+
+func test_the_transformation_bar_carries_over() -> void:
+	state.add_member(&"lin")
+	var lin_state := state.find_member(&"lin")
+	lin_state.shrine_level = 1
+	lin_state.transformation_charge = 40
+	var battle := Battle.new(BattleParty.prepare(encounter, state, database))
+	var lin := battle.find(&"lin")
+	assert_eq(lin.transformation_charge, 40)
+	lin.transformation_charge = 75
+	BattleParty.store_transformation(battle, state)
+	assert_eq(lin_state.transformation_charge, 75)
+
+
+func test_fragments_reach_the_battle() -> void:
+	state.add_member(&"lin")
+	state.transformation_fragments = 3
+	var battle := Battle.new(BattleParty.prepare(encounter, state, database))
+	assert_eq(battle.find(&"lin").transformation_fragments, 3)

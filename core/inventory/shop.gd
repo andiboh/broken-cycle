@@ -11,11 +11,9 @@
 class_name Shop
 extends RefCounted
 
-const SELL_DIVISOR := 2
-
-
+# The divisor (2 = half price) is in the balance file (GameBalance).
 static func sell_price(item: ItemData) -> int:
-	return item.price / SELL_DIVISOR
+	return item.price / maxi(GameBalance.current().sell_price_divisor, 1)
 
 
 static func can_buy(shop: ShopData, inventory: Inventory, item: ItemData, amount: int = 1) -> bool:

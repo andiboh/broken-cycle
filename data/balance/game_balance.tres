@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="BattleBalance" format=3]
+[gd_resource type="Resource" script_class="GameBalance" format=3]
 
-[ext_resource type="Script" path="res://core/definitions/battle_balance.gd" id="1_balance"]
+[ext_resource type="Script" path="res://core/definitions/game_balance.gd" id="1_balance"]
 
 [resource]
 script = ExtResource("1_balance")
@@ -29,6 +29,7 @@ transformation_charge_staggered_hit = 15
 transformation_charge_personal_trait = 10
 transformation_charge_attack = 5
 transformation_base_turns = 3
+transformation_fragments_per_extra_turn = 3
 squad_bar_max = 100
 squad_charge_heal_ally = 15
 squad_charge_support = 15
@@ -36,3 +37,20 @@ squad_charge_defend = 5
 squad_charge_swap = 10
 squad_charge_pair_technique = 20
 squad_charge_attack = 0
+max_level = 70
+fighter_experience_share = 1.0
+bench_experience_share = 0.75
+battle_experience_first_level = 10
+battle_experience_increase = 5
+battles_first_level = 3.0
+battles_increase = 0.2
+boss_experience_battles = 3.0
+max_stack = 99
+sell_price_divisor = 2
+rarity_effect_count = Dictionary[int, int]({
+0: 0,
+1: 1,
+2: 2,
+3: 2,
+4: 1
+})

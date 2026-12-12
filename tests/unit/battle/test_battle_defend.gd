@@ -10,7 +10,7 @@ var beast: Combatant
 
 
 func before_each() -> void:
-	BattleBalance.use(BattleBalance.new())
+	GameBalance.use(GameBalance.new())
 	# Bram is faster: he acts first, then the beast.
 	var hero := H.hero(&"bram", 100, 10, 20)
 	var foe := H.foe(&"beast", 1000, 20, 15)
@@ -21,7 +21,7 @@ func before_each() -> void:
 
 
 func after_all() -> void:
-	BattleBalance.use(null)
+	GameBalance.use(null)
 
 
 func test_defend_costs_the_turn() -> void:

@@ -16,3 +16,10 @@ an art upgrade only changes the registry and the files here.
 
 A missing or unknown asset shows the magenta `placeholder` instead of crashing,
 and the test `test_real_catalog_has_no_missing_files` flags broken paths.
+
+## Effects
+
+`fx/spark.png` (id `fx_spark`) is the spark of the dragon form aura, drawn
+for this project. A future picture for a form can be added as
+`battler_form_<character id>` (for example `battler_form_lin`): the battle
+uses it automatically instead of the normal sprite with effects.

@@ -1,9 +1,20 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://presentation/battle/battle_scene.gd" id="1_scene"]
 [ext_resource type="Resource" path="res://data/battles/test_battle.tres" id="2_setup"]
 [ext_resource type="Resource" path="res://data/items/consumables/potion.tres" id="3_potion"]
 [ext_resource type="Script" path="res://core/definitions/item_data.gd" id="4_item"]
+
+[sub_resource type="StyleBoxFlat" id="SquadBackground"]
+bg_color = Color(0.05, 0.05, 0.08, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.85, 0.45, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="SquadFill"]
+bg_color = Color(1, 0.75, 0.3, 1)
 
 [node name="BattleScene" type="Control"]
 layout_mode = 3
@@ -40,17 +51,35 @@ theme_override_constants/margin_bottom = 6
 [node name="Layout" type="VBoxContainer" parent="Margin"]
 layout_mode = 2
 
-[node name="TimelineClip" type="Control" parent="Margin/Layout"]
+[node name="TopRow" type="HBoxContainer" parent="Margin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TimelineClip" type="Control" parent="Margin/Layout/TopRow"]
 clip_contents = true
 custom_minimum_size = Vector2(0, 18)
 layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="TimelineBar" type="HBoxContainer" parent="Margin/Layout/TimelineClip"]
+[node name="TimelineBar" type="HBoxContainer" parent="Margin/Layout/TopRow/TimelineClip"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 18.0
 theme_override_constants/separation = 8
+
+[node name="SquadLabel" type="Label" parent="Margin/Layout/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SquadBar" type="ProgressBar" parent="Margin/Layout/TopRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 8)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("SquadBackground")
+theme_override_styles/fill = SubResource("SquadFill")
+show_percentage = false
 
 [node name="Field" type="HBoxContainer" parent="Margin/Layout"]
 layout_mode = 2
@@ -113,3 +142,14 @@ layout_mode = 2
 [node name="EnemyTurnTimer" type="Timer" parent="."]
 unique_name_in_owner = true
 one_shot = true
+
+[node name="Flash" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
