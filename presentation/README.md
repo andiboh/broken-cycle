@@ -26,6 +26,8 @@ because the game will also be played on phones and tablets.
 | `cutscene/screen_fade.gd` | The colored sheet used for fades: above the map, below the dialogue box. |
 | `exploration/map_exit.gd` | An invisible zone that leads to another map (the end of a road, a door): walking in is enough. It names the place and the arrival spot there, and can stay closed until a story flag is set. |
 | `exploration/map_entry.gd` | A named spot where the player appears when arriving on a map, and which way they look. |
+| `exploration/maps/` | The real maps of the game, one scene per place (`nameless_cave.tscn`: Chapter I's opening cave). |
+| `exploration/field_interactable.gd` | Something on the map you examine with the interact button (a glint, a chest, a sign): it plays the first available cutscene from its list. |
 | `exploration/test_clearing.tscn` | A second, small test map linked to the test field. |
 | `exploration/cutscene_trigger.gd` | An invisible zone on a map that starts a cutscene when the player walks in. |
 | `game_over/game_over_screen.tscn` | Shown after losing a normal battle: Load last save, plus Retry for story battles (started by a cutscene). |

@@ -15,6 +15,9 @@ signal player_entered(exit: MapExit)
 # Empty = always open. Otherwise the exit works only once the story has
 # set this flag (you can't leave the village before the attack is over).
 @export var required_flag: StringName = &""
+# Played when the player walks in while the exit is closed (a line that
+# says why, and a step back). Empty = the closed exit just does nothing.
+@export var closed_cutscene: CutsceneData
 
 
 func _ready() -> void:

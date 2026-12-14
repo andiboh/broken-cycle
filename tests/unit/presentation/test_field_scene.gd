@@ -14,10 +14,6 @@ var _saved_saves: SaveSystem
 func before_each() -> void:
 	_saved_state = Game.state
 	Game.state = GameState.new()
-	# The test map plays an opening scene when it opens: here it was
-	# already seen, so the player can walk at once. The tests of that
-	# scene remove this flag.
-	Game.state.set_flag(&"seen_test_awakening")
 	# Autosaves go to a test folder, never to the player's real saves.
 	_saved_saves = Game.saves
 	Game.saves = SaveSystem.new("user://test_saves")
@@ -162,28 +158,6 @@ func _scene(steps: Array[CutsceneStep]) -> CutsceneData:
 
 func _director(field: Node2D) -> CutsceneDirector:
 	return field.get_node("%CutsceneDirector")
-
-
-func test_the_opening_scene_plays_by_itself_once() -> void:
-	Game.state.flags.erase(&"seen_test_awakening")
-	var field := _open_field()
-	await wait_frames(2)
-	assert_true(field.cutscene_runner.is_running(), "The map started its opening scene.")
-	assert_eq(field.cutscene_runner.cutscene.id, &"test_awakening")
-	assert_false(field.player.can_move)
-	assert_true(_director(field).screen_fade.is_covering(), "It starts in the dark.")
-	# Play it to the end: close each dialogue as it opens.
-	await wait_until(func():
-		if field.dialogue_runner.is_running():
-			field.dialogue_runner.advance()
-		return not field.cutscene_runner.is_running(), 15.0)
-	assert_true(Game.state.has_flag(&"seen_test_awakening"))
-	assert_true(field.player.can_move)
-	assert_false(_director(field).is_camera_away(), "The camera follows the player again.")
-	# Opening the map again: the scene does not come back.
-	var again := _open_field()
-	await wait_frames(2)
-	assert_false(again.cutscene_runner.is_running())
 
 
 func test_fade_to_black_and_back() -> void:
