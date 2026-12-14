@@ -14,6 +14,7 @@ const GAME_OVER_SCENE := "res://presentation/game_over/game_over_screen.tscn"
 # game jumps to lives here, in one place.
 const LOCATION_SCENES: Dictionary[StringName, String] = {
 	&"test_field": "res://presentation/exploration/test_field.tscn",
+	&"test_clearing": "res://presentation/exploration/test_clearing.tscn",
 	# The game starts in the cave where Nemo wakes up. That map doesn't
 	# exist yet, so for now "New game" opens the test map instead.
 	&"nameless_cave": "res://presentation/exploration/test_field.tscn",
@@ -35,6 +36,10 @@ var settings := GameSettings.new()
 var last_save_slot: int = AUTOSAVE_SLOT
 # Tests turn this off, so they never write real save files.
 var autosave_enabled: bool = true
+# Tests turn this off too, so a trip between maps doesn't really replace
+# the running scene; the map that WOULD open is kept in requested_scene.
+var scene_changes_enabled: bool = true
+var requested_scene: String = ""
 # The battle to play when the battle scene opens. Null when no battle was
 # started from a map (for example when you run the battle scene by itself).
 var pending_battle: BattleSetup
@@ -42,6 +47,12 @@ var pending_battle: BattleSetup
 # The map picks it up again when the battle is over.
 var paused_cutscene: CutsceneData
 var paused_cutscene_step: int = -1
+# Set by travel_to: the MapEntry where the player appears on the next map,
+# and whether that map should open with a fade from black. The map reads
+# them when it opens and clears them. Not saved: a save always stores the
+# exact spot instead.
+var arrival_entry: StringName = &""
+var arrive_with_fade: bool = false
 # All characters, enemies and skills, to build the team for a battle.
 var database: GameDatabase
 
@@ -81,6 +92,7 @@ func save_on_map(slot: int, player_position: Vector2) -> bool:
 func start_new_game() -> void:
 	pending_battle = null
 	clear_paused_cutscene()
+	clear_arrival()
 	new_game()
 	go_to_location(state.location)
 
@@ -90,6 +102,7 @@ func start_new_game() -> void:
 func continue_from(slot: int) -> bool:
 	pending_battle = null
 	clear_paused_cutscene()
+	clear_arrival()
 	if not load_slot(slot):
 		return false
 	last_save_slot = slot
@@ -185,6 +198,27 @@ func clear_paused_cutscene() -> void:
 	paused_cutscene_step = -1
 
 
+# Walking through a MapExit, or a GoToLocationStep at the end of a scene:
+# open another map, with the player at the named MapEntry. Entering a new
+# place writes the automatic save (see enter_location), so every trip
+# between maps leaves a safe point behind.
+# Returns false (and goes nowhere) if the place has no scene.
+func travel_to(location_id: StringName, entry_id: StringName) -> bool:
+	if not LOCATION_SCENES.has(location_id):
+		push_error("Game: no scene for location '%s'." % location_id)
+		return false
+	arrival_entry = entry_id
+	arrive_with_fade = true
+	go_to_location(location_id)
+	return true
+
+
+# The map calls this once it has used the arrival data.
+func clear_arrival() -> void:
+	arrival_entry = &""
+	arrive_with_fade = false
+
+
 func go_to_location(location_id: StringName) -> void:
 	if not LOCATION_SCENES.has(location_id):
 		push_error("Game: no scene for location '%s'." % location_id)
@@ -192,7 +226,9 @@ func go_to_location(location_id: StringName) -> void:
 	# A different map: the saved spot belongs to the old one, forget it.
 	if location_id != state.location:
 		state.has_field_position = false
-	get_tree().change_scene_to_file.call_deferred(LOCATION_SCENES[location_id])
+	requested_scene = LOCATION_SCENES[location_id]
+	if scene_changes_enabled:
+		get_tree().change_scene_to_file.call_deferred(requested_scene)
 
 
 # Returns false (and keeps the current game) if the slot can't be loaded.

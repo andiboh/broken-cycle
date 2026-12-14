@@ -24,6 +24,9 @@ because the game will also be played on phones and tablets.
 | `exploration/field_npc.tscn` | Someone to talk to on a map: blocks the way, has a talk area and a list of dialogues. |
 | `cutscene/cutscene_director.gd` | Does the cutscene steps on screen (walks, waits, dialogues, camera moves, fades, turning, appearing) and tells the runner when each is done; at the end it brings back the light and the camera. |
 | `cutscene/screen_fade.gd` | The colored sheet used for fades: above the map, below the dialogue box. |
+| `exploration/map_exit.gd` | An invisible zone that leads to another map (the end of a road, a door): walking in is enough. It names the place and the arrival spot there, and can stay closed until a story flag is set. |
+| `exploration/map_entry.gd` | A named spot where the player appears when arriving on a map, and which way they look. |
+| `exploration/test_clearing.tscn` | A second, small test map linked to the test field. |
 | `exploration/cutscene_trigger.gd` | An invisible zone on a map that starts a cutscene when the player walks in. |
 | `game_over/game_over_screen.tscn` | Shown after losing a normal battle: Load last save, plus Retry for story battles (started by a cutscene). |
 | `exploration/field_prop.gd` | A simple picture on a map (spring, sign...), looked up by asset id. |

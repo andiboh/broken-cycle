@@ -8,6 +8,11 @@
 extends Node2D
 
 const TouchControlsScene := preload("res://presentation/touch/touch_controls.tscn")
+# The fade when walking through an exit, and when the next map appears.
+const EXIT_FADE_SECONDS := 0.35
+# Exits ignore the player for this long after the map opens: if the player
+# appears inside an exit, they must step out and back in to use it.
+const EXIT_GRACE_SECONDS := 0.3
 
 # Logical id of this place, saved in GameState.location.
 @export var location_id: StringName = &""
@@ -22,6 +27,10 @@ var dialogue_runner: DialogueRunner
 var cutscene_runner: CutsceneRunner
 # Joystick + Interact/Menu buttons. Null on a PC without touch screen.
 var touch_controls: TouchControls
+# false for a moment after the map opens (see EXIT_GRACE_SECONDS).
+var exits_ready: bool = false
+# true from the moment the player walks into an exit until the map changes.
+var is_leaving: bool = false
 
 @onready var player: FieldPlayer = %Player
 @onready var _ground: TileMapLayer = %Ground
@@ -39,11 +48,7 @@ func _ready() -> void:
 	# keyboard hint. Every map gets them from here, so no map can forget.
 	if TouchControls.are_wanted():
 		add_touch_controls()
-	# Coming back from a battle (or a loaded save): stand where you were.
-	if Game.state.has_field_position:
-		player.position = Game.state.field_position
-	else:
-		player.position = _spawn.position
+	_place_player()
 	# Tells the game where we are; a new place also writes the autosave.
 	Game.enter_location(location_id, player.position)
 	_fit_camera_to_map()
@@ -63,6 +68,15 @@ func _ready() -> void:
 
 	_pause_menu.closed.connect(_on_pause_menu_closed)
 
+	for exit in find_children("*", "MapExit", true, false):
+		exit.player_entered.connect(_on_exit_entered)
+	get_tree().create_timer(EXIT_GRACE_SECONDS).timeout.connect(func(): exits_ready = true)
+	# Arrived through an exit (or a scene's trip): the picture fades in.
+	if Game.arrive_with_fade:
+		_director.screen_fade.fade(true, 0.0)
+		_director.screen_fade.fade(false, EXIT_FADE_SECONDS)
+	Game.clear_arrival()
+
 	# Characters that the story has not brought here yet (or has taken
 	# away) are not on the map.
 	for npc in find_children("*", "FieldNpc", true, false):
@@ -78,6 +92,52 @@ func _ready() -> void:
 	else:
 		# Deferred: the whole map must be ready before a scene moves things.
 		_play_enter_cutscene.call_deferred()
+
+
+# Where the player stands when the map opens:
+#   1. arrived through an exit or a scene's trip -> at the named MapEntry
+#   2. back from a battle, or a loaded save      -> exactly where they were
+#   3. otherwise (a new game)                     -> at the Spawn marker
+func _place_player() -> void:
+	var entry := find_entry(Game.arrival_entry)
+	if Game.arrival_entry != &"" and entry == null:
+		push_warning("Map '%s': no MapEntry '%s', using the spawn point." % [location_id, Game.arrival_entry])
+	if entry != null:
+		player.position = entry.position
+		player.face(entry.facing)
+	elif Game.state.has_field_position:
+		player.position = Game.state.field_position
+	else:
+		player.position = _spawn.position
+
+
+func find_entry(entry_id: StringName) -> MapEntry:
+	if entry_id == &"":
+		return null
+	for entry in find_children("*", "MapEntry", true, false):
+		if entry.entry_id == entry_id:
+			return entry
+	return null
+
+
+func _on_exit_entered(exit: MapExit) -> void:
+	if not exits_ready or _is_busy() or not exit.is_open(Game.state):
+		return
+	leave_through(exit)
+
+
+# Walks out of the map: the player stops, the screen goes dark, then Game
+# opens the other map (which writes the automatic save).
+func leave_through(exit: MapExit) -> void:
+	is_leaving = true
+	player.can_move = false
+	_director.screen_fade.fade(true, EXIT_FADE_SECONDS)
+	await _director.screen_fade.fade_finished
+	if not Game.travel_to(exit.target_location, exit.target_entry):
+		# A mistake in the data: stay here rather than get stuck in the dark.
+		is_leaving = false
+		player.can_move = true
+		_director.screen_fade.fade(false, EXIT_FADE_SECONDS)
 
 
 func _play_enter_cutscene() -> void:
@@ -149,11 +209,14 @@ func _on_dialogue_finished(_dialogue: DialogueData) -> void:
 
 
 func _on_cutscene_finished(_cutscene: CutsceneData) -> void:
-	player.can_move = true
+	# A scene that ends with a trip leaves the player still: the map is
+	# about to change.
+	player.can_move = not _director.is_travelling
 
 
 func _is_busy() -> bool:
-	return dialogue_runner.is_running() or cutscene_runner.is_running() or _pause_menu.is_open()
+	return is_leaving or _director.is_travelling or dialogue_runner.is_running() or cutscene_runner.is_running() \
+		or _pause_menu.is_open()
 
 
 func _npc_in_reach() -> FieldNpc:
