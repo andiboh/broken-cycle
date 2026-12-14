@@ -97,3 +97,78 @@ func test_resume_goes_on_from_the_given_step() -> void:
 	assert_true(runner.resume(cutscene, 2))
 	assert_eq(runner.step_index, 2)
 	assert_eq((runner.current_step() as WaitStep).seconds, 3.0)
+
+
+# --- Steps that depend on the story (PR 20) ---------------------------------
+
+func test_a_step_with_only_if_flag_is_skipped_without_the_flag() -> void:
+	var conditional := _wait(1.0)
+	conditional.only_if_flag = &"lin_saw_the_beast"
+	var last := _wait(2.0)
+	runner.start(_cutscene([conditional, last]))
+	assert_eq(runner.current_step(), last, "The conditional step was skipped.")
+
+
+func test_a_step_with_only_if_flag_plays_with_the_flag() -> void:
+	state.set_flag(&"lin_saw_the_beast")
+	var conditional := _wait(1.0)
+	conditional.only_if_flag = &"lin_saw_the_beast"
+	runner.start(_cutscene([conditional, _wait(2.0)]))
+	assert_eq(runner.current_step(), conditional)
+
+
+func test_a_step_with_skip_if_flag_is_skipped_with_the_flag() -> void:
+	state.set_flag(&"bram_is_hurt")
+	var skipped := _flag(&"bram_runs")
+	skipped.skip_if_flag = &"bram_is_hurt"
+	runner.start(_cutscene([skipped]))
+	assert_false(state.has_flag(&"bram_runs"), "A story step is skipped too.")
+	assert_false(runner.is_running(), "Nothing left: the scene ends.")
+
+
+func test_conditions_are_checked_when_the_step_comes() -> void:
+	# A flag set by an earlier step of the SAME scene already counts.
+	var conditional := _wait(1.0)
+	conditional.only_if_flag = &"door_open"
+	runner.start(_cutscene([_flag(&"door_open"), conditional]))
+	assert_eq(runner.current_step(), conditional)
+
+
+func test_join_party_step_adds_a_companion() -> void:
+	var join := JoinPartyStep.new()
+	join.member_id = &"bram"
+	watch_signals(runner)
+	runner.start(_cutscene([join, _wait(1.0)]))
+	assert_true(state.has_member(&"bram"))
+	assert_true(state.active_ids.has(&"bram"), "There is room: Bram fights.")
+	assert_signal_emit_count(runner, "step_started", 1, "Only the wait needs the screen.")
+
+
+func test_give_item_step_fills_the_bag() -> void:
+	var gift := GiveItemStep.new()
+	gift.item_id = &"potion"
+	gift.amount = 2
+	gift.scales = 30
+	runner.start(_cutscene([gift]))
+	assert_eq(state.inventory.count(&"potion"), 2)
+	assert_eq(state.inventory.scales, 30)
+
+
+func test_give_item_step_with_only_scales() -> void:
+	var gift := GiveItemStep.new()
+	gift.scales = 10
+	runner.start(_cutscene([gift]))
+	assert_true(state.inventory.item_ids().is_empty())
+	assert_eq(state.inventory.scales, 10)
+
+
+func test_screen_steps_wait_for_the_presentation() -> void:
+	var camera := CameraStep.new()
+	var fade := FadeStep.new()
+	var face := FaceStep.new()
+	var show := ShowActorStep.new()
+	runner.start(_cutscene([camera, fade, face, show]))
+	for step in [camera, fade, face, show]:
+		assert_eq(runner.current_step(), step)
+		runner.step_finished()
+	assert_false(runner.is_running())

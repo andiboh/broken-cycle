@@ -12,6 +12,10 @@ const TouchControlsScene := preload("res://presentation/touch/touch_controls.tsc
 # Logical id of this place, saved in GameState.location.
 @export var location_id: StringName = &""
 @export var encounters: EncounterTable
+# Cutscenes that start by themselves when the map opens (Nemo waking up in
+# the cave). The first one whose story conditions hold plays; give it
+# blocked_by_flag + flag_on_finish so it plays only once.
+@export var enter_cutscenes: Array[CutsceneData] = []
 
 var encounter_system: EncounterSystem
 var dialogue_runner: DialogueRunner
@@ -52,12 +56,17 @@ func _ready() -> void:
 	dialogue_runner.dialogue_finished.connect(_on_dialogue_finished)
 
 	cutscene_runner = CutsceneRunner.new(Game.state)
-	_director.setup(cutscene_runner, dialogue_runner, self)
+	_director.setup(cutscene_runner, dialogue_runner, self, _camera)
 	cutscene_runner.cutscene_finished.connect(_on_cutscene_finished)
 	for trigger in find_children("*", "CutsceneTrigger", true, false):
 		trigger.player_entered.connect(play_cutscene)
 
 	_pause_menu.closed.connect(_on_pause_menu_closed)
+
+	# Characters that the story has not brought here yet (or has taken
+	# away) are not on the map.
+	for npc in find_children("*", "FieldNpc", true, false):
+		npc.set_present(npc.should_be_present(Game.state))
 
 	# Back from a battle that a cutscene started: the scene goes on.
 	if Game.paused_cutscene != null:
@@ -66,6 +75,16 @@ func _ready() -> void:
 		Game.clear_paused_cutscene()
 		if cutscene_runner.resume(cutscene, next_step):
 			player.can_move = false
+	else:
+		# Deferred: the whole map must be ready before a scene moves things.
+		_play_enter_cutscene.call_deferred()
+
+
+func _play_enter_cutscene() -> void:
+	for cutscene in enter_cutscenes:
+		if cutscene != null and cutscene.is_available(Game.state):
+			play_cutscene(cutscene)
+			return
 
 
 func add_touch_controls() -> void:

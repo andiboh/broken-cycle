@@ -47,3 +47,9 @@ func _count_steps(distance: float) -> void:
 	while _distance_walked >= STEP_LENGTH:
 		_distance_walked -= STEP_LENGTH
 		stepped.emit()
+
+
+# Cutscenes (FaceStep) turn the player without moving them.
+# `direction` uses the order of WalkSprite.Facing: down, left, right, up.
+func face(direction: int) -> void:
+	_sprite.face(direction as WalkSprite.Facing)
