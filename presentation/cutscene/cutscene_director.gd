@@ -8,6 +8,8 @@
 #   FadeStep      -> darkens the screen, or brings the picture back
 #   FaceStep      -> turns a character to look in a direction
 #   ShowActorStep -> makes a character appear or disappear
+#   GoToLocationStep -> darkens the screen; the trip to the other map
+#                    happens when the cutscene ends
 #   BattleStep    -> asks Game to start the battle; the map is left, and the
 #                    cutscene goes on when the map is rebuilt after the fight
 #
@@ -32,8 +34,14 @@ var camera: Camera2D
 var screen_fade: ScreenFade
 
 var _waiting_for_dialogue: bool = false
+# true once a scene has sent the party to another map: the map is about
+# to change, nobody should walk any more.
+var is_travelling: bool = false
+
 # The node the camera follows when no CameraStep is moving it.
 var _camera_home: Node2D
+# A GoToLocationStep waiting for the end of the cutscene.
+var _pending_trip: GoToLocationStep
 
 
 func setup(cutscene_runner: CutsceneRunner, dialogues: DialogueRunner, root: Node,
@@ -77,6 +85,10 @@ func _on_step_started(step: CutsceneStep) -> void:
 		_face(step)
 	elif step is ShowActorStep:
 		_show_actor(step)
+	elif step is GoToLocationStep:
+		_pending_trip = step
+		screen_fade.fade(true, step.fade_seconds)
+		screen_fade.fade_finished.connect(_step_done, CONNECT_ONE_SHOT)
 	elif step is BattleStep:
 		# No step_finished() here: the runner is left with this map, and the
 		# map resumes the cutscene from the NEXT step after the battle.
@@ -182,6 +194,13 @@ func _on_dialogue_finished(_dialogue: DialogueData) -> void:
 
 
 func _on_cutscene_finished(_cutscene: CutsceneData) -> void:
+	if _pending_trip != null:
+		var trip := _pending_trip
+		_pending_trip = null
+		# The screen is already dark: off to the other map, no tidy-up.
+		if Game.travel_to(trip.location_id, trip.entry_id):
+			is_travelling = true
+			return
 	if screen_fade.is_covering():
 		screen_fade.fade(false, TIDY_UP_SECONDS)
 	if is_camera_away():

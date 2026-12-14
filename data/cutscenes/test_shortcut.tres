@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CutsceneData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/cutscene_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://core/definitions/cutscene_step.gd" id="2_step"]
+[ext_resource type="Script" path="res://core/definitions/dialogue_step.gd" id="3_dialogue"]
+[ext_resource type="Script" path="res://core/definitions/go_to_location_step.gd" id="4_trip"]
+[ext_resource type="Resource" path="res://data/dialogues/dlg_test_shortcut_1.tres" id="5_dlg"]
+
+[sub_resource type="Resource" id="Resource_wind"]
+script = ExtResource("3_dialogue")
+dialogue = ExtResource("5_dlg")
+
+[sub_resource type="Resource" id="Resource_trip"]
+script = ExtResource("4_trip")
+location_id = &"test_field"
+entry_id = &"by_the_spring"
+
+[resource]
+script = ExtResource("1_data")
+id = &"test_shortcut"
+steps = Array[ExtResource("2_step")]([SubResource("Resource_wind"), SubResource("Resource_trip")])
