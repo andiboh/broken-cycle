@@ -15,8 +15,6 @@ func before_each() -> void:
 	_saved_state = Game.state
 	_saved_saves = Game.saves
 	Game.state = GameState.new()
-	# The test field's opening scene would stop the player: already seen.
-	Game.state.set_flag(&"seen_test_awakening")
 	Game.saves = SaveSystem.new("user://test_saves")
 	Game.saves.delete_save(Game.AUTOSAVE_SLOT)
 	Game.scene_changes_enabled = false

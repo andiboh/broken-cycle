@@ -17,6 +17,18 @@ an art upgrade only changes the registry and the files here.
 A missing or unknown asset shows the magenta `placeholder` instead of crashing,
 and the test `test_real_catalog_has_no_missing_files` flags broken paths.
 
+## Original pictures
+
+`original/` holds pictures drawn for this project (so they are tracked in git,
+unlike the bought art). `original/dragon_shell.png` (id `field_dragon_shell`)
+is a stand-in for the cave's centrepiece until the real art is chosen.
+
+## Tilesets
+
+`tilesets/field_tiles.tres` (outdoor maps) and `tilesets/cave_tiles.tres`
+(caves: dark ceiling, rock wall, floor, crystals, pebbles; walls and crystals
+block the way) cut the Time Fantasy sheets into 16x16 tiles.
+
 ## Effects
 
 `fx/spark.png` (id `fx_spark`) is the spark of the dragon form aura, drawn

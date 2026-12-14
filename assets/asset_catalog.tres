@@ -18,5 +18,6 @@ entries = Dictionary[StringName, String]({
 &"field_traveler": "res://assets/time_fantasy/field/npc_08.png",
 &"portrait_traveler": "res://assets/placeholder/portrait.svg",
 &"field_spring": "res://assets/placeholder/spring.svg",
-&"fx_spark": "res://assets/fx/spark.png"
+&"fx_spark": "res://assets/fx/spark.png",
+&"field_dragon_shell": "res://assets/original/dragon_shell.png"
 })

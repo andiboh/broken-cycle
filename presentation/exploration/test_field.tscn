@@ -16,8 +16,6 @@
 [ext_resource type="PackedScene" path="res://presentation/dialogue/dialogue_box.tscn" id="9_jfls3"]
 [ext_resource type="Script" path="res://presentation/cutscene/cutscene_director.gd" id="12_guob0"]
 [ext_resource type="PackedScene" path="res://presentation/menu/pause_menu.tscn" id="13_pause"]
-[ext_resource type="Resource" path="res://data/cutscenes/test_awakening.tres" id="14_awake"]
-[ext_resource type="Script" path="res://core/definitions/cutscene_data.gd" id="15_cdata"]
 [ext_resource type="Script" path="res://presentation/exploration/map_exit.gd" id="16_exit"]
 [ext_resource type="Script" path="res://presentation/exploration/map_entry.gd" id="17_entry"]
 
@@ -37,7 +35,6 @@ size = Vector2(16, 32)
 script = ExtResource("1_vrvkg")
 location_id = &"test_field"
 encounters = ExtResource("2_ge7ge")
-enter_cutscenes = Array[ExtResource("15_cdata")]([ExtResource("14_awake")])
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=1305685436]
 unique_name_in_owner = true
@@ -101,6 +98,21 @@ position = Vector2(512, 296)
 script = ExtResource("17_entry")
 entry_id = &"by_the_spring"
 facing = 1
+
+[node name="ExitToCave" type="Area2D" parent="."]
+position = Vector2(40, 288)
+script = ExtResource("16_exit")
+target_location = &"nameless_cave"
+target_entry = &"from_outside"
+
+[node name="Shape" type="CollisionShape2D" parent="ExitToCave"]
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="FromCave" type="Marker2D" parent="."]
+position = Vector2(88, 288)
+script = ExtResource("17_entry")
+entry_id = &"from_cave"
+facing = 2
 
 [node name="Traveler" parent="." unique_id=529722642 instance=ExtResource("4_plb8d")]
 position = Vector2(440, 264)

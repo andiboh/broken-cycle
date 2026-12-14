@@ -34,8 +34,6 @@ UI_RETRY,Retry,Riprova
 DLG_TEST_AMBUSH_1,Something moves in the tall grass...,Qualcosa si muove nell'erba alta...
 DLG_TEST_AMBUSH_2,"The beast is gone. This scene went on after the battle.","La bestia è sparita. Questa scena è andata avanti dopo la battaglia."
 DLG_TEST_SPRING_1,The cold water of the spring heals every wound.,L'acqua fredda della sorgente guarisce ogni ferita.
-DLG_TEST_AWAKENING_1,...Where... am I?,...Dove... sono?
-DLG_TEST_AWAKENING_2,"(Test scene: fade, looking around and a camera that moves by itself.)","(Scena di prova: dissolvenza, sguardo intorno e una camera che si muove da sola.)"
 DLG_TEST_GUIDE_1,"This is a second test map. Walk back west along the edge to return to the field.","Questa è una seconda mappa di prova. Torna verso ovest, dal bordo, per rientrare nel prato."
 DLG_TEST_GUIDE_2,"Or step on the spot next to me: a scene will carry you back to the spring.","Oppure pesta il punto accanto a me: una scena ti riporterà alla sorgente."
 DLG_TEST_SHORTCUT_1,A warm wind lifts you off your feet...,Un vento caldo ti solleva da terra...
@@ -225,3 +223,15 @@ LOG_FORM_ENDED,%s is back to normal.,%s torna normale.
 LOG_TEAM_ATTACK,Squad attack: %s!,Attacco di squadra: %s!
 LOG_SWAP,%s steps back: %s comes in!,%s si ritira: entra %s!
 LOG_FORM_READY,%s can transform!,%s può trasformarsi!
+CHAR_UNKNOWN_NAME,???,???
+ITEM_SHELL_FRAGMENT_NAME,Shell Fragment,Frammento di guscio
+ITEM_SHELL_FRAGMENT_DESC,"A piece of the shell you woke up in. It is warm, and now and then it seems to pulse.","Un pezzo del guscio in cui ti sei risvegliato. È tiepido, e ogni tanto sembra pulsare."
+DLG_CAVE_AWAKENING_1,...Cold.,...Freddo.
+DLG_CAVE_AWAKENING_2,Where... am I?,Dove... sono?
+DLG_CAVE_AWAKENING_3,A cave. And this... a shell?,Una grotta. E questo... un guscio?
+DLG_CAVE_AWAKENING_4,I was inside it. But before... what was there before?,Ero lì dentro. Ma prima... prima cosa c'era?
+DLG_CAVE_AWAKENING_5,Nothing. I don't remember anything. Not even my name.,Niente. Non ricordo niente. Nemmeno il mio nome.
+DLG_CAVE_FRAGMENT_1,"Among the pieces, one shines with a faint light. It is warm, as if it were breathing.","Tra i frammenti, uno brilla di una luce tenue. È caldo, come se respirasse."
+DLG_CAVE_FRAGMENT_2,Obtained: Shell Fragment.,Hai ottenuto: Frammento di guscio.
+DLG_CAVE_FRAGMENT_3,Better keep it with me.,Meglio tenerlo con me.
+DLG_CAVE_EXIT_BLOCKED_1,"Something glints back there, by the shell...","Qualcosa luccica, laggiù, vicino al guscio..."

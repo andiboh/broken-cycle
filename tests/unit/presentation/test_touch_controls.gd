@@ -109,8 +109,6 @@ func test_map_hides_the_controls_while_the_menu_is_open() -> void:
 	var saved_state := Game.state
 	var saved_saves := Game.saves
 	Game.state = GameState.from_new_game(load(Game.NEW_GAME_PATH))
-	# The test map's opening scene would stop the player: already seen.
-	Game.state.set_flag(&"seen_test_awakening")
 	Game.saves = SaveSystem.new("user://test_saves")
 	var field: Node2D = FieldSceneFile.instantiate()
 	add_child_autofree(field)

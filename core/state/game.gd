@@ -15,9 +15,8 @@ const GAME_OVER_SCENE := "res://presentation/game_over/game_over_screen.tscn"
 const LOCATION_SCENES: Dictionary[StringName, String] = {
 	&"test_field": "res://presentation/exploration/test_field.tscn",
 	&"test_clearing": "res://presentation/exploration/test_clearing.tscn",
-	# The game starts in the cave where Nemo wakes up. That map doesn't
-	# exist yet, so for now "New game" opens the test map instead.
-	&"nameless_cave": "res://presentation/exploration/test_field.tscn",
+	# Chapter I. The game starts in the cave where Nemo wakes up.
+	&"nameless_cave": "res://presentation/exploration/maps/nameless_cave.tscn",
 }
 const TITLE_SCENE := "res://presentation/title/title_screen.tscn"
 

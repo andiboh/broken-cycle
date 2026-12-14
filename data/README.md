@@ -23,6 +23,7 @@ Text shown to the player lives in localization files, not in scripts.
 | `skill_trees/` | One skill tree per character: nodes in four branches (Combo, Magic, Support, Soul), with cost, previous node, shrine level and rewards | `SkillTree`, `SkillTreeNode` |
 | `new_game.tres` | How a new game starts: party, place, Scales and items | `NewGameData` |
 | `localization/` | `text.csv`: every visible text, one column per language | - |
+| `cutscenes/chapter_1/`, `dialogues/chapter_1/` | The scenes and lines of Chapter I (the test ones stay in the parent folders) | `CutsceneData`, `DialogueData` |
 | `cutscenes/` | Cutscenes: a list of steps (move, wait, dialogue, set flag, battle, heal party, camera, fade, face, show/hide a character, join the party, give items, go to another map) and story conditions; each step can also depend on a flag | `CutsceneData` |
 | `dialogues/` | Conversations: lines (speaker, text key, portrait) and story conditions | `DialogueData` |
 | `encounters/` | Random encounter tables: which battles an area can start and how many steps apart | `EncounterTable` |

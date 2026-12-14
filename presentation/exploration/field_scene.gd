@@ -77,10 +77,12 @@ func _ready() -> void:
 		_director.screen_fade.fade(false, EXIT_FADE_SECONDS)
 	Game.clear_arrival()
 
-	# Characters that the story has not brought here yet (or has taken
-	# away) are not on the map.
+	# Characters and things that the story has not brought here yet (or
+	# has taken away) are not on the map.
 	for npc in find_children("*", "FieldNpc", true, false):
 		npc.set_present(npc.should_be_present(Game.state))
+	for thing in find_children("*", "FieldInteractable", true, false):
+		thing.set_present(thing.should_be_present(Game.state))
 
 	# Back from a battle that a cutscene started: the scene goes on.
 	if Game.paused_cutscene != null:
@@ -121,7 +123,12 @@ func find_entry(entry_id: StringName) -> MapEntry:
 
 
 func _on_exit_entered(exit: MapExit) -> void:
-	if not exits_ready or _is_busy() or not exit.is_open(Game.state):
+	if not exits_ready or _is_busy():
+		return
+	if not exit.is_open(Game.state):
+		# Closed: its scene (if any) says why, usually with a step back.
+		if exit.closed_cutscene != null:
+			play_cutscene(exit.closed_cutscene)
 		return
 	leave_through(exit)
 
@@ -175,12 +182,24 @@ func _unhandled_input(event: InputEvent) -> void:
 	if npc != null:
 		get_viewport().set_input_as_handled()
 		talk_to(npc)
+		return
+	var thing := _interactable_in_reach()
+	if thing != null:
+		get_viewport().set_input_as_handled()
+		examine(thing)
 
 
 # Starts the NPC's dialogue and stops the player while it runs.
 func talk_to(npc: FieldNpc) -> void:
 	if dialogue_runner.start(npc.get_dialogue(Game.state)):
 		player.can_move = false
+
+
+# Examining something on the map plays its cutscene (if one is available).
+func examine(thing: FieldInteractable) -> void:
+	var cutscene := thing.get_cutscene(Game.state)
+	if cutscene != null:
+		play_cutscene(cutscene)
 
 
 # Plays a cutscene (if its story conditions allow it) and stops the player.
@@ -217,6 +236,13 @@ func _on_cutscene_finished(_cutscene: CutsceneData) -> void:
 func _is_busy() -> bool:
 	return is_leaving or _director.is_travelling or dialogue_runner.is_running() or cutscene_runner.is_running() \
 		or _pause_menu.is_open()
+
+
+func _interactable_in_reach() -> FieldInteractable:
+	for thing in find_children("*", "FieldInteractable", true, false):
+		if thing.is_in_reach(player):
+			return thing
+	return null
 
 
 func _npc_in_reach() -> FieldNpc:
