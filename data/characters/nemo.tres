@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://core/definitions/character_data.gd" id="2_fee6n"]
 [ext_resource type="Script" path="res://core/definitions/skill_data.gd" id="3_3k87y"]
 [ext_resource type="Resource" path="res://data/skills/basic_attack.tres" id="4_576m7"]
+[ext_resource type="Resource" path="res://data/skills/nemo_primordial_spark.tres" id="7_spark"]
 [ext_resource type="Script" path="res://core/definitions/stat_growth.gd" id="5_growth"]
 [ext_resource type="Resource" path="res://data/skill_trees/nemo_tree.tres" id="6_tree"]
 
@@ -29,8 +30,10 @@ speed = 0.25
 script = ExtResource("2_fee6n")
 id = &"nemo"
 name_key = "CHAR_NEMO_NAME"
+hidden_name_key = "CHAR_UNKNOWN_NAME"
+name_revealed_flag = &"nemo_named"
 element = 7
 base_stats = SubResource("Resource_jsbhv")
-skills = Array[ExtResource("3_3k87y")]([ExtResource("4_576m7")])
+skills = Array[ExtResource("3_3k87y")]([ExtResource("4_576m7"), ExtResource("7_spark")])
 growth = SubResource("Resource_growth")
 skill_tree = ExtResource("6_tree")

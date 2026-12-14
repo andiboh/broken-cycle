@@ -22,3 +22,7 @@ extends Resource
 # Extra rewards for winning THIS battle (bosses). Null = only what the
 # enemies give. A scripted defeat never gives anything.
 @export var rewards: BattleRewards
+
+# Tutorial tips for this battle (see BattleTip). Each is shown once in the
+# whole playthrough; empty = no tutorial.
+@export var tips: Array[BattleTip] = []

@@ -109,7 +109,7 @@ func _on_item_pressed(item: EquipmentData) -> void:
 	var equipped := EquipmentRules.equip(state, selected_member, item)
 	go_back()
 	if equipped:
-		hint_changed.emit(tr("UI_EQUIPPED") % [UiText.member_name(selected_member, database), tr(item.name_key)])
+		hint_changed.emit(tr("UI_EQUIPPED") % [UiText.member_name(selected_member, database, state), tr(item.name_key)])
 
 
 func _on_unequip_pressed() -> void:
@@ -117,6 +117,6 @@ func _on_unequip_pressed() -> void:
 	var removed := EquipmentRules.unequip(state, selected_member, _slot)
 	go_back()
 	if removed:
-		hint_changed.emit(tr("UI_UNEQUIPPED") % [UiText.member_name(selected_member, database), UiText.item_name(item_id, database)])
+		hint_changed.emit(tr("UI_UNEQUIPPED") % [UiText.member_name(selected_member, database, state), UiText.item_name(item_id, database)])
 	else:
 		hint_changed.emit(tr("UI_UNEQUIP_REFUSED"))

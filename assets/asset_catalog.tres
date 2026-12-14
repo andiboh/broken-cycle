@@ -19,5 +19,20 @@ entries = Dictionary[StringName, String]({
 &"portrait_traveler": "res://assets/placeholder/portrait.svg",
 &"field_spring": "res://assets/placeholder/spring.svg",
 &"fx_spark": "res://assets/fx/spark.png",
-&"field_dragon_shell": "res://assets/original/dragon_shell.png"
+&"field_dragon_shell": "res://assets/original/dragon_shell.png",
+&"battler_blackfrost_crawler": "res://assets/placeholder/placeholder.svg",
+&"battler_blackfrost_brute": "res://assets/placeholder/placeholder.svg",
+&"field_blackfrost_crawler": "res://assets/time_fantasy/field/npc_31.png",
+&"field_blackfrost_brute": "res://assets/time_fantasy/field/military_20.png",
+&"field_brenna_chief": "res://assets/time_fantasy/field/npc_14.png",
+&"field_brenna_herald": "res://assets/time_fantasy/field/npc_05.png",
+&"field_brenna_farmer": "res://assets/time_fantasy/field/npc_10.png",
+&"field_brenna_old_woman": "res://assets/time_fantasy/field/npc_21.png",
+&"field_brenna_child": "res://assets/time_fantasy/field/npc_27.png",
+&"field_house_red": "res://assets/time_fantasy/props/house_red.png",
+&"field_house_gray": "res://assets/time_fantasy/props/house_gray.png",
+&"field_house_gray_open": "res://assets/time_fantasy/props/house_gray_open.png",
+&"field_house_stone": "res://assets/time_fantasy/props/house_stone.png",
+&"field_brazier": "res://assets/time_fantasy/props/brazier.png",
+&"field_hearth_fire": "res://assets/time_fantasy/props/hearth_fire.png"
 })

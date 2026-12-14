@@ -22,9 +22,11 @@ static func play_time(seconds: float) -> String:
 	return "%d:%02d:%02d" % [total / 3600, (total / 60) % 60, total % 60]
 
 
-static func member_name(id: StringName, database: GameDatabase) -> String:
+# `state` decides names that the story has not revealed yet (Nemo is
+# "???" until Bram names him). Without a state the real name is shown.
+static func member_name(id: StringName, database: GameDatabase, state: GameState = null) -> String:
 	var data := database.get_character(id) if database != null else null
-	return tr_key(data.name_key) if data != null else String(id)
+	return tr_key(data.name_key_for(state) if state != null else data.name_key) if data != null else String(id)
 
 
 # Every place has a key LOCATION_<ID> in text.csv: "test_field" ->

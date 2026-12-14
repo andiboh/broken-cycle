@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="CutsceneData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/cutscene_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://core/definitions/cutscene_step.gd" id="2_step"]
+[ext_resource type="Script" path="res://core/definitions/dialogue_step.gd" id="e0"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_brenna_night_name_who.tres" id="e1"]
+[ext_resource type="Script" path="res://core/definitions/set_flag_step.gd" id="e2"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_brenna_night_name_dawn.tres" id="e3"]
+[ext_resource type="Script" path="res://core/definitions/fade_step.gd" id="e4"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_brenna_night_name_morning.tres" id="e5"]
+[ext_resource type="Script" path="res://core/definitions/show_actor_step.gd" id="e6"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_brenna_night_name_outside.tres" id="e7"]
+
+[sub_resource type="Resource" id="Resource_s0"]
+script = ExtResource("e0")
+dialogue = ExtResource("e1")
+
+[sub_resource type="Resource" id="Resource_s1"]
+script = ExtResource("e2")
+flag = &"nemo_named"
+
+[sub_resource type="Resource" id="Resource_s2"]
+script = ExtResource("e0")
+dialogue = ExtResource("e3")
+
+[sub_resource type="Resource" id="Resource_s3"]
+script = ExtResource("e4")
+to_black = true
+seconds = 1.0
+
+[sub_resource type="Resource" id="Resource_s4"]
+script = ExtResource("e0")
+dialogue = ExtResource("e5")
+
+[sub_resource type="Resource" id="Resource_s5"]
+script = ExtResource("e2")
+flag = &"brenna_dawn"
+
+[sub_resource type="Resource" id="Resource_s6"]
+script = ExtResource("e6")
+actor_id = &"bram_house"
+visible = false
+
+[sub_resource type="Resource" id="Resource_s7"]
+script = ExtResource("e6")
+actor_id = &"lin_house"
+visible = false
+
+[sub_resource type="Resource" id="Resource_s8"]
+script = ExtResource("e4")
+to_black = false
+seconds = 1.0
+
+[sub_resource type="Resource" id="Resource_s9"]
+script = ExtResource("e0")
+dialogue = ExtResource("e7")
+
+[resource]
+script = ExtResource("1_data")
+required_flag = &"brenna_attack_done"
+blocked_by_flag = &"nemo_named"
+flag_on_finish = &"brothers_joined"
+id = &"brenna_night_name"
+steps = Array[ExtResource("2_step")]([SubResource("Resource_s0"), SubResource("Resource_s1"), SubResource("Resource_s2"), SubResource("Resource_s3"), SubResource("Resource_s4"), SubResource("Resource_s5"), SubResource("Resource_s6"), SubResource("Resource_s7"), SubResource("Resource_s8"), SubResource("Resource_s9")])

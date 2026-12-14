@@ -38,6 +38,15 @@ static func matchup(attack_element: Element.Type, target_element: Element.Type) 
 	return Matchup.NEUTRAL
 
 
+# How an attack of `attack_element` hits this particular fighter: its own
+# element first, then the extra resistances some enemies have. An extra
+# resistance wins over a weakness (an armoured enemy stays armoured).
+static func matchup_against(attack_element: Element.Type, target: Combatant) -> Matchup:
+	if target.resisted_elements.has(attack_element):
+		return Matchup.RESISTANT
+	return matchup(attack_element, target.element)
+
+
 static func element_damage_multiplier(result: Matchup) -> float:
 	match result:
 		Matchup.WEAK:
@@ -63,7 +72,7 @@ static func damage(user: Combatant, skill: SkillData, target: Combatant, is_fini
 		protection = target.stats.resistance
 
 	var amount := float(skill.power + offense) - protection / 2.0
-	amount *= element_damage_multiplier(matchup(skill.element, target.element))
+	amount *= element_damage_multiplier(matchup_against(skill.element, target))
 	if is_finisher:
 		amount *= balance().secret_finisher_damage_multiplier
 	if target.is_staggered:
@@ -78,7 +87,13 @@ static func damage(user: Combatant, skill: SkillData, target: Combatant, is_fini
 # breaks the guard faster.
 static func guard_damage(skill: SkillData, target: Combatant) -> int:
 	var amount := float(skill.guard_damage)
-	if matchup(skill.element, target.element) == Matchup.WEAK:
+	# Armour (an EXTRA resistance of the enemy) also protects the guard,
+	# rounded down: see GameBalance.armour_guard_multiplier. A resistance
+	# that only comes from the elements keeps the normal guard damage
+	# (decided with Andrea, 12 Dec 2026).
+	if target.resisted_elements.has(skill.element):
+		return floori(amount * balance().armour_guard_multiplier)
+	if matchup_against(skill.element, target) == Matchup.WEAK:
 		amount *= balance().weakness_guard_multiplier
 	return roundi(amount)
 

@@ -17,7 +17,7 @@ func refresh() -> void:
 	for member in state.members:
 		var fights := state.active_ids.has(member.id)
 		var text := tr("UI_SQUAD_LINE") % [
-			UiText.member_name(member.id, database),
+			UiText.member_name(member.id, database, state),
 			member.level,
 			tr("UI_SQUAD_FIGHTS") if fights else tr("UI_SQUAD_BENCH"),
 		]

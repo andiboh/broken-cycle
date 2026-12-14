@@ -6,6 +6,11 @@ extends Resource
 
 @export var id: StringName = &""
 @export var name_key: String = ""
+# Some names are a story event: Nemo is "???" until Bram names him in
+# Brenna. While `name_revealed_flag` is not set, `hidden_name_key` is
+# shown instead of `name_key`. Both empty = the name is always known.
+@export var hidden_name_key: String = ""
+@export var name_revealed_flag: StringName = &""
 @export var element: Element.Type = Element.Type.NONE
 # Stats at level 1.
 @export var base_stats: Stats
@@ -38,3 +43,11 @@ var passive_effects: Array[StringName] = []
 var shrine_level: int = 0
 var transformation_charge: int = 0
 var transformation_fragments: int = 0
+
+
+# The localization key of the name to show at this point of the story.
+func name_key_for(state: GameState) -> String:
+	if hidden_name_key != "" and name_revealed_flag != &"" \
+			and (state == null or not state.has_flag(name_revealed_flag)):
+		return hidden_name_key
+	return name_key

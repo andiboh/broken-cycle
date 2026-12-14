@@ -46,3 +46,4 @@ Paint obstacles and decorations on the `Details` layer, above `Ground`.
 | Lin | 20 |
 | Vesh | 18 (for now) |
 | Traveler (test NPC) | npc 08 |
+| `props/` | Village pieces put together from the tilesets: houses (roof + wall in one picture), the brazier, the hearth fire | Single pictures, used by `FieldProp` through the catalog |

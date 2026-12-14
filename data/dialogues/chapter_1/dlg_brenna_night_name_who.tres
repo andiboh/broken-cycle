@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://core/definitions/dialogue_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Resource_l0"]
+script = ExtResource("1_line")
+speaker_key = "CHAR_LIN_NAME"
+text_key = "DLG_BRENNA_NIGHT_NAME_WHO_1"
+
+[sub_resource type="Resource" id="Resource_l1"]
+script = ExtResource("1_line")
+speaker_key = "CHAR_LIN_NAME"
+text_key = "DLG_BRENNA_NIGHT_NAME_WHO_2"
+
+[sub_resource type="Resource" id="Resource_l2"]
+script = ExtResource("1_line")
+speaker_key = "CHAR_UNKNOWN_NAME"
+text_key = "DLG_BRENNA_NIGHT_NAME_WHO_3"
+
+[sub_resource type="Resource" id="Resource_l3"]
+script = ExtResource("1_line")
+speaker_key = "CHAR_BRAM_NAME"
+text_key = "DLG_BRENNA_NIGHT_NAME_WHO_4"
+
+[sub_resource type="Resource" id="Resource_l4"]
+script = ExtResource("1_line")
+speaker_key = "CHAR_LIN_NAME"
+text_key = "DLG_BRENNA_NIGHT_NAME_WHO_5"
+
+[sub_resource type="Resource" id="Resource_l5"]
+script = ExtResource("1_line")
+speaker_key = "CHAR_UNKNOWN_NAME"
+text_key = "DLG_BRENNA_NIGHT_NAME_WHO_6"
+
+[sub_resource type="Resource" id="Resource_l6"]
+script = ExtResource("1_line")
+speaker_key = "CHAR_BRAM_NAME"
+text_key = "DLG_BRENNA_NIGHT_NAME_WHO_7"
+
+[sub_resource type="Resource" id="Resource_l7"]
+script = ExtResource("1_line")
+speaker_key = "CHAR_BRAM_NAME"
+text_key = "DLG_BRENNA_NIGHT_NAME_WHO_8"
+
+[sub_resource type="Resource" id="Resource_l8"]
+script = ExtResource("1_line")
+speaker_key = "CHAR_LIN_NAME"
+text_key = "DLG_BRENNA_NIGHT_NAME_WHO_9"
+
+[sub_resource type="Resource" id="Resource_l9"]
+script = ExtResource("1_line")
+speaker_key = "CHAR_BRAM_NAME"
+text_key = "DLG_BRENNA_NIGHT_NAME_WHO_10"
+
+[resource]
+script = ExtResource("2_data")
+id = &"dlg_brenna_night_name_who"
+lines = Array[ExtResource("1_line")]([SubResource("Resource_l0"), SubResource("Resource_l1"), SubResource("Resource_l2"), SubResource("Resource_l3"), SubResource("Resource_l4"), SubResource("Resource_l5"), SubResource("Resource_l6"), SubResource("Resource_l7"), SubResource("Resource_l8"), SubResource("Resource_l9")])

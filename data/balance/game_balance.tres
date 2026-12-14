@@ -10,6 +10,7 @@ staggered_damage_multiplier = 1.5
 weakness_damage_multiplier = 1.5
 weakness_guard_multiplier = 2.0
 resistance_damage_multiplier = 0.5
+armour_guard_multiplier = 0.5
 defend_damage_multiplier = 0.5
 defend_heal_percent = 10
 defend_heal_percent_improved = 15
@@ -20,7 +21,8 @@ combo_points_gained = Dictionary[StringName, int]({
 combo_costs = Dictionary[StringName, int]({
 &"lin_air_slash": 2,
 &"lin_cyclone": 5,
-&"lin_double_strike": 1
+&"lin_double_strike": 1,
+&"nemo_primordial_spark": 1
 })
 secret_finisher_damage_multiplier = 2.0
 transformation_bar_max = 100

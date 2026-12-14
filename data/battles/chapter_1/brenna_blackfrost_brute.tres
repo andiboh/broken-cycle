@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="BattleSetup" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/battle_setup.gd" id="setup"]
+[ext_resource type="Script" path="res://core/definitions/battle_tip.gd" id="tip"]
+[ext_resource type="Script" path="res://core/definitions/enemy_data.gd" id="enemy_script"]
+[ext_resource type="Script" path="res://core/definitions/character_data.gd" id="char_script"]
+[ext_resource type="Resource" path="res://data/enemies/blackfrost_brute.tres" id="r0"]
+
+[sub_resource type="Resource" id="Tip_0"]
+script = ExtResource("tip")
+id = &"b2_timeline"
+trigger = 0
+on_turn = 1
+speaker_key = "CHAR_LIN_NAME"
+line_key = "TIP_B2_TIMELINE_LINE"
+rule_key = "TIP_B2_TIMELINE_RULE"
+
+[sub_resource type="Resource" id="Tip_1"]
+script = ExtResource("tip")
+id = &"b2_primordial"
+trigger = 0
+on_turn = 1
+actor_id = &"nemo"
+speaker_key = "CHAR_UNKNOWN_NAME"
+line_key = "TIP_B2_PRIMORDIAL_LINE"
+rule_key = "TIP_B2_PRIMORDIAL_RULE"
+
+[sub_resource type="Resource" id="Tip_2"]
+script = ExtResource("tip")
+id = &"b2_resisted"
+trigger = 1
+on_turn = 1
+speaker_key = "CHAR_BRAM_NAME"
+line_key = "TIP_B2_RESISTED_LINE"
+rule_key = "TIP_B2_RESISTED_RULE"
+
+[sub_resource type="Resource" id="Tip_3"]
+script = ExtResource("tip")
+id = &"b2_breach"
+trigger = 2
+on_turn = 1
+speaker_key = "CHAR_LIN_NAME"
+line_key = "TIP_B2_BREACH_LINE"
+rule_key = "TIP_B2_BREACH_RULE"
+
+[resource]
+script = ExtResource("setup")
+enemies = Array[ExtResource("enemy_script")]([ExtResource("r0")])
+tips = Array[ExtResource("tip")]([SubResource("Tip_0"), SubResource("Tip_1"), SubResource("Tip_2"), SubResource("Tip_3")])
