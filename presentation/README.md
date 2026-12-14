@@ -20,9 +20,10 @@ because the game will also be played on phones and tablets.
 | `ui/menu_theme.tres` | The shared look of menus and buttons (dark blue panels, golden focus frame). |
 | `ui/ui_text.gd` | `UiText`: the same words everywhere (names, places, play time, save slot lines). |
 | `exploration/test_field.tscn` | A test map: tile ground with rocks, the player, a camera, random encounters. |
-| `exploration/field_scene.gd` | Script for any walkable map: places the player, limits the camera, counts steps for encounters. |
+| `exploration/field_scene.gd` | Script for any walkable map: places the player, limits the camera, counts steps for encounters, shows only the characters the story allows, plays the map's opening scene. |
 | `exploration/field_npc.tscn` | Someone to talk to on a map: blocks the way, has a talk area and a list of dialogues. |
-| `cutscene/cutscene_director.gd` | Does the cutscene steps on screen (walks with Tweens, waits, dialogues) and tells the runner when each is done. |
+| `cutscene/cutscene_director.gd` | Does the cutscene steps on screen (walks, waits, dialogues, camera moves, fades, turning, appearing) and tells the runner when each is done; at the end it brings back the light and the camera. |
+| `cutscene/screen_fade.gd` | The colored sheet used for fades: above the map, below the dialogue box. |
 | `exploration/cutscene_trigger.gd` | An invisible zone on a map that starts a cutscene when the player walks in. |
 | `game_over/game_over_screen.tscn` | Shown after losing a normal battle: Load last save, plus Retry for story battles (started by a cutscene). |
 | `exploration/field_prop.gd` | A simple picture on a map (spring, sign...), looked up by asset id. |

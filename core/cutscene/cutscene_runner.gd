@@ -3,8 +3,11 @@
 # It decides only the ORDER of the steps and the story flags. Doing a step
 # on screen (walking, waiting, showing a dialogue) is the job of the
 # presentation: it listens to `step_started` and calls step_finished()
-# when that step is over. Flag and heal steps need no screen, so the runner
-# does them itself and goes on.
+# when that step is over. Some steps only change the story state (a flag,
+# healing, a companion who joins, a gift): they need no screen, so the
+# runner does them itself and goes on.
+# Steps whose story conditions don't hold (see CutsceneStep.should_run)
+# are skipped.
 class_name CutsceneRunner
 extends RefCounted
 
@@ -66,17 +69,31 @@ func _next_step() -> void:
 	step_index += 1
 	while step_index < cutscene.steps.size():
 		var step := cutscene.steps[step_index]
-		if step is SetFlagStep:
-			_state.set_flag(step.flag)
-			step_index += 1
-			continue
-		if step is HealPartyStep:
-			_state.heal_party()
-			step_index += 1
-			continue
-		step_started.emit(step)
-		return
+		if step.should_run(_state) and not _run_story_step(step):
+			# A step for the screen: wait for step_finished().
+			step_started.emit(step)
+			return
+		step_index += 1
 	_finish()
+
+
+# Does the steps that only change the story state. Returns false if the
+# step is not one of them (so the presentation must play it).
+func _run_story_step(step: CutsceneStep) -> bool:
+	if step is SetFlagStep:
+		_state.set_flag(step.flag)
+	elif step is HealPartyStep:
+		_state.heal_party()
+	elif step is JoinPartyStep:
+		_state.add_member(step.member_id)
+	elif step is GiveItemStep:
+		if step.item_id != &"":
+			_state.inventory.add(step.item_id, step.amount)
+		if step.scales > 0:
+			_state.inventory.add_scales(step.scales)
+	else:
+		return false
+	return true
 
 
 func _finish() -> void:

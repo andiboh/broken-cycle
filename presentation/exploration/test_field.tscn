@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" path="res://presentation/dialogue/dialogue_box.tscn" id="9_jfls3"]
 [ext_resource type="Script" path="res://presentation/cutscene/cutscene_director.gd" id="12_guob0"]
 [ext_resource type="PackedScene" path="res://presentation/menu/pause_menu.tscn" id="13_pause"]
+[ext_resource type="Resource" path="res://data/cutscenes/test_awakening.tres" id="14_awake"]
+[ext_resource type="Script" path="res://core/definitions/cutscene_data.gd" id="15_cdata"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_67ya5"]
 size = Vector2(96, 16)
@@ -30,6 +32,7 @@ size = Vector2(16, 16)
 script = ExtResource("1_vrvkg")
 location_id = &"test_field"
 encounters = ExtResource("2_ge7ge")
+enter_cutscenes = Array[ExtResource("15_cdata")]([ExtResource("14_awake")])
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=1305685436]
 unique_name_in_owner = true

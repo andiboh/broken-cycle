@@ -34,6 +34,8 @@ UI_RETRY,Retry,Riprova
 DLG_TEST_AMBUSH_1,Something moves in the tall grass...,Qualcosa si muove nell'erba alta...
 DLG_TEST_AMBUSH_2,"The beast is gone. This scene went on after the battle.","La bestia è sparita. Questa scena è andata avanti dopo la battaglia."
 DLG_TEST_SPRING_1,The cold water of the spring heals every wound.,L'acqua fredda della sorgente guarisce ogni ferita.
+DLG_TEST_AWAKENING_1,...Where... am I?,...Dove... sono?
+DLG_TEST_AWAKENING_2,"(Test scene: fade, looking around and a camera that moves by itself.)","(Scena di prova: dissolvenza, sguardo intorno e una camera che si muove da sola.)"
 UI_LOAD_LAST_SAVE,Load last save,Carica ultimo salvataggio
 SKILL_LIN_DOUBLE_STRIKE_NAME,Double Strike,Colpo doppio
 SKILL_LIN_DOUBLE_STRIKE_DESC,Two quick blows that wear down the guard. (Placeholder),Due colpi rapidi che consumano la guardia. (Segnaposto)

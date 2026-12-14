@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="CutsceneData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/cutscene_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://core/definitions/cutscene_step.gd" id="2_step"]
+[ext_resource type="Script" path="res://core/definitions/fade_step.gd" id="3_fade"]
+[ext_resource type="Script" path="res://core/definitions/wait_step.gd" id="4_wait"]
+[ext_resource type="Script" path="res://core/definitions/dialogue_step.gd" id="5_dialogue"]
+[ext_resource type="Script" path="res://core/definitions/face_step.gd" id="6_face"]
+[ext_resource type="Script" path="res://core/definitions/camera_step.gd" id="7_camera"]
+[ext_resource type="Resource" path="res://data/dialogues/dlg_test_awakening_1.tres" id="8_dlg1"]
+[ext_resource type="Resource" path="res://data/dialogues/dlg_test_awakening_2.tres" id="9_dlg2"]
+
+[sub_resource type="Resource" id="Resource_dark"]
+script = ExtResource("3_fade")
+seconds = 0.0
+
+[sub_resource type="Resource" id="Resource_wait_dark"]
+script = ExtResource("4_wait")
+seconds = 0.6
+
+[sub_resource type="Resource" id="Resource_where"]
+script = ExtResource("5_dialogue")
+dialogue = ExtResource("8_dlg1")
+
+[sub_resource type="Resource" id="Resource_light"]
+script = ExtResource("3_fade")
+to_black = false
+seconds = 1.5
+
+[sub_resource type="Resource" id="Resource_look_left"]
+script = ExtResource("6_face")
+actor_id = &"nemo"
+direction = 1
+
+[sub_resource type="Resource" id="Resource_wait_a"]
+script = ExtResource("4_wait")
+seconds = 0.5
+
+[sub_resource type="Resource" id="Resource_look_right"]
+script = ExtResource("6_face")
+actor_id = &"nemo"
+direction = 2
+
+[sub_resource type="Resource" id="Resource_wait_b"]
+script = ExtResource("4_wait")
+seconds = 0.5
+
+[sub_resource type="Resource" id="Resource_look_down"]
+script = ExtResource("6_face")
+actor_id = &"nemo"
+
+[sub_resource type="Resource" id="Resource_camera_to_traveler"]
+script = ExtResource("7_camera")
+target_actor_id = &"traveler"
+offset = Vector2(-200, -140)
+seconds = 1.2
+
+[sub_resource type="Resource" id="Resource_wait_c"]
+script = ExtResource("4_wait")
+seconds = 0.6
+
+[sub_resource type="Resource" id="Resource_camera_back"]
+script = ExtResource("7_camera")
+seconds = 0.8
+
+[sub_resource type="Resource" id="Resource_explain"]
+script = ExtResource("5_dialogue")
+dialogue = ExtResource("9_dlg2")
+
+[resource]
+script = ExtResource("1_data")
+id = &"test_awakening"
+steps = Array[ExtResource("2_step")]([SubResource("Resource_dark"), SubResource("Resource_wait_dark"), SubResource("Resource_where"), SubResource("Resource_light"), SubResource("Resource_look_left"), SubResource("Resource_wait_a"), SubResource("Resource_look_right"), SubResource("Resource_wait_b"), SubResource("Resource_look_down"), SubResource("Resource_camera_to_traveler"), SubResource("Resource_wait_c"), SubResource("Resource_camera_back"), SubResource("Resource_explain")])
+blocked_by_flag = &"seen_test_awakening"
+flag_on_finish = &"seen_test_awakening"
