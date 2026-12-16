@@ -48,8 +48,8 @@ TREE_BRANCH_COMBO,Combo,Combo
 TREE_BRANCH_MAGIC,Magic,Magia
 TREE_BRANCH_SUPPORT,Support,Supporto
 TREE_BRANCH_SOUL,Soul,Anima
-TREE_LIN_DOUBLE_STRIKE_NAME,Double Strike,Colpo doppio
-TREE_LIN_DOUBLE_STRIKE_DESC,Learn Double Strike.,Impara Colpo doppio.
+TREE_LIN_LIGHT_BLADE_NAME,Light Blade,Lama leggera
+TREE_LIN_LIGHT_BLADE_DESC,Attack +2. (Placeholder),Attacco +2. (Segnaposto)
 TREE_LIN_ATTACK_UP_NAME,Attack +5%,Attacco +5%
 TREE_LIN_ATTACK_UP_DESC,Attack grows by 5%.,L'attacco aumenta del 5%.
 TREE_LIN_AIR_SLASH_NAME,Air Slash,Fendente d'aria
@@ -343,3 +343,11 @@ LOCATION_BRENNA,Brenna,Brenna
 LOCATION_BRENNA_BROTHERS_HOUSE,Bram and Lin's house,Casa di Bram e Lin
 UI_OK,OK,OK
 UI_TIP_SPEECH,"%s: ""%s""",%s: «%s»
+SKILL_BRAM_STONE_SHIELD_NAME,Stone Shield,Scudo di pietra
+SKILL_BRAM_STONE_SHIELD_DESC,"Bram covers the whole party: everyone takes less damage until his next turn. (Placeholder)","Bram copre tutto il gruppo: tutti subiscono meno danni fino al suo prossimo turno. (Segnaposto)"
+LOG_SHIELD,%s shields the party.,%s protegge il gruppo.
+UI_SHIELDED,SHIELD,SCUDO
+TIP_B1_TECHNIQUE_LINE,"Watch this, big brother. I've been saving it.","Guarda qua, fratellone. Me la tenevo da parte."
+TIP_B1_TECHNIQUE_RULE,"Techniques: special moves that spend combo points (CP). Double Strike costs 1 CP and wears down the guard more.","Tecniche: colpi speciali che spendono punti combo (PC). Colpo doppio costa 1 PC e consuma più guardia."
+TIP_B1_SHIELD_LINE,"Both of you, behind me. Nobody gets past the stone.","Tutti e due dietro di me. Nessuno passa la pietra."
+TIP_B1_SHIELD_RULE,"Stone Shield: Bram spends his turn to cover the whole party. Everyone takes less damage until his next turn.","Scudo di pietra: Bram usa il turno per coprire tutto il gruppo. Tutti subiscono meno danni fino al suo prossimo turno."

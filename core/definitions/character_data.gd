@@ -14,6 +14,10 @@ extends Resource
 @export var element: Element.Type = Element.Type.NONE
 # Stats at level 1.
 @export var base_stats: Stats
+# Innate skills: known from level 1, outside the skill tree, so they cost
+# no points (decided with Andrea, 17 Dec 2026: one signature technique
+# each, e.g. Nemo's Primordial Spark, Lin's Double Strike, Bram's Stone
+# Shield). The tree adds the others.
 @export var skills: Array[SkillData] = []
 # Stats gained at every level up (see Progression.stats_at_level).
 @export var growth: StatGrowth

@@ -124,7 +124,10 @@ func refresh() -> void:
 	_hp_label.text = "%d / %d" % [combatant.hp, combatant.stats.max_hp]
 	_guard_bar.value = combatant.guard
 	_staggered_label.visible = combatant.is_staggered and combatant.is_alive()
-	_defend_label.visible = combatant.is_defending and combatant.is_alive()
+	# The same small tag says DEF while defending, SHIELD under a party
+	# shield (Defend wins when both are on: it is the stronger one).
+	_defend_label.visible = (combatant.is_defending or combatant.is_shielded()) and combatant.is_alive()
+	_defend_label.text = tr("UI_DEFENDING") if combatant.is_defending else tr("UI_SHIELDED")
 	_form_bar.value = combatant.transformation_charge
 	# A full bar shines: the Transform command is ready.
 	_form_bar.modulate = Color(1.6, 1.6, 1.6) if _form_bar.value >= _form_bar.max_value else Color.WHITE

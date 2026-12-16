@@ -31,6 +31,15 @@ var cannot_fall: bool = false
 
 # Defend: true from the Defend command until this fighter's next turn.
 var is_defending: bool = false
+# Party shield: the id of the ally whose shield covers this fighter, until
+# that ally's next turn. Empty = not shielded. An id and not the Combatant
+# itself: Bram also shields himself, and an object that points to itself
+# is never freed (RefCounted objects are freed only when nobody holds them).
+var shielded_by: StringName = &""
+
+
+func is_shielded() -> bool:
+	return shielded_by != &""
 # Combo points (party only): 0 at the start of every battle.
 var combo_points: int = 0
 # Ids of the skills used on this fighter's last turns, oldest first. A

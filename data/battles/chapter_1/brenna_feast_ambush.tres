@@ -27,8 +27,28 @@ speaker_key = "CHAR_BRAM_NAME"
 line_key = "TIP_B1_DEFEND_LINE"
 rule_key = "TIP_B1_DEFEND_RULE"
 
+[sub_resource type="Resource" id="Tip_2"]
+script = ExtResource("tip")
+id = &"b1_technique"
+trigger = 0
+on_turn = 2
+actor_id = &"lin"
+speaker_key = "CHAR_LIN_NAME"
+line_key = "TIP_B1_TECHNIQUE_LINE"
+rule_key = "TIP_B1_TECHNIQUE_RULE"
+
+[sub_resource type="Resource" id="Tip_3"]
+script = ExtResource("tip")
+id = &"b1_shield"
+trigger = 0
+on_turn = 1
+actor_id = &"bram"
+speaker_key = "CHAR_BRAM_NAME"
+line_key = "TIP_B1_SHIELD_LINE"
+rule_key = "TIP_B1_SHIELD_RULE"
+
 [resource]
 script = ExtResource("setup")
 party = Array[ExtResource("char_script")]([ExtResource("r1"), ExtResource("r2")])
 enemies = Array[ExtResource("enemy_script")]([ExtResource("r0"), ExtResource("r0")])
-tips = Array[ExtResource("tip")]([SubResource("Tip_0"), SubResource("Tip_1")])
+tips = Array[ExtResource("tip")]([SubResource("Tip_0"), SubResource("Tip_1"), SubResource("Tip_2"), SubResource("Tip_3")])

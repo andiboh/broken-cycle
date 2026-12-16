@@ -46,6 +46,10 @@ signal combatant_defeated(combatant: Combatant)
 signal defended(user: Combatant, healed_amount: int)
 # The defender's next turn came: Defend is over.
 signal defend_ended(user: Combatant)
+# A party shield went up on `allies` (Bram's Stone Shield).
+signal shield_raised(user: Combatant, allies: Array[Combatant])
+# The shield of `user` is down: their next turn came, or they left the field.
+signal shield_ended(user: Combatant)
 # A hit with an element: WEAK / RESISTANT / NEUTRAL, for the "Weak!" popup.
 signal element_matchup(target: Combatant, element: Element.Type, matchup: BattleRules.Matchup)
 signal combo_points_changed(combatant: Combatant, points: int)
@@ -194,9 +198,9 @@ func use_skill(skill: SkillData, target: Combatant) -> bool:
 	for t in targets:
 		if t.team != user.team:
 			soul_charge += _hit(user, skill, t, finisher != null)
-		# Skills on allies (support) have no effect of their own yet: they
-		# arrive with the characters that use them. They already charge
-		# the squad bar.
+	# Skills on allies (support): their effect, if they have one.
+	if skill.effect == SkillData.Effect.PARTY_SHIELD:
+		_raise_shield(user, targets)
 	_gain_combo_points(user, skill)
 	if user.team == Combatant.Team.PARTY:
 		if skill.category == SkillData.Category.BASIC_ATTACK:
@@ -372,6 +376,7 @@ func swap(incoming: Combatant) -> bool:
 	outgoing.last_turn = _turn_number
 	outgoing.recent_skills.clear()
 	outgoing.is_defending = false
+	_drop_shield(outgoing)
 	if outgoing.combo_points > 0:
 		outgoing.combo_points = 0
 		combo_points_changed.emit(outgoing, 0)
@@ -477,7 +482,30 @@ func _hit(user: Combatant, skill: SkillData, target: Combatant, is_finisher: boo
 			target.leave_form()
 			transformation_ended.emit(target)
 		combatant_defeated.emit(target)
+		# A knocked out ally can't hold a shield up.
+		_drop_shield(target)
 	return charge
+
+
+# --- Party shield ----------------------------------------------------------
+# Bram's Stone Shield (decided with Andrea, 17 Dec 2026): every ally takes
+# less damage until Bram's next turn. Unlike Defend it covers the whole
+# group, but it is weaker and heals nothing.
+
+func _raise_shield(user: Combatant, allies: Array[Combatant]) -> void:
+	for ally in allies:
+		ally.shielded_by = user.id
+	shield_raised.emit(user, allies)
+
+
+func _drop_shield(shield_owner: Combatant) -> void:
+	var dropped := false
+	for c in combatants:
+		if c.shielded_by == shield_owner.id:
+			c.shielded_by = &""
+			dropped = true
+	if dropped:
+		shield_ended.emit(shield_owner)
 
 
 # --- Transformation bar and squad bar ------------------------------------------
@@ -580,10 +608,11 @@ func _begin_next_turn() -> void:
 		guard_changed.emit(_current, _current.guard)
 		_timeline.advance(_current)
 		_current = _timeline.peek()
-	# Defend lasts until the defender's own next turn.
+	# Defend lasts until the defender's own next turn, and so does a shield.
 	if _current.is_defending:
 		_current.is_defending = false
 		defend_ended.emit(_current)
+	_drop_shield(_current)
 	timeline_changed.emit(upcoming_turns())
 	turn_started.emit(_current)
 

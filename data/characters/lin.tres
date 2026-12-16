@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://core/definitions/combo_sequence.gd" id="7_combo"]
 [ext_resource type="Resource" path="res://data/combos/lin_twin_gale.tres" id="8_twin_gale"]
 [ext_resource type="Resource" path="res://data/transformations/lin_form.tres" id="9_form"]
+[ext_resource type="Resource" path="res://data/skills/lin_double_strike.tres" id="10_double"]
 
 [sub_resource type="Resource" id="Resource_r54nu"]
 script = ExtResource("1_77g4i")
@@ -34,7 +35,7 @@ id = &"lin"
 name_key = "CHAR_LIN_NAME"
 element = 5
 base_stats = SubResource("Resource_r54nu")
-skills = Array[ExtResource("3_nlxk3")]([ExtResource("4_dnord")])
+skills = Array[ExtResource("3_nlxk3")]([ExtResource("4_dnord"), ExtResource("10_double")])
 growth = SubResource("Resource_growth")
 skill_tree = ExtResource("6_tree")
 combo_sequences = Array[ExtResource("7_combo")]([ExtResource("8_twin_gale")])

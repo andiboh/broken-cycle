@@ -79,6 +79,8 @@ static func damage(user: Combatant, skill: SkillData, target: Combatant, is_fini
 		amount *= balance().staggered_damage_multiplier
 	if target.is_defending:
 		amount *= balance().defend_damage_multiplier
+	if target.is_shielded():
+		amount *= balance().party_shield_damage_multiplier
 
 	return maxi(roundi(amount), balance().minimum_damage)
 
