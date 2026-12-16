@@ -16,7 +16,7 @@ Text shown to the player lives in localization files, not in scripts.
 | `battles/chapter_1/` | The story battles of Chapter I, with their tutorial tips | `BattleSetup`, `BattleTip` |
 | `items/` | One sub-folder per bag pocket: `consumables/` (potions), `equipment/` (one file per rarity), `materials/`, `key_items/` | `ItemData`, `ConsumableData`, `EquipmentData`, `EquipmentEffect` |
 | `shops/` | What a merchant sells and which material trades it offers | `ShopData`, `BarterOffer` |
-| `skills/` | Attacks, spells, techniques | `SkillData` |
+| `skills/` | Attacks, spells, techniques (the ones listed in a character's `skills` are innate: known from level 1, outside the tree) | `SkillData` |
 | `combos/` | Secret combos: skills in a precise order that end in a powered-up finisher | `ComboSequence` |
 | `balance/` | `game_balance.tres`: EVERY general rule number of the game: battle (element multipliers, Defend, combo points and technique costs, transformation bar and duration, squad bar), levels and experience curve, bag and shop rules, effects per equipment rarity. The numbers of one single thing (a character's stats, a sword's attack) stay in that thing's own file | `GameBalance` |
 | `transformations/` | Dragon forms: per shrine level, the stat bonus, the form's skills and extra turns | `TransformationData`, `TransformationLevel` |
