@@ -39,6 +39,11 @@ const DEFAULT_PATH := "res://data/balance/game_balance.tres"
 @export var weakness_guard_multiplier: float = 2.0
 # Hitting the element a target resists (Fire on Water).
 @export var resistance_damage_multiplier: float = 0.5
+# Enemies with ARMOUR (extra resisted elements, see EnemyData) also lose
+# less guard to those hits. Rounded DOWN, so a weak hit (guard damage 1)
+# breaks no guard at all: the player sees at once that another attack is
+# needed. Normal elemental resistances keep the normal guard damage.
+@export var armour_guard_multiplier: float = 0.5
 
 @export_group("Defend")
 # Damage taken while defending, until the defender's next turn.

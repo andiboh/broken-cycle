@@ -12,8 +12,9 @@ Everything here must be testable without graphics (see `tests/`).
 |---|---|
 | `definitions/` | Resource classes for game data (characters, stat growth, skill trees, enemies, skills, items, equipment and its effects, shops and barter offers, boss rewards, battle setups, encounters, dialogues, cutscenes and their steps, secret combo sequences, dragon forms and their levels, squad attacks, and `GameBalance`, the class of the balance file with every general rule number). |
 | `game_database.gd` | Loads all data in `res://data/` and finds it by id. |
-| `battle/` | The battle rules: `Battle` (turns, skills, items, Defend, combo points, secret combos, transformation, squad bar and squad attack, swapping with the bench), `Combatant`, `TurnTimeline`, `BattleRules` (the formulas: damage, elements, guard, Defend; the numbers come from `GameBalance`), `EnemyAI`. |
+| `battle/` | The battle rules: `Battle` (turns, skills, items, Defend, combo points, secret combos, transformation, squad bar and squad attack, swapping with the bench), `Combatant`, `TurnTimeline`, `BattleRules` (the formulas: damage, elements and the extra resistances of armoured enemies, guard, Defend; the numbers come from `GameBalance`), `EnemyAI`. |
 | `state/game.gd` → `travel_to` | Opens another map with the player at a named entry and a fade; the new place writes the automatic save. |
+| `tutorial/` | `BattleTutorial`: listens to a battle and queues its tutorial tips (`BattleTip`: a line said by a character + the rule) when they are needed; each tip is shown once in the whole playthrough. |
 | `cutscene/` | `CutsceneRunner`: goes through the steps of a cutscene in order, skips the steps whose story flags don't allow them, and does the steps that only change the story (flags, healing, companions joining, gifts). |
 | `dialogue/` | `DialogueRunner`: plays a dialogue line by line and sets its story flag at the end. |
 | `exploration/` | `EncounterSystem`: counts steps and decides when a random encounter starts (and which one). Repellents too. |

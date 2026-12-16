@@ -79,7 +79,7 @@ shape = SubResource("RectangleShape2D_c8yv8")
 [node name="ExitToOutside" type="Area2D" parent="." unique_id=67773043]
 position = Vector2(496, 408)
 script = ExtResource("8_koun8")
-target_location = &"test_field"
+target_location = &"brenna"
 target_entry = &"from_cave"
 required_flag = &"got_shell_fragment"
 closed_cutscene = ExtResource("9_ixfqk")

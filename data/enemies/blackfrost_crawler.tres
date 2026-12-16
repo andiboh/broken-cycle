@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://core/definitions/skill_data.gd" id="2_skill"]
+[ext_resource type="Resource" path="res://data/skills/basic_attack.tres" id="3_attack"]
+[ext_resource type="Script" path="res://core/definitions/stats.gd" id="4_stats"]
+
+[sub_resource type="Resource" id="Resource_stats"]
+script = ExtResource("4_stats")
+max_hp = 26
+attack = 7
+defense = 3
+magic = 3
+resistance = 3
+speed = 8
+
+[resource]
+script = ExtResource("1_enemy")
+id = &"blackfrost_crawler"
+name_key = "ENEMY_BLACKFROST_CRAWLER_NAME"
+stats = SubResource("Resource_stats")
+max_guard = 3
+skills = Array[ExtResource("2_skill")]([ExtResource("3_attack")])
+experience = 6
+scales = 3

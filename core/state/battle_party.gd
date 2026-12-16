@@ -20,6 +20,7 @@ static func prepare(base: BattleSetup, state: GameState, database: GameDatabase)
 	setup.is_scripted_defeat = base.is_scripted_defeat
 	setup.survivor_ids = base.survivor_ids.duplicate()
 	setup.rewards = base.rewards
+	setup.tips = base.tips.duplicate()
 	for member in state.members:
 		var data := database.get_character(member.id)
 		if data == null:
@@ -27,6 +28,8 @@ static func prepare(base: BattleSetup, state: GameState, database: GameDatabase)
 		# Stats for the member's level, equipment and skill tree.
 		var sheet := Progression.current_character(data, member, database)
 		sheet.transformation_fragments = state.transformation_fragments
+		# "???" until the story gives the name (see CharacterData.name_key_for).
+		sheet.name_key = data.name_key_for(state)
 		# Who is not in the active team waits on the bench (Swap command).
 		if state.active_ids.has(member.id):
 			setup.party.append(sheet)

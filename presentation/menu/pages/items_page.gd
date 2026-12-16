@@ -65,7 +65,7 @@ func _build_ally_list() -> void:
 	add_label(self, tr("UI_CHOOSE_ALLY"))
 	for member in state.members:
 		var text := tr("UI_MEMBER_HP") % [
-			UiText.member_name(member.id, database),
+			UiText.member_name(member.id, database, state),
 			Progression.current_hp(member, database),
 			Progression.max_hp(member, database),
 		]
@@ -83,7 +83,7 @@ func _on_item_pressed(item: ItemData) -> void:
 
 
 func _on_ally_pressed(member_id: StringName) -> void:
-	var who := UiText.member_name(member_id, database)
+	var who := UiText.member_name(member_id, database, state)
 	var message := tr("UI_NOT_USABLE_HERE")
 	match ItemUse.check(state, member_id, _chosen, database):
 		ItemUse.Check.OK:

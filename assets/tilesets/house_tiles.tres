@@ -1,0 +1,22 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/time_fantasy/tiles/inside.png" id="1_4hf4i"]
+[ext_resource type="Texture2D" path="res://assets/time_fantasy/tiles/dungeon.png" id="2_ueijt"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8jpgu"]
+texture = ExtResource("1_4hf4i")
+1:1/0 = 0
+27:15/0 = 0
+27:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+27:17/0 = 0
+27:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lile0"]
+texture = ExtResource("2_ueijt")
+1:9/0 = 0
+1:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[resource]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_8jpgu")
+sources/1 = SubResource("TileSetAtlasSource_lile0")

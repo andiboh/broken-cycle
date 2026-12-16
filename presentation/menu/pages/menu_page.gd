@@ -134,7 +134,7 @@ func add_member_tabs(parent: Node = self) -> HBoxContainer:
 	row.add_theme_constant_override("separation", 4)
 	parent.add_child(row)
 	for member in state.members:
-		var tab := add_button(row, UiText.member_name(member.id, database), _select_member.bind(member.id))
+		var tab := add_button(row, UiText.member_name(member.id, database, state), _select_member.bind(member.id))
 		tab.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		tab.custom_minimum_size.x = 64
 		# The member on show looks "pressed".

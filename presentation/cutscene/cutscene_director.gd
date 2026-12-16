@@ -8,6 +8,7 @@
 #   FadeStep      -> darkens the screen, or brings the picture back
 #   FaceStep      -> turns a character to look in a direction
 #   ShowActorStep -> makes a character appear or disappear
+#   EffectStep    -> sparks and a short glow on a character
 #   GoToLocationStep -> darkens the screen; the trip to the other map
 #                    happens when the cutscene ends
 #   BattleStep    -> asks Game to start the battle; the map is left, and the
@@ -85,6 +86,8 @@ func _on_step_started(step: CutsceneStep) -> void:
 		_face(step)
 	elif step is ShowActorStep:
 		_show_actor(step)
+	elif step is EffectStep:
+		_play_effect(step)
 	elif step is GoToLocationStep:
 		_pending_trip = step
 		screen_fade.fade(true, step.fade_seconds)
@@ -176,6 +179,41 @@ func _show_actor(step: ShowActorStep) -> void:
 	else:
 		actor.visible = step.visible
 	_step_done.call_deferred()
+
+
+# Sparks of the step's colour burst out of the character, and the
+# character glows for a moment (its colours are pushed towards the
+# step's colour, then back). CPUParticles2D, like the battle aura: it works
+# the same on every device, Safari on iPhone included.
+func _play_effect(step: EffectStep) -> void:
+	var actor := _actor_or_skip(step.actor_id)
+	if actor == null:
+		return
+	var sparks := CPUParticles2D.new()
+	sparks.texture = AssetRegistry.get_asset(&"fx_spark") as Texture2D
+	sparks.one_shot = true
+	sparks.explosiveness = 0.8
+	sparks.amount = maxi(step.sparks, 1)
+	sparks.lifetime = maxf(step.seconds, 0.2)
+	sparks.position = Vector2(0, -10)
+	sparks.direction = Vector2.UP
+	sparks.spread = 180.0
+	sparks.gravity = Vector2(0, -20)
+	sparks.initial_velocity_min = 10.0
+	sparks.initial_velocity_max = 30.0
+	sparks.color = step.color
+	actor.add_child(sparks)
+	sparks.emitting = true
+	sparks.finished.connect(sparks.queue_free)
+
+	var normal := actor.modulate
+	var tween := create_tween()
+	tween.tween_property(actor, "modulate", normal.lerp(step.color * 1.6, 0.6), step.seconds * 0.3)
+	tween.tween_property(actor, "modulate", normal, step.seconds * 0.7)
+	if step.run_in_parallel:
+		_step_done.call_deferred()
+	else:
+		tween.finished.connect(_step_done)
 
 
 # Finds the actor; if it's missing, warns, skips the step and returns null.

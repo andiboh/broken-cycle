@@ -441,10 +441,14 @@ func _resolve_targets(skill: SkillData, target: Combatant) -> Array[Combatant]:
 func _hit(user: Combatant, skill: SkillData, target: Combatant, is_finisher: bool = false,
 		helpers: Array[Combatant] = []) -> int:
 	# Elements first: the "Weak!" popup appears with the damage number.
-	var result := BattleRules.matchup(skill.element, target.element)
+	var result := BattleRules.matchup_against(skill.element, target)
 	if skill.element != Element.Type.NONE:
 		if bestiary != null and user.team == Combatant.Team.PARTY and target.team == Combatant.Team.ENEMY:
 			bestiary.record(target.data_id, skill.element, result)
+		element_matchup.emit(target, skill.element, result)
+	elif result == BattleRules.Matchup.RESISTANT:
+		# A plain hit with no element on an armoured enemy: the player must
+		# see the "Resists" popup too, or the low damage looks like a bug.
 		element_matchup.emit(target, skill.element, result)
 
 	var charge := 0

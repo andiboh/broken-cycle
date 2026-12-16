@@ -8,7 +8,7 @@ SKILL_BASIC_ATTACK_DESC,A plain strike with your weapon.,Un semplice colpo con l
 UI_NEXT_TURNS,Next:,Prossimi:
 UI_CHOOSE_TARGET,Choose a target:,Scegli un bersaglio:
 UI_BACK,Back,Indietro
-UI_STAGGERED,STAGGERED,STAGGERED
+UI_STAGGERED,BREACH!,VARCO!
 UI_VICTORY,Victory!,Vittoria!
 UI_DEFEAT,Defeat...,Sconfitta...
 UI_SCRIPTED_END,The story goes on...,La storia continua...
@@ -16,7 +16,7 @@ UI_RESTART,Restart,Ricomincia
 LOG_TURN_OF,%s's turn.,Turno di %s.
 LOG_SKILL_USED,%s uses %s.,%s usa %s.
 LOG_DAMAGE,%s takes %d damage.,%s subisce %d danni.
-LOG_STAGGERED,%s is STAGGERED!,%s è STAGGERED!
+LOG_STAGGERED,A BREACH opens in %s!,Si apre un VARCO in %s!
 LOG_RECOVERED,%s recovers its guard.,%s recupera la guardia.
 LOG_DEFEATED,%s falls.,%s cade.
 UI_CONTINUE,Continue,Continua
@@ -55,7 +55,7 @@ TREE_LIN_ATTACK_UP_DESC,Attack grows by 5%.,L'attacco aumenta del 5%.
 TREE_LIN_AIR_SLASH_NAME,Air Slash,Fendente d'aria
 TREE_LIN_AIR_SLASH_DESC,Learn Air Slash.,Impara Fendente d'aria.
 TREE_LIN_STAGGER_CHARGE_NAME,Open Wounds,Varchi aperti
-TREE_LIN_STAGGER_CHARGE_DESC,Hitting a STAGGERED enemy charges the transformation more.,Colpire un nemico STAGGERED carica di più la trasformazione.
+TREE_LIN_STAGGER_CHARGE_DESC,Hitting an enemy through its BREACH charges the transformation more.,Colpire un nemico con il VARCO aperto carica di più la trasformazione.
 TREE_LIN_SPEED_UP_NAME,Speed +2,Velocità +2
 TREE_LIN_SPEED_UP_DESC,Speed grows by 2.,La velocità aumenta di 2.
 TREE_LIN_CYCLONE_NAME,Cyclone,Ciclone
@@ -235,3 +235,111 @@ DLG_CAVE_FRAGMENT_1,"Among the pieces, one shines with a faint light. It is warm
 DLG_CAVE_FRAGMENT_2,Obtained: Shell Fragment.,Hai ottenuto: Frammento di guscio.
 DLG_CAVE_FRAGMENT_3,Better keep it with me.,Meglio tenerlo con me.
 DLG_CAVE_EXIT_BLOCKED_1,"Something glints back there, by the shell...","Qualcosa luccica, laggiù, vicino al guscio..."
+DLG_BRENNA_ARRIVAL_CALL_1,Hey! You there! What are you doing out here at this hour?,"Ehi! Tu, laggiù! Che ci fai qui fuori a quest'ora?"
+DLG_BRENNA_ARRIVAL_CALL_2,"Haven't you heard? The sign fell here, in Brenna! On two of our own!","Non hai sentito? Il segno è caduto qui, a Brenna! Su due dei nostri!"
+DLG_BRENNA_ARRIVAL_CALL_3,"There's a feast in the square. Hurry, or you'll miss the toast!","In piazza si festeggia. Sbrigati, o ti perdi il brindisi!"
+DLG_BRENNA_ARRIVAL_ALONE_1,The sign...?,Il segno...?
+DLG_BRENNA_MEET_BROTHERS_TEASE_1,"Stop staring at your hand, Bram. It's not going anywhere.","Smettila di fissarti la mano, Bram. Non se ne va."
+DLG_BRENNA_MEET_BROTHERS_TEASE_2,I know.,Lo so.
+DLG_BRENNA_MEET_BROTHERS_TEASE_3,Then smile. We're heroes now. More or less.,"E allora sorridi. Siamo eroi, adesso. Più o meno."
+DLG_BRENNA_MEET_BROTHERS_GLOW_1,...What's happening? The sign... it's glowing again.,...Che succede? Il segno... brilla di nuovo.
+DLG_BRENNA_MEET_BROTHERS_GLOW_2,It started when he came closer.,Quando si è avvicinato lui.
+DLG_BRENNA_MEET_BROTHERS_GLOW_3,And who might you be?,E tu chi saresti?
+DLG_BRENNA_MEET_BROTHERS_GLOW_4,I... don't know.,Io... non lo so.
+DLG_BRENNA_MEET_BROTHERS_GLOW_5,"An honest answer, at least.","Risposta onesta, almeno."
+DLG_BRENNA_MEET_BROTHERS_GLOW_6,You don't have the sign.,Non hai il segno.
+DLG_BRENNA_MEET_BROTHERS_GLOW_7,No. I don't think so.,No. Credo di no.
+DLG_BRENNA_MEET_BROTHERS_GLOW_8,And yet ours answered you.,Eppure il nostro ti ha risposto.
+DLG_BRENNA_MEET_BROTHERS_GLOW_9,"Come to the square, stranger. Tonight nobody stays alone.","Vieni in piazza, straniero. Stanotte nessuno resta da solo."
+DLG_BRENNA_MEET_BROTHERS_GLOW_10,Translation: there's food. See you in the square!,Tradotto: c'è da mangiare. Ci vediamo in piazza!
+DLG_BRENNA_SQUARE_NOT_YET_CHIEF_1,"Hey, lad! The feast starts when the guests of honour arrive.","Ehi, ragazzo! La festa comincia quando arrivano i festeggiati."
+DLG_BRENNA_SQUARE_NOT_YET_CHIEF_2,"Bram and Lin, the two brothers. They must still be at home: the red roof, up north.","Bram e Lin, i due fratelli. Saranno ancora a casa loro: il tetto rosso, a nord."
+DLG_BRENNA_FEAST_SPEECH_1,People of Brenna! A little quiet... thank you.,Gente di Brenna! Un po' di silenzio... grazie.
+DLG_BRENNA_FEAST_SPEECH_2,"Tonight, like every village in the world, we gathered here to watch the sunset. And to wait.","Stasera, come in ogni villaggio del mondo, eravamo qui a guardare il tramonto. Ad aspettare."
+DLG_BRENNA_FEAST_SPEECH_3,The sign could have fallen anywhere. It fell here. On two brothers. That has never happened before.,Il segno poteva cadere ovunque. È caduto qui. Su due fratelli. Non si era mai visto.
+DLG_BRENNA_FEAST_SPEECH_4,"I'm a blacksmith, I can't make speeches. So... to Bram and Lin!","Io faccio il fabbro, i discorsi non li so fare. Quindi... a Bram e a Lin!"
+DLG_BRENNA_FEAST_SPEECH_5,To Bram and Lin!,A Bram e a Lin!
+DLG_BRENNA_FEAST_SMILE_1,"Smile, brother. Everyone's looking at us.","Sorridi, fratello. Ci guardano tutti."
+DLG_BRENNA_FEAST_SMILE_2,I am smiling.,Sto sorridendo.
+DLG_BRENNA_FEAST_SMILE_3,That's your smile? We're in great shape.,Quello è il tuo sorriso? Siamo messi bene.
+DLG_BRENNA_FEAST_PANIC_1,What is that thing?!,Cos'è quella roba?!
+DLG_BRENNA_FEAST_PANIC_2,Blackfrost... Go! Everyone out of the square!,Blackfrost... Via! Tutti via dalla piazza!
+DLG_BRENNA_FEAST_STAND_1,Lin. Behind me.,Lin. Dietro di me.
+DLG_BRENNA_FEAST_STAND_2,Not a chance. I've got the sign too.,Neanche per sogno. Il segno ce l'ho anch'io.
+DLG_BRENNA_FEAST_EASY_1,See? Nothing to it.,Visto? Niente di che.
+DLG_BRENNA_FEAST_EASY_2,Don't lower your guard.,Non abbassare la guardia.
+DLG_BRENNA_FEAST_ANOTHER_1,...There's another one. A bigger one.,...Ce n'è un altro. Più grosso.
+DLG_BRENNA_FEAST_HIT_1,Ngh...!,Ngh...!
+DLG_BRENNA_FEAST_HIT_2,Bram!,Bram!
+DLG_BRENNA_FEAST_ENOUGH_1,...Enough.,...Basta.
+DLG_BRENNA_FEAST_ENOUGH_2,And where did he come from?,E questo da dove salta fuori?
+DLG_BRENNA_FEAST_ENOUGH_3,His hand... it's glowing. But there's no sign.,La sua mano... brilla. Ma non c'è nessun segno.
+DLG_BRENNA_FEAST_ENOUGH_4,I don't know what this is. But I know what to do.,Non so cos'è. Ma so cosa fare.
+DLG_BRENNA_FEAST_AFTER_1,Is it over...? It's over.,È finita...? È finita.
+DLG_BRENNA_FEAST_AFTER_2,What was that light?,Che cos'era quella luce?
+DLG_BRENNA_FEAST_AFTER_3,I don't know.,Non lo so.
+DLG_BRENNA_FEAST_AFTER_4,"Lad... whoever you are, Brenna owes you the lives of its chosen. Take this: it's all I have on me.","Ragazzo... chiunque tu sia, Brenna ti deve la vita dei suoi eletti. Prendi: è tutto quello che ho in tasca."
+DLG_BRENNA_FEAST_SCALES_1,You received 30 Scales.,Hai ricevuto 30 Scaglie.
+DLG_BRENNA_FEAST_INVITE_1,Tonight you sleep at our place. You don't leave out in the cold someone who saved your skin.,Stanotte dormi da noi. Non si lascia fuori chi ti ha salvato la pelle.
+DLG_BRENNA_FEAST_INVITE_2,He means: thank you. It takes him a while to say it.,Lui intende: grazie. Ci mette un po' a dirlo.
+DLG_BRENNA_NIGHT_NAME_WHO_1,So. You popped out of nowhere and tore that thing apart with a light nobody can name...,Allora. Sei sbucato dal nulla e hai fatto a pezzi quella cosa con una luce che nessuno sa nominare...
+DLG_BRENNA_NIGHT_NAME_WHO_2,...and now you're sitting in our kitchen. Who are you?,...e adesso sei seduto nella nostra cucina. Chi sei?
+DLG_BRENNA_NIGHT_NAME_WHO_3,"I woke up in a cave near here. Tonight, at sunset.","Mi sono svegliato in una grotta, qui vicino. Stasera, al tramonto."
+DLG_BRENNA_NIGHT_NAME_WHO_4,At sunset.,Al tramonto.
+DLG_BRENNA_NIGHT_NAME_WHO_5,Right when the sign fell. Some coincidence.,Proprio quando è caduto il segno. Bella coincidenza.
+DLG_BRENNA_NIGHT_NAME_WHO_6,Before the cave there's nothing. I don't even remember my name.,Prima della grotta non c'è niente. Non ricordo nemmeno il mio nome.
+DLG_BRENNA_NIGHT_NAME_WHO_7,...,...
+DLG_BRENNA_NIGHT_NAME_WHO_8,"In the records of the cycles, when someone's name is lost, they write ""Nemo"". In the old tongue it means ""no one"".","Nei registri dei cicli, quando il nome di qualcuno è andato perduto, scrivono «Nemo». Nella lingua antica vuol dire «nessuno»."
+DLG_BRENNA_NIGHT_NAME_WHO_9,Brother. You just called him a nobody.,Fratello. Gli hai appena dato del nessuno.
+DLG_BRENNA_NIGHT_NAME_WHO_10,I gave him a name. Until he finds his own.,Gli ho dato un nome. Finché non trova il suo.
+DLG_BRENNA_NIGHT_NAME_DAWN_1,Nemo... All right. For now.,Nemo... Va bene. Per ora.
+DLG_BRENNA_NIGHT_NAME_DAWN_2,"Tomorrow at dawn we leave. The sign says to find the shrine, and I'm not waiting here for the next monster.","Domani all'alba partiamo. Il segno dice di cercare il santuario, e io non resto qui ad aspettare il prossimo mostro."
+DLG_BRENNA_NIGHT_NAME_DAWN_3,"We leave, yes. You and me.","Partiamo, sì. Io e te."
+DLG_BRENNA_NIGHT_NAME_DAWN_4,And him. His sign-that-isn't-there made ours glow. Don't you want to know why?,E lui. Il suo segno-che-non-c'è ha fatto brillare i nostri. Non vuoi sapere perché?
+DLG_BRENNA_NIGHT_NAME_DAWN_5,Nemo. Will you come with us?,Nemo. Vieni con noi?
+DLG_BRENNA_NIGHT_NAME_DAWN_6,...Yes. I'll come.,...Sì. Vengo.
+DLG_BRENNA_NIGHT_NAME_DAWN_7,Then sleep. Tomorrow we walk.,Allora dormi. Domani si cammina.
+DLG_BRENNA_NIGHT_NAME_MORNING_1,The next morning...,Il mattino dopo...
+DLG_BRENNA_NIGHT_NAME_OUTSIDE_1,Bram and Lin are waiting outside. Time to go.,Bram e Lin aspettano fuori. È ora di partire.
+DLG_BRENNA_EAST_CLOSED_STAY_1,Not now. First I want to understand what's happening here.,Non adesso. Prima voglio capire cosa succede qui.
+DLG_BRENNA_DOOR_CLOSED_LOCKED_1,It's closed.,È chiusa.
+DLG_BRENNA_POTION_1_FOUND_1,Found behind the house: Potion.,Trovata dietro la casa: Pozione.
+DLG_BRENNA_POTION_2_FOUND_1,Found among the bushes: Potion.,Trovata tra i cespugli: Pozione.
+DLG_BRENNA_HERALD_NIGHT_1,"The sign shows up on the hand. A light, at sunset. Beautiful enough to scare you.","Il segno compare sulla mano. Una luce, al tramonto. Bella da far paura."
+DLG_BRENNA_HERALD_MORNING_1,"Safe travels! And come back, all right?","Buon viaggio! E tornate, eh."
+DLG_BRENNA_FARMER_NIGHT_1,"Every cycle, the same night, everybody in the square watching the sky.","Ogni ciclo, la stessa notte, tutti in piazza a guardare il cielo."
+DLG_BRENNA_FARMER_NIGHT_2,Usually nothing happens and we drink anyway. This time it happened here.,Di solito non succede niente e si beve lo stesso. Stavolta è successo qui.
+DLG_BRENNA_FARMER_MORNING_1,You're really leaving? Brenna will feel empty without those two.,Partite davvero? Brenna sarà più vuota senza quei due.
+DLG_BRENNA_OLD_WOMAN_NIGHT_1,They say magic is drying up. My oven takes twice as long to light.,Dicono che la magia si stia seccando. Il mio forno ci mette il doppio ad accendersi.
+DLG_BRENNA_OLD_WOMAN_NIGHT_2,"Blackfrost, they call it. Black frost. Let's hope the boys can stop it.","Blackfrost, lo chiamano. Gelo nero. Speriamo che i ragazzi lo fermino."
+DLG_BRENNA_OLD_WOMAN_MORNING_1,Take care of yourselves. And of each other.,Abbiate cura di voi. E l'uno dell'altro.
+DLG_BRENNA_CHILD_NIGHT_1,"And you, stranger? No sign? Too bad.","E tu, straniero? Niente segno? Peccato."
+DLG_BRENNA_CHILD_NIGHT_2,When I grow up I'll have one for sure. A blue one.,Io quando sarò grande ce l'avrò di sicuro. Blu.
+DLG_BRENNA_CHILD_MORNING_1,One day I'm coming with you!,Un giorno vengo con voi!
+DLG_BRENNA_CHIEF_MORNING_1,Go. Brenna will be waiting for you.,Andate. Brenna vi aspetterà.
+DLG_BRENNA_CHIEF_NIGHT_1,The feast starts when the guests of honour arrive.,La festa comincia quando arrivano i festeggiati.
+TIP_B1_COMMANDS_LINE,"First fight as chosen ones. Try not to trip, big brother.","Primo combattimento da eletti. Cerca di non inciampare, fratellone."
+TIP_B1_COMMANDS_RULE,"Pick a command, then a target (you can also tap it). Attack: a plain hit that gives 1 combo point (CP).","Scegli un comando, poi il bersaglio (puoi anche toccarlo). Attacco: un colpo semplice che dà 1 punto combo (PC)."
+TIP_B1_DEFEND_LINE,"Lin, if they come at you, cover yourself. Don't play the hero.","Lin, se ti vengono addosso, copriti. Non fare l'eroe."
+TIP_B1_DEFEND_RULE,"Defend: no attack this turn, but until your next turn you take half damage and recover 10% of your HP.","Difendi: niente attacco in questo turno, ma fino al prossimo subisci metà dei danni e recuperi il 10% dei PV."
+TIP_B2_TIMELINE_LINE,That thing is slow. Look up: you can see who moves next.,Quel coso è lento. Guarda in alto: si vede chi tocca dopo.
+TIP_B2_TIMELINE_RULE,The row at the top shows the next turns. Whoever is faster acts more often.,La fila in alto mostra i prossimi turni. Chi è più veloce agisce più spesso.
+TIP_B2_PRIMORDIAL_LINE,This light... I can use it.,Questa luce... posso usarla.
+TIP_B2_PRIMORDIAL_RULE,Techniques cost combo points: every Attack gives 1. The Primordial Spark is resisted by no one.,Le Tecniche costano punti combo: ogni Attacco ne dà 1. La Scintilla primordiale non è respinta da nessuno.
+TIP_B2_RESISTED_LINE,No use: it's like hitting rock.,Niente da fare: è come colpire la roccia.
+TIP_B2_RESISTED_RULE,"RESISTS: this enemy shrugs off some attacks. Half damage, and its guard barely drops.","RESISTE: questo nemico respinge certi colpi. Danni dimezzati, e la sua guardia quasi non scende."
+TIP_B2_BREACH_LINE,"It's reeling! Now, all together!","Barcolla! Adesso, tutti addosso!"
+TIP_B2_BREACH_RULE,BREACH! The guard is broken: the enemy loses its next turn and takes more damage.,VARCO! La guardia è rotta: il nemico salta il prossimo turno e subisce più danni.
+ENEMY_BLACKFROST_CRAWLER_NAME,Blackfrost Crawler,Strisciante del Blackfrost
+ENEMY_BLACKFROST_BRUTE_NAME,Blackfrost Brute,Bruto del Blackfrost
+SKILL_NEMO_PRIMORDIAL_SPARK_NAME,Primordial Spark,Scintilla primordiale
+SKILL_NEMO_PRIMORDIAL_SPARK_DESC,A light nobody can name. No enemy resists it. (Placeholder),Una luce che nessuno sa nominare. Nessun nemico la respinge. (Segnaposto)
+CHAR_BRENNA_CHIEF,Village chief,Capo villaggio
+CHAR_VILLAGER,Villager,Abitante
+CHAR_CHILD,Child,Bambino
+CHAR_OLD_WOMAN,Old woman,Anziana
+CHAR_HERALD,Lad,Ragazzo
+LOCATION_BRENNA,Brenna,Brenna
+LOCATION_BRENNA_BROTHERS_HOUSE,Bram and Lin's house,Casa di Bram e Lin
+UI_OK,OK,OK
+UI_TIP_SPEECH,"%s: ""%s""",%s: «%s»

@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="CutsceneData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/cutscene_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://core/definitions/cutscene_step.gd" id="2_step"]
+[ext_resource type="Script" path="res://core/definitions/dialogue_step.gd" id="e0"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_brenna_meet_brothers_tease.tres" id="e1"]
+[ext_resource type="Script" path="res://core/definitions/effect_step.gd" id="e2"]
+[ext_resource type="Script" path="res://core/definitions/face_step.gd" id="e3"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_brenna_meet_brothers_glow.tres" id="e4"]
+[ext_resource type="Script" path="res://core/definitions/move_step.gd" id="e5"]
+[ext_resource type="Script" path="res://core/definitions/show_actor_step.gd" id="e6"]
+
+[sub_resource type="Resource" id="Resource_s0"]
+script = ExtResource("e0")
+dialogue = ExtResource("e1")
+
+[sub_resource type="Resource" id="Resource_s1"]
+script = ExtResource("e2")
+actor_id = &"bram_home"
+color = Color(0.85, 0.62, 0.25, 1)
+seconds = 1.2
+sparks = 20
+run_in_parallel = true
+
+[sub_resource type="Resource" id="Resource_s2"]
+script = ExtResource("e2")
+actor_id = &"lin_home"
+color = Color(0.55, 0.95, 0.6, 1)
+seconds = 1.2
+sparks = 20
+run_in_parallel = true
+
+[sub_resource type="Resource" id="Resource_s3"]
+script = ExtResource("e2")
+actor_id = &"nemo"
+color = Color(1, 0.92, 0.7, 1)
+seconds = 0.6
+sparks = 6
+
+[sub_resource type="Resource" id="Resource_s4"]
+script = ExtResource("e3")
+actor_id = &"lin_home"
+direction = 1
+
+[sub_resource type="Resource" id="Resource_s5"]
+script = ExtResource("e3")
+actor_id = &"bram_home"
+direction = 1
+
+[sub_resource type="Resource" id="Resource_s6"]
+script = ExtResource("e0")
+dialogue = ExtResource("e4")
+
+[sub_resource type="Resource" id="Resource_s7"]
+script = ExtResource("e5")
+actor_id = &"lin_home"
+offset = Vector2(96, 0)
+speed = 90.0
+run_in_parallel = true
+
+[sub_resource type="Resource" id="Resource_s8"]
+script = ExtResource("e5")
+actor_id = &"bram_home"
+offset = Vector2(96, 0)
+speed = 70.0
+
+[sub_resource type="Resource" id="Resource_s9"]
+script = ExtResource("e6")
+actor_id = &"lin_home"
+visible = false
+
+[sub_resource type="Resource" id="Resource_s10"]
+script = ExtResource("e6")
+actor_id = &"bram_home"
+visible = false
+
+[resource]
+script = ExtResource("1_data")
+blocked_by_flag = &"met_brothers"
+flag_on_finish = &"met_brothers"
+id = &"brenna_meet_brothers"
+steps = Array[ExtResource("2_step")]([SubResource("Resource_s0"), SubResource("Resource_s1"), SubResource("Resource_s2"), SubResource("Resource_s3"), SubResource("Resource_s4"), SubResource("Resource_s5"), SubResource("Resource_s6"), SubResource("Resource_s7"), SubResource("Resource_s8"), SubResource("Resource_s9"), SubResource("Resource_s10")])

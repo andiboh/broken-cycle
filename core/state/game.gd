@@ -17,6 +17,9 @@ const LOCATION_SCENES: Dictionary[StringName, String] = {
 	&"test_clearing": "res://presentation/exploration/test_clearing.tscn",
 	# Chapter I. The game starts in the cave where Nemo wakes up.
 	&"nameless_cave": "res://presentation/exploration/maps/nameless_cave.tscn",
+	# Brenna, the village of Bram and Lin, and their house.
+	&"brenna": "res://presentation/exploration/maps/brenna.tscn",
+	&"brenna_brothers_house": "res://presentation/exploration/maps/brenna_brothers_house.tscn",
 }
 const TITLE_SCENE := "res://presentation/title/title_screen.tscn"
 
@@ -138,7 +141,11 @@ func start_battle(battle: BattleSetup, cutscene: CutsceneData = null, step: int 
 	pending_battle = battle
 	paused_cutscene = cutscene
 	paused_cutscene_step = step
-	get_tree().change_scene_to_file.call_deferred(BATTLE_SCENE)
+	# Tests switch scene changes off: the battle that WOULD open is kept in
+	# pending_battle and requested_scene, and the test plays it by itself.
+	requested_scene = BATTLE_SCENE
+	if scene_changes_enabled:
+		get_tree().change_scene_to_file.call_deferred(BATTLE_SCENE)
 
 
 # Retry on Game Over only for story battles (started by a cutscene, which

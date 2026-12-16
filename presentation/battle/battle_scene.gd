@@ -28,6 +28,8 @@ const COMMAND_BUTTON_SIZE := Vector2(72, 32)
 @export var test_full_bars: bool = false
 
 var battle: Battle
+# The tutorial tips of this battle (null = this battle teaches nothing).
+var tutorial: BattleTutorial
 
 var _views: Dictionary[Combatant, BattlerView] = {}
 var _names: Dictionary[Combatant, String] = {}
@@ -51,6 +53,12 @@ var _can_go_back: bool = false
 @onready var _squad_label: Label = %SquadLabel
 @onready var _squad_bar: ProgressBar = %SquadBar
 @onready var _flash: ColorRect = %Flash
+
+# The tutorial box, built in code the first time a tip is shown.
+var _tip_panel: PanelContainer
+var _tip_line: Label
+var _tip_rule: Label
+var _tip_button: Button
 
 
 func _ready() -> void:
@@ -81,6 +89,14 @@ func start_battle() -> void:
 	_names.clear()
 
 	battle = Battle.new(setup)
+	# The tutorial listens FIRST: when a party turn starts, its tips are
+	# already queued by the time this scene decides what to show.
+	tutorial = null
+	if not setup.tips.is_empty():
+		tutorial = BattleTutorial.new(setup.tips, Game.state)
+		tutorial.watch(battle)
+	if _tip_panel != null:
+		_tip_panel.hide()
 	battle.turn_started.connect(_on_turn_started)
 	battle.timeline_changed.connect(_on_timeline_changed)
 	battle.skill_used.connect(_on_skill_used)
@@ -203,7 +219,11 @@ func _on_turn_started(actor: Combatant) -> void:
 		_views[combatant].set_active(combatant == actor)
 	_write_log(tr("LOG_TURN_OF") % _names[actor])
 	if battle.is_party_turn():
-		_show_skill_buttons(actor)
+		# Tutorial tips first: the commands appear when the player closes them.
+		if tutorial != null and tutorial.has_pending():
+			_show_next_tip()
+		else:
+			_show_skill_buttons(actor)
 	else:
 		_clear_commands()
 		_enemy_turn_timer.start(enemy_turn_delay)
@@ -378,7 +398,7 @@ func _show_experience(report: Array[Dictionary]) -> void:
 	var lines: Array[String] = [_result_label.text]
 	for entry in report:
 		var data := Game.database.get_character(entry.id)
-		var member_name := tr(data.name_key) if data != null else String(entry.id)
+		var member_name := tr(data.name_key_for(Game.state)) if data != null else String(entry.id)
 		if entry.levels_gained > 0:
 			lines.append(tr("UI_LEVEL_UP") % [member_name, entry.experience, entry.level])
 		else:
@@ -401,6 +421,76 @@ func _show_loot(loot: Dictionary) -> void:
 
 func _is_from_game() -> bool:
 	return Game.pending_battle != null
+
+
+# --- Tutorial ------------------------------------------------------------
+# The battle waits: no commands are on screen while a tip is open, and the
+# enemies only act on their own turns, so nothing moves until OK.
+
+func _show_next_tip() -> void:
+	var tip := tutorial.take_next()
+	if tip == null:
+		_tip_panel.hide()
+		_show_skill_buttons(battle.current_actor())
+		return
+	if _tip_panel == null:
+		_build_tip_panel()
+	_clear_commands()
+	_tip_line.visible = tip.line_key != ""
+	if tip.speaker_key != "":
+		_tip_line.text = tr("UI_TIP_SPEECH") % [tr(tip.speaker_key), tr(tip.line_key)]
+	else:
+		_tip_line.text = tr(tip.line_key)
+	_tip_rule.text = tr(tip.rule_key)
+	_tip_panel.show()
+	_tip_button.grab_focus()
+
+
+# Public so tests can "press" OK.
+func close_tip() -> void:
+	if _tip_panel != null and _tip_panel.visible:
+		_show_next_tip()
+
+
+func is_tip_open() -> bool:
+	return _tip_panel != null and _tip_panel.visible
+
+
+# A box in the middle of the screen: the character's line, the rule in gold
+# under it, and OK. Wide enough for two lines of Italian, never wider than
+# the 640 px screen.
+func _build_tip_panel() -> void:
+	_tip_panel = PanelContainer.new()
+	# Dark blue with a gold frame, like the menus.
+	var frame := StyleBoxFlat.new()
+	frame.bg_color = Color(0.08, 0.08, 0.16, 0.96)
+	frame.border_color = Color(1, 0.85, 0.45)
+	frame.set_border_width_all(2)
+	frame.set_corner_radius_all(4)
+	frame.set_content_margin_all(10)
+	_tip_panel.add_theme_stylebox_override(&"panel", frame)
+	_tip_panel.custom_minimum_size = Vector2(400, 0)
+	_tip_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_tip_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_tip_panel.grow_vertical = Control.GROW_DIRECTION_BOTH
+	var box := VBoxContainer.new()
+	_tip_panel.add_child(box)
+	_tip_line = Label.new()
+	_tip_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_tip_line.custom_minimum_size = Vector2(400, 0)
+	box.add_child(_tip_line)
+	_tip_rule = Label.new()
+	_tip_rule.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_tip_rule.custom_minimum_size = Vector2(400, 0)
+	_tip_rule.add_theme_color_override(&"font_color", Color(1, 0.85, 0.45))
+	box.add_child(_tip_rule)
+	_tip_button = Button.new()
+	_tip_button.text = tr("UI_OK")
+	_tip_button.custom_minimum_size = COMMAND_BUTTON_SIZE
+	_tip_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_tip_button.pressed.connect(close_tip)
+	box.add_child(_tip_button)
+	add_child(_tip_panel)
 
 
 # --- Helpers -------------------------------------------------------------

@@ -22,6 +22,8 @@ var skills: Array[SkillData] = []
 var hp: int
 # Party members have no guard bar: max_guard stays 0.
 var max_guard: int = 0
+# Extra resisted elements (enemies only, see EnemyData.resisted_elements).
+var resisted_elements: Array[Element.Type] = []
 var guard: int = 0
 var is_staggered: bool = false
 # Story protection: in a scripted defeat, survivors and enemies never drop below 1 HP.
@@ -102,6 +104,7 @@ static func from_enemy(data: EnemyData, instance_id: StringName) -> Combatant:
 		data.element, data.stats, data.skills)
 	c.max_guard = data.max_guard
 	c.guard = data.max_guard
+	c.resisted_elements = data.resisted_elements.duplicate()
 	return c
 
 
