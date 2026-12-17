@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://core/definitions/skill_data.gd" id="2_skill"]
+[ext_resource type="Resource" path="res://data/skills/basic_attack.tres" id="3_attack"]
+[ext_resource type="Script" path="res://core/definitions/stats.gd" id="4_stats"]
+
+[sub_resource type="Resource" id="Resource_stats"]
+script = ExtResource("4_stats")
+max_hp = 34
+attack = 9
+defense = 5
+magic = 2
+resistance = 3
+speed = 7
+
+[resource]
+script = ExtResource("1_enemy")
+id = &"blighted_boar"
+name_key = "ENEMY_BLIGHTED_BOAR_NAME"
+element = 6
+stats = SubResource("Resource_stats")
+max_guard = 3
+skills = Array[ExtResource("2_skill")]([ExtResource("3_attack")])
+experience = 8
+scales = 4

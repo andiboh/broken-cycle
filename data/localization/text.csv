@@ -351,3 +351,8 @@ TIP_B1_TECHNIQUE_LINE,"Watch this, big brother. I've been saving it.","Guarda qu
 TIP_B1_TECHNIQUE_RULE,"Techniques: special moves that spend combo points (CP). Double Strike costs 1 CP and wears down the guard more.","Tecniche: colpi speciali che spendono punti combo (PC). Colpo doppio costa 1 PC e consuma più guardia."
 TIP_B1_SHIELD_LINE,"Both of you, behind me. Nobody gets past the stone.","Tutti e due dietro di me. Nessuno passa la pietra."
 TIP_B1_SHIELD_RULE,"Stone Shield: Bram spends his turn to cover the whole party. Everyone takes less damage until his next turn.","Scudo di pietra: Bram usa il turno per coprire tutto il gruppo. Tutti subiscono meno danni fino al suo prossimo turno."
+ENEMY_BLIGHTED_BOAR_NAME,Blighted Boar,Cinghiale corrotto
+ENEMY_CRACKLING_BEETLE_NAME,Crackling Beetle,Scarabeo crepitante
+ENEMY_SHARDWING_CROW_NAME,Shardwing Crow,Corvo scheggiato
+ENEMY_OLD_TUSK_NAME,Old Tusk,Vecchia Zanna
+ENEMY_BLACKFROST_HOUND_NAME,Blackfrost Hound,Segugio del Blackfrost

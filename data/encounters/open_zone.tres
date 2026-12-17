@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="EncounterTable" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/encounter_table.gd" id="table"]
+[ext_resource type="Script" path="res://core/definitions/encounter_entry.gd" id="entry"]
+[ext_resource type="Resource" path="res://data/battles/open_zone/boar.tres" id="b0"]
+[ext_resource type="Resource" path="res://data/battles/open_zone/boar_pair.tres" id="b1"]
+[ext_resource type="Resource" path="res://data/battles/open_zone/beetle_pair.tres" id="b2"]
+[ext_resource type="Resource" path="res://data/battles/open_zone/crow_pair.tres" id="b3"]
+[ext_resource type="Resource" path="res://data/battles/open_zone/boar_and_crow.tres" id="b4"]
+[ext_resource type="Resource" path="res://data/battles/open_zone/beetle_and_crow.tres" id="b5"]
+[ext_resource type="Resource" path="res://data/battles/open_zone/mixed_trio.tres" id="b6"]
+[ext_resource type="Resource" path="res://data/battles/open_zone/old_tusk.tres" id="b7"]
+[ext_resource type="Resource" path="res://data/battles/open_zone/blackfrost_hound.tres" id="b8"]
+
+[sub_resource type="Resource" id="Entry_0"]
+script = ExtResource("entry")
+battle = ExtResource("b0")
+weight = 12
+
+[sub_resource type="Resource" id="Entry_1"]
+script = ExtResource("entry")
+battle = ExtResource("b1")
+weight = 14
+
+[sub_resource type="Resource" id="Entry_2"]
+script = ExtResource("entry")
+battle = ExtResource("b2")
+weight = 14
+
+[sub_resource type="Resource" id="Entry_3"]
+script = ExtResource("entry")
+battle = ExtResource("b3")
+weight = 14
+
+[sub_resource type="Resource" id="Entry_4"]
+script = ExtResource("entry")
+battle = ExtResource("b4")
+weight = 16
+
+[sub_resource type="Resource" id="Entry_5"]
+script = ExtResource("entry")
+battle = ExtResource("b5")
+weight = 16
+
+[sub_resource type="Resource" id="Entry_6"]
+script = ExtResource("entry")
+battle = ExtResource("b6")
+weight = 8
+
+[sub_resource type="Resource" id="Entry_7"]
+script = ExtResource("entry")
+battle = ExtResource("b7")
+weight = 4
+
+[sub_resource type="Resource" id="Entry_8"]
+script = ExtResource("entry")
+battle = ExtResource("b8")
+weight = 2
+
+[resource]
+script = ExtResource("table")
+entries = Array[ExtResource("entry")]([SubResource("Entry_0"), SubResource("Entry_1"), SubResource("Entry_2"), SubResource("Entry_3"), SubResource("Entry_4"), SubResource("Entry_5"), SubResource("Entry_6"), SubResource("Entry_7"), SubResource("Entry_8")])
+min_steps = 60
+max_steps = 100

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BattleSetup" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/battle_setup.gd" id="setup"]
+[ext_resource type="Script" path="res://core/definitions/enemy_data.gd" id="enemy_script"]
+[ext_resource type="Resource" path="res://data/enemies/blighted_boar.tres" id="e0"]
+
+[resource]
+script = ExtResource("setup")
+enemies = Array[ExtResource("enemy_script")]([ExtResource("e0"), ExtResource("e0")])
