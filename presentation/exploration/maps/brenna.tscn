@@ -329,13 +329,19 @@ facing = 2
 [node name="ExitEast" type="Area2D" parent="." unique_id=1584835575]
 position = Vector2(764, 240)
 script = ExtResource("7_ig8vj")
-target_location = &"test_field"
-target_entry = &"from_cave"
+target_location = &"brenna_woods"
+target_entry = &"from_brenna"
 required_flag = &"brenna_dawn"
 closed_cutscene = ExtResource("9_oky40")
 
 [node name="Shape" type="CollisionShape2D" parent="ExitEast" unique_id=347613849]
 shape = SubResource("RectangleShape2D_qhp4c")
+
+[node name="FromWoods" type="Marker2D" parent="." unique_id=1873402291]
+position = Vector2(740, 240)
+script = ExtResource("8_ncgvx")
+entry_id = &"from_woods"
+facing = 1
 
 [node name="BrothersDoor" type="Area2D" parent="." unique_id=632066850]
 position = Vector2(168, 146)

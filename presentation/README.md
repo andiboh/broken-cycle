@@ -26,13 +26,14 @@ because the game will also be played on phones and tablets.
 | `cutscene/screen_fade.gd` | The colored sheet used for fades: above the map, below the dialogue box. |
 | `exploration/map_exit.gd` | An invisible zone that leads to another map (the end of a road, a door): walking in is enough. It names the place and the arrival spot there, and can stay closed until a story flag is set. |
 | `exploration/map_entry.gd` | A named spot where the player appears when arriving on a map, and which way they look. |
-| `exploration/maps/` | The real maps of the game, one scene per place (`nameless_cave.tscn`: Chapter I's opening cave; `brenna.tscn`: the village of Bram and Lin, night and morning; `brenna_brothers_house.tscn`: their house). |
+| `exploration/maps/` | The real maps of the game, one scene per place (`nameless_cave.tscn`: Chapter I's opening cave; `brenna.tscn`: the village of Bram and Lin, night and morning; `brenna_brothers_house.tscn`: their house; `brenna_woods.tscn` and `hollen_hills.tscn`: the open area east of Brenna, with random encounters; their root node sorts by height (Y Sort), so Nemo walks behind the trees). |
 | `exploration/field_interactable.gd` | Something on the map you examine with the interact button (a glint, a chest, a sign): it plays the first available cutscene from its list. |
 | `exploration/test_clearing.tscn` | A second, small test map linked to the test field. |
 | `exploration/cutscene_trigger.gd` | An invisible zone on a map that starts a cutscene when the player walks in. Two triggers on the same spot with opposite story conditions make a "soft gate" (Brenna's square: first find the brothers). |
 | `exploration/story_visibility.gd` | Shows or hides its parent (a night tint, a group of lights) depending on story flags, when the map opens. |
 | `game_over/game_over_screen.tscn` | Shown after losing a normal battle: Load last save, plus Retry for story battles (started by a cutscene). |
 | `exploration/field_prop.gd` | A simple picture on a map (spring, sign...), looked up by asset id. |
+| `exploration/field_tree.tscn` | A tree for the maps: a `FieldProp` picture (`field_tree_oak`, `field_tree_pine`...) with a small collision on the trunk only. |
 | `dialogue/dialogue_box.tscn` | The dialogue box: name, portrait, letters appearing one by one. Goes on with `interact` or a tap. |
 | `touch/touch_controls.tscn` | The on-screen controls for phones and tablets, added by every map when the device has a touch screen: a floating joystick (appears under the left thumb, left half of the screen) and the Interact and Menu buttons on the right, plus a first-time hint. They press the same input actions as the keyboard. To try them on a PC with the mouse, turn on `broken_cycle/debug/touch_controls_on_pc` in the Project Settings (Advanced Settings). |
 | `exploration/field_player.tscn` | The character you walk with: free movement through the `move_*` input actions, one step every 16 px. |

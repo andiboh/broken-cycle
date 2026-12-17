@@ -29,6 +29,12 @@ is a stand-in for the cave's centrepiece until the real art is chosen.
 (caves: dark ceiling, rock wall, floor, crystals, pebbles; walls and crystals
 block the way) cut the Time Fantasy sheets into 16x16 tiles.
 
+## Pictures cut from a sheet
+
+`atlas/` holds `AtlasTexture` files: each one shows a rectangle of a bigger
+sheet (the trees of `tiles/outside.png`, ids `field_tree_*`) without making a
+new image file. See `atlas/README.md`.
+
 ## Effects
 
 `fx/spark.png` (id `fx_spark`) is the spark of the dragon form aura, drawn
