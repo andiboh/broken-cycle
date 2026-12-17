@@ -2,16 +2,16 @@
 
 [ext_resource type="Script" path="res://core/definitions/skill_tree_node.gd" id="1_node"]
 [ext_resource type="Script" path="res://core/definitions/skill_tree.gd" id="2_tree"]
-[ext_resource type="Resource" path="res://data/skills/lin_double_strike.tres" id="3_double"]
 [ext_resource type="Resource" path="res://data/skills/lin_air_slash.tres" id="4_slash"]
 [ext_resource type="Resource" path="res://data/skills/lin_cyclone.tres" id="5_cyclone"]
 
-[sub_resource type="Resource" id="lin_combo_double_strike"]
+[sub_resource type="Resource" id="lin_combo_light_blade"]
 script = ExtResource("1_node")
-id = &"lin_combo_double_strike"
-name_key = "TREE_LIN_DOUBLE_STRIKE_NAME"
-description_key = "TREE_LIN_DOUBLE_STRIKE_DESC"
-unlocks_skill = ExtResource("3_double")
+id = &"lin_combo_light_blade"
+name_key = "TREE_LIN_LIGHT_BLADE_NAME"
+description_key = "TREE_LIN_LIGHT_BLADE_DESC"
+stat = &"attack"
+flat_bonus = 2
 
 [sub_resource type="Resource" id="lin_combo_attack_up"]
 script = ExtResource("1_node")
@@ -19,7 +19,7 @@ id = &"lin_combo_attack_up"
 name_key = "TREE_LIN_ATTACK_UP_NAME"
 description_key = "TREE_LIN_ATTACK_UP_DESC"
 cost = 2
-requires = &"lin_combo_double_strike"
+requires = &"lin_combo_light_blade"
 stat = &"attack"
 percent_bonus = 5
 
@@ -88,4 +88,4 @@ required_shrine_level = 1
 
 [resource]
 script = ExtResource("2_tree")
-nodes = Array[ExtResource("1_node")]([SubResource("lin_combo_double_strike"), SubResource("lin_combo_attack_up"), SubResource("lin_combo_air_slash"), SubResource("lin_combo_stagger_charge"), SubResource("lin_combo_speed_up"), SubResource("lin_combo_cyclone"), SubResource("lin_magic_magic"), SubResource("lin_support_defense"), SubResource("lin_soul_first")])
+nodes = Array[ExtResource("1_node")]([SubResource("lin_combo_light_blade"), SubResource("lin_combo_attack_up"), SubResource("lin_combo_air_slash"), SubResource("lin_combo_stagger_charge"), SubResource("lin_combo_speed_up"), SubResource("lin_combo_cyclone"), SubResource("lin_magic_magic"), SubResource("lin_support_defense"), SubResource("lin_soul_first")])

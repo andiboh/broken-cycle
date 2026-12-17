@@ -102,9 +102,10 @@ func test_speed_grows_less_than_any_other_stat() -> void:
 func test_current_character_uses_level_and_tree() -> void:
 	var lin := db.get_character(&"lin")
 	var member := PartyMemberState.new(&"lin")
-	member.level = 2
-	SkillTreeRules.unlock(lin.skill_tree, member, &"lin_combo_double_strike")
+	member.level = 6
+	for node_id in [&"lin_combo_light_blade", &"lin_combo_attack_up", &"lin_combo_air_slash"]:
+		SkillTreeRules.unlock(lin.skill_tree, member, node_id)
 	var sheet := Progression.current_character(lin, member)
-	assert_eq(sheet.base_stats.max_hp, 89)
-	assert_true(sheet.skills.has(db.get_skill(&"lin_double_strike")))
-	assert_false(lin.skills.has(db.get_skill(&"lin_double_strike")), "The data file is not changed.")
+	assert_eq(sheet.base_stats.max_hp, 125)
+	assert_true(sheet.skills.has(db.get_skill(&"lin_air_slash")))
+	assert_false(lin.skills.has(db.get_skill(&"lin_air_slash")), "The data file is not changed.")

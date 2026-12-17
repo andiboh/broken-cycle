@@ -110,6 +110,8 @@ func start_battle() -> void:
 	battle.battle_ended.connect(_on_battle_ended)
 	battle.defended.connect(_on_defended)
 	battle.defend_ended.connect(_on_defend_ended)
+	battle.shield_raised.connect(_on_shield_raised)
+	battle.shield_ended.connect(_on_shield_ended)
 	battle.element_matchup.connect(_on_element_matchup)
 	battle.combo_points_changed.connect(_on_combo_points_changed)
 	battle.secret_combo.connect(_on_secret_combo)
@@ -340,6 +342,19 @@ func _on_defended(user: Combatant, amount: int) -> void:
 
 func _on_defend_ended(user: Combatant) -> void:
 	_views[user].refresh()
+
+
+func _on_shield_raised(user: Combatant, allies: Array[Combatant]) -> void:
+	_write_log(tr("LOG_SHIELD") % _names[user])
+	for ally in allies:
+		_views[ally].refresh()
+		_views[ally].show_popup(tr("UI_SHIELDED"), BattlerView.ELEMENT_COLORS[user.element])
+
+
+func _on_shield_ended(_user: Combatant) -> void:
+	for c in battle.party_members():
+		if _views.has(c):
+			_views[c].refresh()
 
 
 func _on_element_matchup(target: Combatant, _element: Element.Type, matchup: BattleRules.Matchup) -> void:

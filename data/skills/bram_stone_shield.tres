@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = &"bram_stone_shield"
+name_key = "SKILL_BRAM_STONE_SHIELD_NAME"
+description_key = "SKILL_BRAM_STONE_SHIELD_DESC"
+kind = 1
+target = 4
+element = 6
+power = 0
+guard_damage = 0
+category = 2
+effect = 1

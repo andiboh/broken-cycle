@@ -12,6 +12,7 @@ weakness_guard_multiplier = 2.0
 resistance_damage_multiplier = 0.5
 armour_guard_multiplier = 0.5
 defend_damage_multiplier = 0.5
+party_shield_damage_multiplier = 0.67
 defend_heal_percent = 10
 defend_heal_percent_improved = 15
 max_combo_points = 5

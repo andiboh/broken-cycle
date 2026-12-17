@@ -48,6 +48,11 @@ const DEFAULT_PATH := "res://data/balance/game_balance.tres"
 @export_group("Defend")
 # Damage taken while defending, until the defender's next turn.
 @export var defend_damage_multiplier: float = 0.5
+# Damage taken under a party shield (Bram's Stone Shield), until the
+# shield owner's next turn. Weaker than Defend because it covers everyone
+# and does not heal (decided with Andrea, 17 Dec 2026: "about a third less").
+# It stacks with Defend.
+@export var party_shield_damage_multiplier: float = 0.67
 # HP healed when defending, in % of max HP.
 @export var defend_heal_percent: int = 10
 # The same with the Soul node "Steady Guard" (Bram, placeholder).
