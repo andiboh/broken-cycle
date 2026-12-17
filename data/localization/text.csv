@@ -364,3 +364,12 @@ LOCATION_BRENNA_WOODS,Brenna Woods,Bosco di Brenna
 LOCATION_HOLLEN_HILLS,Hollen Hills,Colline di Hollen
 DLG_HOLLEN_ROAD_AHEAD_1,"The town is past that hill. We'll get there soon, I promise.","Il borgo è oltre quella collina. Ci arriviamo presto, promesso."
 DLG_HOLLEN_ROAD_AHEAD_2,(The road to the town is still being built.),(La strada per il borgo è ancora in costruzione.)
+DLG_WOODS_INTRO_1,Brenna Woods. When we were kids we weren't allowed past the old stump.,Il Bosco di Brenna. Da piccoli non potevamo andare oltre il vecchio ceppo.
+DLG_WOODS_INTRO_2,And you went past it anyway.,E tu ci andavi lo stesso.
+DLG_WOODS_INTRO_3,"Exactly, I know the way. But the beasts here aren't what they used to be.","Appunto, conosco la strada. Però le bestie qui non sono più quelle di una volta."
+DLG_WOODS_INTRO_4,"The Blackfrost has reached the animals too. We stay on the path and keep our eyes open, Nemo.","Il Blackfrost è arrivato anche negli animali. Restiamo sul sentiero e teniamo gli occhi aperti, Nemo."
+DLG_WOODS_INTRO_5,...Let's go.,...Andiamo.
+DLG_WOODS_CHEST_FOUND_1,Inside the chest: 2 Potions.,Nel forziere: 2 Pozioni.
+DLG_HILLS_CHEST_FOUND_1,Inside the chest: 40 Scales.,Nel forziere: 40 Scaglie.
+DLG_HOLLEN_SIGN_1,← Brenna · Hollen Hills →,← Brenna · Colline di Hollen →
+DLG_OPEN_AREA_SPRING_1,The water is cool and clear. The party gets its strength back.,L'acqua è fresca e limpida. Il gruppo recupera le forze.

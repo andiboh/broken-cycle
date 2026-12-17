@@ -12,3 +12,6 @@ them, like every other picture.
 | File | Sheet | What |
 |---|---|---|
 | `tree_oak.tres`, `tree_pine.tres`, `tree_small_pine.tres`, `tree_autumn.tres` | `tiles/outside.png` | Trees for the open area maps (`field_tree.tscn`) |
+| `chest_closed.tres`, `chest_open.tres` | `tiles/outside.png` | Stand-in chests (a banded crate, an open box): the bought packs have no real chest yet |
+| `sign_wood.tres` | `tiles/outside.png` | A wooden signpost |
+| `spring_pool.tres` | `tiles/water.png` | A small pond, the healing spring of the open area |

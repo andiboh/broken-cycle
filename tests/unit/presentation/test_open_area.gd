@@ -19,7 +19,7 @@ func before_each() -> void:
 	Game.state = GameState.from_new_game(load(Game.NEW_GAME_PATH))
 	# The morning after the attack: the road east of Brenna is open.
 	for flag in [&"cave_awakened", &"brenna_arrived", &"met_brothers", &"brenna_attack_done",
-			&"nemo_named", &"brenna_dawn", &"brothers_joined"]:
+			&"nemo_named", &"brenna_dawn", &"brothers_joined", &"seen_woods_intro"]:
 		Game.state.set_flag(flag)
 	Game.saves = SaveSystem.new("user://test_saves")
 	Game.saves.delete_save(Game.AUTOSAVE_SLOT)
@@ -123,3 +123,77 @@ func test_arriving_in_the_woods_writes_the_autosave() -> void:
 	assert_eq(woods.player.position, entry.position)
 	assert_true(Game.saves.has_save(Game.AUTOSAVE_SLOT), "New place, new autosave.")
 	assert_eq(Game.state.location, &"brenna_woods")
+
+
+# --- Step 3: the small things along the road ---------------------------------
+
+# Plays the running cutscene to the end, closing each dialogue as it opens.
+func _play_cutscene(map: Node2D, timeout: float = 30.0) -> void:
+	await wait_until(func():
+		if map.dialogue_runner.is_running():
+			map.dialogue_runner.advance()
+		return not map.cutscene_runner.is_running(), timeout)
+
+
+func test_entering_the_woods_the_brothers_talk_once() -> void:
+	Game.state.flags.erase(&"seen_woods_intro")
+	var woods := _open(WoodsFile)
+	await wait_frames(2)
+	assert_true(woods.cutscene_runner.is_running())
+	assert_eq(woods.cutscene_runner.cutscene.id, &"woods_intro")
+	await _play_cutscene(woods)
+	assert_true(Game.state.has_flag(&"seen_woods_intro"))
+	var again := _open(WoodsFile)
+	await wait_frames(2)
+	assert_false(again.cutscene_runner.is_running(), "Only the first time.")
+
+
+func test_the_woods_chest_holds_two_potions_and_stays_open() -> void:
+	var woods := _open(WoodsFile)
+	await wait_frames(2)
+	var before := Game.state.inventory.count(&"potion")
+	var chest: FieldInteractable = woods.get_node("ChestWoods")
+	assert_false(woods.get_node("ChestWoodsOpen").visible, "Closed at first.")
+	woods.examine(chest)
+	await _play_cutscene(woods)
+	assert_eq(Game.state.inventory.count(&"potion"), before + 2)
+	assert_true(Game.state.has_flag(&"got_woods_chest"))
+	assert_false(chest.is_present())
+	assert_true(woods.get_node("ChestWoodsOpen").visible, "The open chest shows at once.")
+	var again := _open(WoodsFile)
+	await wait_frames(2)
+	assert_false(again.get_node("ChestWoods").is_present(), "Never twice.")
+	assert_true(again.get_node("ChestWoodsOpen").visible, "The open chest stays.")
+
+
+func test_the_hills_chest_holds_forty_scales() -> void:
+	var hills := _open(HillsFile)
+	await wait_frames(2)
+	var before := Game.state.inventory.scales
+	hills.examine(hills.get_node("ChestHills"))
+	await _play_cutscene(hills)
+	assert_eq(Game.state.inventory.scales, before + 40)
+	assert_true(Game.state.has_flag(&"got_hills_chest"))
+	assert_false(hills.get_node("ChestHills").is_present())
+
+
+func test_the_sign_can_be_read_again_and_again() -> void:
+	var hills := _open(HillsFile)
+	await wait_frames(2)
+	var sign: FieldInteractable = hills.get_node("Sign")
+	for i in 2:
+		hills.examine(sign)
+		await _play_cutscene(hills)
+		assert_true(sign.is_present())
+
+
+func test_the_spring_heals_the_whole_party() -> void:
+	var hills := _open(HillsFile)
+	await wait_frames(2)
+	for member in Game.state.members:
+		member.current_hp = 1
+	hills.examine(hills.get_node("Spring"))
+	await _play_cutscene(hills)
+	for member in Game.state.members:
+		assert_eq(member.current_hp, -1, "%s back to full." % member.id)
+	assert_true(hills.get_node("Spring").is_present(), "The spring never runs dry.")
