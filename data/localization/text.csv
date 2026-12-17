@@ -356,3 +356,7 @@ ENEMY_CRACKLING_BEETLE_NAME,Crackling Beetle,Scarabeo crepitante
 ENEMY_SHARDWING_CROW_NAME,Shardwing Crow,Corvo scheggiato
 ENEMY_OLD_TUSK_NAME,Old Tusk,Vecchia Zanna
 ENEMY_BLACKFROST_HOUND_NAME,Blackfrost Hound,Segugio del Blackfrost
+SKILL_BRAM_ROCK_FIST_NAME,Rock Fist,Pugno di roccia
+SKILL_BRAM_ROCK_FIST_DESC,An Earth blow that cracks the guard. (Placeholder),Un colpo di Terra che incrina la guardia. (Segnaposto)
+TREE_BRAM_ROCK_FIST_NAME,Rock Fist,Pugno di roccia
+TREE_BRAM_ROCK_FIST_DESC,Learn Rock Fist.,Impara Pugno di roccia.

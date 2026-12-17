@@ -90,3 +90,25 @@ func _weight_of(enemy_id: StringName) -> int:
 				weight += entry.weight
 				break
 	return weight
+
+
+# Each common animal must have a weakness the party can really use early:
+# Lin's innate Double Strike is Wind (beats Earth, the boar), and Bram's
+# first Combo node, one point at level 2, teaches Rock Fist, Earth (beats
+# Lightning, the beetle). Decided with Andrea, 17 Dec 2026.
+func test_lin_innate_technique_is_wind() -> void:
+	assert_eq(database.get_skill(&"lin_double_strike").element, Element.Type.WIND)
+
+
+func test_bram_learns_an_earth_attack_with_his_first_point() -> void:
+	var tree := database.get_character(&"bram").skill_tree
+	var found := false
+	for node in tree.nodes:
+		if node.unlocks_skill != null and node.unlocks_skill.element == Element.Type.EARTH:
+			found = true
+			assert_eq(node.branch, SkillTreeNode.Branch.COMBO)
+			assert_eq(node.cost, 1, "One point: affordable at level 2.")
+			assert_eq(node.requires, &"", "A root node, no other node needed first.")
+			assert_eq(node.required_shrine_level, 0)
+			assert_gt(GameBalance.current().combo_cost(node.unlocks_skill), 0, "It spends combo points.")
+	assert_true(found, "Bram has an Earth attack in his tree.")
