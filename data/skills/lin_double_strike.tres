@@ -9,6 +9,6 @@ name_key = "SKILL_LIN_DOUBLE_STRIKE_NAME"
 description_key = "SKILL_LIN_DOUBLE_STRIKE_DESC"
 kind = 0
 target = 0
-element = 0
+element = 5
 power = 14
 guard_damage = 2

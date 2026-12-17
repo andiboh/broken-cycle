@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" path="res://core/definitions/skill_tree_node.gd" id="1_node"]
 [ext_resource type="Script" path="res://core/definitions/skill_tree.gd" id="2_tree"]
+[ext_resource type="Resource" path="res://data/skills/bram_rock_fist.tres" id="3_fist"]
 
-[sub_resource type="Resource" id="bram_combo_attack"]
+[sub_resource type="Resource" id="bram_combo_rock_fist"]
 script = ExtResource("1_node")
-id = &"bram_combo_attack"
-name_key = "TREE_PH_ATTACK_NAME"
-description_key = "TREE_PH_DESC"
-stat = &"attack"
-flat_bonus = 2
+id = &"bram_combo_rock_fist"
+name_key = "TREE_BRAM_ROCK_FIST_NAME"
+description_key = "TREE_BRAM_ROCK_FIST_DESC"
+unlocks_skill = ExtResource("3_fist")
 
 [sub_resource type="Resource" id="bram_magic_magic"]
 script = ExtResource("1_node")
@@ -40,4 +40,4 @@ effect = &"better_defend"
 
 [resource]
 script = ExtResource("2_tree")
-nodes = Array[ExtResource("1_node")]([SubResource("bram_combo_attack"), SubResource("bram_magic_magic"), SubResource("bram_support_defense"), SubResource("bram_soul_first")])
+nodes = Array[ExtResource("1_node")]([SubResource("bram_combo_rock_fist"), SubResource("bram_magic_magic"), SubResource("bram_support_defense"), SubResource("bram_soul_first")])

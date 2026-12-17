@@ -14,6 +14,7 @@ Text shown to the player lives in localization files, not in scripts.
 | `characters/` | Party members: level 1 stats, growth per level, skills, skill tree, personal trait, dragon form | `CharacterData`, `StatGrowth` |
 | `enemies/` | Enemy types, with the experience and Scales they give, and extra resisted elements for armoured ones | `EnemyData` |
 | `battles/chapter_1/` | The story battles of Chapter I, with their tutorial tips | `BattleSetup`, `BattleTip` |
+| `battles/open_zone/` | The enemy groups of the open zone after Brenna, used by its random encounter table | `BattleSetup` |
 | `items/` | One sub-folder per bag pocket: `consumables/` (potions), `equipment/` (one file per rarity), `materials/`, `key_items/` | `ItemData`, `ConsumableData`, `EquipmentData`, `EquipmentEffect` |
 | `shops/` | What a merchant sells and which material trades it offers | `ShopData`, `BarterOffer` |
 | `skills/` | Attacks, spells, techniques (the ones listed in a character's `skills` are innate: known from level 1, outside the tree) | `SkillData` |

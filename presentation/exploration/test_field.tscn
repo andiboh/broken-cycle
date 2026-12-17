@@ -1,7 +1,7 @@
 [gd_scene format=4]
 
 [ext_resource type="Script" path="res://presentation/exploration/field_scene.gd" id="1_vrvkg"]
-[ext_resource type="Resource" path="res://data/encounters/test_field.tres" id="2_ge7ge"]
+[ext_resource type="Resource" path="res://data/encounters/open_zone.tres" id="2_ge7ge"]
 [ext_resource type="TileSet" path="res://assets/tilesets/field_tiles.tres" id="3_67ya5"]
 [ext_resource type="Script" path="res://presentation/exploration/cutscene_trigger.gd" id="4_44rbn"]
 [ext_resource type="PackedScene" path="res://presentation/exploration/field_player.tscn" id="4_fklb5"]
