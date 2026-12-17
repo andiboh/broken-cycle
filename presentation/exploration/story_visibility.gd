@@ -1,5 +1,6 @@
-# Shows or hides its PARENT depending on the story, when the map opens.
-# Put it under anything visible that only exists at some point of the
+# Shows or hides its PARENT depending on the story: when the map opens, and
+# again whenever a flag changes (a chest opened during a scene shows its
+# open lid at once, without leaving the map). Put it under anything visible that only exists at some point of the
 # story: the night darkness of Brenna and its lanterns' light disappear
 # the morning after the feast.
 #
@@ -16,6 +17,18 @@ extends Node
 
 
 func _ready() -> void:
+	_refresh()
+	# The state is the one of this map: loading a save reopens the map,
+	# so connecting once here is enough.
+	Game.state.flag_changed.connect(_on_flag_changed)
+
+
+func _on_flag_changed(flag: StringName, _value: Variant) -> void:
+	if flag == appears_if_flag or flag == gone_if_flag:
+		_refresh()
+
+
+func _refresh() -> void:
 	var item := get_parent() as CanvasItem
 	if item != null:
 		item.visible = should_show(Game.state)

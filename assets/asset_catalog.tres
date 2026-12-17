@@ -17,7 +17,7 @@ entries = Dictionary[StringName, String]({
 &"field_vesh": "res://assets/time_fantasy/field/hero_18.png",
 &"field_traveler": "res://assets/time_fantasy/field/npc_08.png",
 &"portrait_traveler": "res://assets/placeholder/portrait.svg",
-&"field_spring": "res://assets/placeholder/spring.svg",
+&"field_spring": "res://assets/atlas/spring_pool.tres",
 &"fx_spark": "res://assets/fx/spark.png",
 &"field_dragon_shell": "res://assets/original/dragon_shell.png",
 &"battler_blackfrost_crawler": "res://assets/placeholder/placeholder.svg",
@@ -43,5 +43,8 @@ entries = Dictionary[StringName, String]({
 &"field_tree_oak": "res://assets/atlas/tree_oak.tres",
 &"field_tree_pine": "res://assets/atlas/tree_pine.tres",
 &"field_tree_small_pine": "res://assets/atlas/tree_small_pine.tres",
-&"field_tree_autumn": "res://assets/atlas/tree_autumn.tres"
+&"field_tree_autumn": "res://assets/atlas/tree_autumn.tres",
+&"field_chest_closed": "res://assets/atlas/chest_closed.tres",
+&"field_chest_open": "res://assets/atlas/chest_open.tres",
+&"field_sign": "res://assets/atlas/sign_wood.tres"
 })

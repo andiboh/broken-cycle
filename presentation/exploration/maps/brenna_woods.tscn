@@ -3,17 +3,19 @@
 [ext_resource type="Script" path="res://presentation/exploration/field_scene.gd" id="1_jbpll"]
 [ext_resource type="Resource" path="res://data/encounters/open_zone.tres" id="2_t6lew"]
 [ext_resource type="TileSet" path="res://assets/tilesets/field_tiles.tres" id="3_0djis"]
+[ext_resource type="Script" path="res://core/definitions/cutscene_data.gd" id="3_fbm1r"]
 [ext_resource type="PackedScene" path="res://presentation/exploration/field_tree.tscn" id="4_fbm1r"]
+[ext_resource type="Resource" path="res://data/cutscenes/chapter_1/woods_intro.tres" id="4_k528l"]
 [ext_resource type="Script" path="res://presentation/exploration/field_prop.gd" id="5_k528l"]
 [ext_resource type="Script" path="res://presentation/exploration/map_exit.gd" id="6_h2gtk"]
 [ext_resource type="Script" path="res://presentation/exploration/map_entry.gd" id="7_7akjq"]
 [ext_resource type="PackedScene" path="res://presentation/exploration/field_player.tscn" id="8_haw0v"]
-[ext_resource type="Script" path="res://presentation/exploration/field_player.gd" id="9_pg5ml"]
 [ext_resource type="PackedScene" path="res://presentation/dialogue/dialogue_box.tscn" id="10_1vyhd"]
-[ext_resource type="Script" path="res://presentation/dialogue/dialogue_box.gd" id="11_kjnaw"]
 [ext_resource type="Script" path="res://presentation/cutscene/cutscene_director.gd" id="12_tcee1"]
+[ext_resource type="Script" path="res://presentation/exploration/field_interactable.gd" id="13_h2gtk"]
 [ext_resource type="PackedScene" path="res://presentation/menu/pause_menu.tscn" id="13_svlp7"]
-[ext_resource type="Script" path="res://presentation/menu/pause_menu.gd" id="14_up4u7"]
+[ext_resource type="Resource" path="res://data/cutscenes/chapter_1/woods_chest.tres" id="14_7akjq"]
+[ext_resource type="Script" path="res://presentation/exploration/story_visibility.gd" id="16_haw0v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7cyxh"]
 size = Vector2(8, 48)
@@ -21,11 +23,18 @@ size = Vector2(8, 48)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hhtfr"]
 size = Vector2(8, 48)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pg5ml"]
+size = Vector2(28, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vyhd"]
+size = Vector2(14, 8)
+
 [node name="BrennaWoods" type="Node2D" unique_id=1039446321]
 y_sort_enabled = true
 script = ExtResource("1_jbpll")
 location_id = &"brenna_woods"
 encounters = ExtResource("2_t6lew")
+enter_cutscenes = Array[ExtResource("3_fbm1r")]([ExtResource("4_k528l")])
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=518530280]
 unique_name_in_owner = true
@@ -36,581 +45,338 @@ tile_set = ExtResource("3_0djis")
 tile_map_data = PackedByteArray("AAAAAAAAAQALAA4AAAAAAAEAAQAMAA4AAAAAAAIAAQANAA4AAAAAAAMAAQAOAA4AAAAAAAQAAQALAA4AAAAAAAUAAQAMAA4AAAAAAAYAAQANAA4AAAAAAAcAAQAOAA4AAAAAAAgAAQALAA4AAAAAAAkAAQAMAA4AAAAAAAoAAQANAA4AAAAAAAsAAQAOAA4AAAAAAAwAAQALAA4AAAAAAA0AAQAMAA4AAAAAABEAAQAMAA4AAAAAABIAAQANAA4AAAAAABMAAQAOAA4AAAAAABQAAQALAA4AAAAAABUAAQAMAA4AAAAAABYAAQANAA4AAAAAABcAAQAOAA4AAAAAABgAAQALAA4AAAAAABkAAQAMAA4AAAAAABoAAQANAA4AAAAAABsAAQAOAA4AAAAAABwAAQALAA4AAAAAAB0AAQAMAA4AAAABAAAAAQAMAA4AAAABAB0AAQANAA4AAAACAAAAAQANAA4AAAACAB0AAQAOAA4AAAADAAAAAQAOAA4AAAADAB0AAQALAA4AAAAEAAAAAQALAA4AAAAEAB0AAQAMAA4AAAAFAAAAAQAMAA4AAAAFAB0AAQANAA4AAAAGAAAAAQANAA4AAAAGAB0AAQAOAA4AAAAHAAAAAQAOAA4AAAAHAB0AAQALAA4AAAAIAAAAAQALAA4AAAAIAB0AAQAMAA4AAAAJAAAAAQAMAA4AAAAJAB0AAQANAA4AAAAKAAAAAQANAA4AAAAKAB0AAQAOAA4AAAALAAAAAQAOAA4AAAALAB0AAQALAA4AAAAMAAAAAQALAA4AAAAMAB0AAQAMAA4AAAANAAAAAQAMAA4AAAANAB0AAQANAA4AAAAOAAAAAQANAA4AAAAOAB0AAQAOAA4AAAAPAAAAAQAOAA4AAAAPAB0AAQALAA4AAAAQAAAAAQALAA4AAAAQAB0AAQAMAA4AAAARAAAAAQAMAA4AAAARAB0AAQANAA4AAAASAAAAAQANAA4AAAASAB0AAQAOAA4AAAATAAAAAQAOAA4AAAATAB0AAQALAA4AAAAUAAAAAQALAA4AAAAUAB0AAQAMAA4AAAAVAAAAAQAMAA4AAAAVAB0AAQANAA4AAAAWAAAAAQANAA4AAAAWAB0AAQAOAA4AAAAXAAAAAQAOAA4AAAAXAB0AAQALAA4AAAAYAAAAAQALAA4AAAAYAB0AAQAMAA4AAAAZAAAAAQAMAA4AAAAZAB0AAQANAA4AAAAaAAAAAQANAA4AAAAaAB0AAQAOAA4AAAAbAAAAAQAOAA4AAAAbAB0AAQALAA4AAAAcAAAAAQALAA4AAAAcAB0AAQAMAA4AAAAdAAAAAQAMAA4AAAAdAB0AAQANAA4AAAAeAAAAAQANAA4AAAAeAB0AAQAOAA4AAAAfAAAAAQAOAA4AAAAfAB0AAQALAA4AAAAgAAAAAQALAA4AAAAgAB0AAQAMAA4AAAAhAAAAAQAMAA4AAAAhAB0AAQANAA4AAAAiAAAAAQANAA4AAAAiAB0AAQAOAA4AAAAjAAAAAQAOAA4AAAAjAB0AAQALAA4AAAAkAAAAAQALAA4AAAAkAB0AAQAMAA4AAAAlAAAAAQAMAA4AAAAlAB0AAQANAA4AAAAmAAAAAQANAA4AAAAmAB0AAQAOAA4AAAAnAAAAAQAOAA4AAAAnAB0AAQALAA4AAAAoAAAAAQALAA4AAAAoAB0AAQAMAA4AAAApAAAAAQAMAA4AAAApAB0AAQANAA4AAAAqAAAAAQANAA4AAAAqAB0AAQAOAA4AAAArAAAAAQAOAA4AAAArAB0AAQALAA4AAAAsAAAAAQALAA4AAAAsAB0AAQAMAA4AAAAtAAAAAQAMAA4AAAAtAB0AAQANAA4AAAAuAAAAAQANAA4AAAAuAB0AAQAOAA4AAAAvAAAAAQAOAA4AAAAvAB0AAQALAA4AAAAwAAAAAQALAA4AAAAwAB0AAQAMAA4AAAAxAAAAAQAMAA4AAAAxAB0AAQANAA4AAAAyAAAAAQANAA4AAAAyAB0AAQAOAA4AAAAzAAAAAQAOAA4AAAAzAB0AAQALAA4AAAA0AAAAAQALAA4AAAA0AB0AAQAMAA4AAAA1AAAAAQAMAA4AAAA1AB0AAQANAA4AAAA2AAAAAQANAA4AAAA2AB0AAQAOAA4AAAA3AAAAAQAOAA4AAAA3AB0AAQALAA4AAAA4AAAAAQALAA4AAAA4AB0AAQAMAA4AAAA5AAAAAQAMAA4AAAA5AB0AAQANAA4AAAA6AAAAAQANAA4AAAA6AB0AAQAOAA4AAAA7AAAAAQAOAA4AAAA7AB0AAQALAA4AAAA8AAAAAQALAA4AAAA8AB0AAQAMAA4AAAA9AAAAAQAMAA4AAAA9AB0AAQANAA4AAAA+AAAAAQANAA4AAAA+AB0AAQAOAA4AAAA/AAAAAQAOAA4AAAA/AAEAAQALAA4AAAA/AAIAAQAMAA4AAAA/AAMAAQANAA4AAAA/AAQAAQAOAA4AAAA/AAUAAQALAA4AAAA/AAYAAQAMAA4AAAA/AAcAAQANAA4AAAA/AAgAAQAOAA4AAAA/AAkAAQALAA4AAAA/AA0AAQALAA4AAAA/AA4AAQAMAA4AAAA/AA8AAQANAA4AAAA/ABAAAQAOAA4AAAA/ABEAAQALAA4AAAA/ABIAAQAMAA4AAAA/ABMAAQANAA4AAAA/ABQAAQAOAA4AAAA/ABUAAQALAA4AAAA/ABYAAQAMAA4AAAA/ABcAAQANAA4AAAA/ABgAAQAOAA4AAAA/ABkAAQALAA4AAAA/ABoAAQAMAA4AAAA/ABsAAQANAA4AAAA/ABwAAQAOAA4AAAA/AB0AAQALAA4AAAA=")
 tile_set = ExtResource("3_0djis")
 
-[node name="Tree2_4" type="Sprite2D" parent="." unique_id=2067885468 instance=ExtResource("4_fbm1r")]
+[node name="Tree2_4" parent="." unique_id=2067885468 instance=ExtResource("4_fbm1r")]
 position = Vector2(38, 76)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree2_10" type="Sprite2D" parent="." unique_id=1003567422 instance=ExtResource("4_fbm1r")]
+[node name="Tree2_10" parent="." unique_id=1003567422 instance=ExtResource("4_fbm1r")]
 position = Vector2(42, 172)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_small_pine"
 
-[node name="Tree2_22" type="Sprite2D" parent="." unique_id=1523835225 instance=ExtResource("4_fbm1r")]
+[node name="Tree2_22" parent="." unique_id=1523835225 instance=ExtResource("4_fbm1r")]
 position = Vector2(42, 364)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_small_pine"
 
-[node name="Tree3_12" type="Sprite2D" parent="." unique_id=455401342 instance=ExtResource("4_fbm1r")]
+[node name="Tree3_12" parent="." unique_id=455401342 instance=ExtResource("4_fbm1r")]
 position = Vector2(53, 204)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree4_8" type="Sprite2D" parent="." unique_id=1494140831 instance=ExtResource("4_fbm1r")]
+[node name="Tree4_8" parent="." unique_id=1494140831 instance=ExtResource("4_fbm1r")]
 position = Vector2(74, 140)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_small_pine"
 
-[node name="Tree4_26" type="Sprite2D" parent="." unique_id=336148031 instance=ExtResource("4_fbm1r")]
+[node name="Tree4_26" parent="." unique_id=336148031 instance=ExtResource("4_fbm1r")]
 position = Vector2(71, 428)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree5_4" type="Sprite2D" parent="." unique_id=2069587206 instance=ExtResource("4_fbm1r")]
+[node name="Tree5_4" parent="." unique_id=2069587206 instance=ExtResource("4_fbm1r")]
 position = Vector2(88, 76)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree5_10" type="Sprite2D" parent="." unique_id=608670808 instance=ExtResource("4_fbm1r")]
+[node name="Tree5_10" parent="." unique_id=608670808 instance=ExtResource("4_fbm1r")]
 position = Vector2(90, 172)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree6_6" type="Sprite2D" parent="." unique_id=1660918735 instance=ExtResource("4_fbm1r")]
+[node name="Tree6_6" parent="." unique_id=1660918735 instance=ExtResource("4_fbm1r")]
 position = Vector2(100, 108)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_small_pine"
 
-[node name="Tree6_12" type="Sprite2D" parent="." unique_id=1549363208 instance=ExtResource("4_fbm1r")]
+[node name="Tree6_12" parent="." unique_id=1549363208 instance=ExtResource("4_fbm1r")]
 position = Vector2(108, 204)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree7_26" type="Sprite2D" parent="." unique_id=1342516794 instance=ExtResource("4_fbm1r")]
+[node name="Tree7_26" parent="." unique_id=1342516794 instance=ExtResource("4_fbm1r")]
 position = Vector2(123, 428)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree10_26" type="Sprite2D" parent="." unique_id=313797383 instance=ExtResource("4_fbm1r")]
+[node name="Tree10_26" parent="." unique_id=313797383 instance=ExtResource("4_fbm1r")]
 position = Vector2(165, 428)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree11_28" type="Sprite2D" parent="." unique_id=225313169 instance=ExtResource("4_fbm1r")]
+[node name="Tree11_28" parent="." unique_id=225313169 instance=ExtResource("4_fbm1r")]
 position = Vector2(186, 460)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree13_20" type="Sprite2D" parent="." unique_id=2093308515 instance=ExtResource("4_fbm1r")]
+[node name="Tree13_20" parent="." unique_id=2093308515 instance=ExtResource("4_fbm1r")]
 position = Vector2(212, 332)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree13_26" type="Sprite2D" parent="." unique_id=1626468068 instance=ExtResource("4_fbm1r")]
+[node name="Tree13_26" parent="." unique_id=1626468068 instance=ExtResource("4_fbm1r")]
 position = Vector2(217, 428)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree15_18" type="Sprite2D" parent="." unique_id=546909320 instance=ExtResource("4_fbm1r")]
+[node name="Tree15_18" parent="." unique_id=546909320 instance=ExtResource("4_fbm1r")]
 position = Vector2(247, 300)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree15_24" type="Sprite2D" parent="." unique_id=1451377615 instance=ExtResource("4_fbm1r")]
+[node name="Tree15_24" parent="." unique_id=1451377615 instance=ExtResource("4_fbm1r")]
 position = Vector2(245, 396)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree16_14" type="Sprite2D" parent="." unique_id=1341849957 instance=ExtResource("4_fbm1r")]
-position = Vector2(262, 236)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_pine"
-
-[node name="Tree16_26" type="Sprite2D" parent="." unique_id=1406503152 instance=ExtResource("4_fbm1r")]
+[node name="Tree16_26" parent="." unique_id=1406503152 instance=ExtResource("4_fbm1r")]
 position = Vector2(268, 428)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree17_4" type="Sprite2D" parent="." unique_id=1614649043 instance=ExtResource("4_fbm1r")]
+[node name="Tree17_4" parent="." unique_id=1614649043 instance=ExtResource("4_fbm1r")]
 position = Vector2(284, 76)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_small_pine"
 
-[node name="Tree17_22" type="Sprite2D" parent="." unique_id=1436121606 instance=ExtResource("4_fbm1r")]
+[node name="Tree17_22" parent="." unique_id=1436121606 instance=ExtResource("4_fbm1r")]
 position = Vector2(280, 364)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree18_18" type="Sprite2D" parent="." unique_id=979476215 instance=ExtResource("4_fbm1r")]
+[node name="Tree18_18" parent="." unique_id=979476215 instance=ExtResource("4_fbm1r")]
 position = Vector2(293, 300)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_small_pine"
 
-[node name="Tree18_24" type="Sprite2D" parent="." unique_id=986959590 instance=ExtResource("4_fbm1r")]
+[node name="Tree18_24" parent="." unique_id=986959590 instance=ExtResource("4_fbm1r")]
 position = Vector2(293, 396)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_small_pine"
 
-[node name="Tree19_14" type="Sprite2D" parent="." unique_id=1266527105 instance=ExtResource("4_fbm1r")]
-position = Vector2(314, 236)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
-
-[node name="Tree19_20" type="Sprite2D" parent="." unique_id=1193217289 instance=ExtResource("4_fbm1r")]
+[node name="Tree19_20" parent="." unique_id=1193217289 instance=ExtResource("4_fbm1r")]
 position = Vector2(312, 332)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree19_26" type="Sprite2D" parent="." unique_id=1439377199 instance=ExtResource("4_fbm1r")]
+[node name="Tree19_26" parent="." unique_id=1439377199 instance=ExtResource("4_fbm1r")]
 position = Vector2(308, 428)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree20_4" type="Sprite2D" parent="." unique_id=489714342 instance=ExtResource("4_fbm1r")]
+[node name="Tree20_4" parent="." unique_id=489714342 instance=ExtResource("4_fbm1r")]
 position = Vector2(330, 76)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree20_16" type="Sprite2D" parent="." unique_id=1533459661 instance=ExtResource("4_fbm1r")]
+[node name="Tree20_16" parent="." unique_id=1533459661 instance=ExtResource("4_fbm1r")]
 position = Vector2(329, 268)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree21_24" type="Sprite2D" parent="." unique_id=1843117878 instance=ExtResource("4_fbm1r")]
+[node name="Tree21_24" parent="." unique_id=1843117878 instance=ExtResource("4_fbm1r")]
 position = Vector2(346, 396)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree22_20" type="Sprite2D" parent="." unique_id=503703706 instance=ExtResource("4_fbm1r")]
+[node name="Tree22_20" parent="." unique_id=503703706 instance=ExtResource("4_fbm1r")]
 position = Vector2(356, 332)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree22_26" type="Sprite2D" parent="." unique_id=135185486 instance=ExtResource("4_fbm1r")]
+[node name="Tree22_26" parent="." unique_id=135185486 instance=ExtResource("4_fbm1r")]
 position = Vector2(360, 428)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree23_4" type="Sprite2D" parent="." unique_id=515832919 instance=ExtResource("4_fbm1r")]
+[node name="Tree23_4" parent="." unique_id=515832919 instance=ExtResource("4_fbm1r")]
 position = Vector2(372, 76)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree25_26" type="Sprite2D" parent="." unique_id=1267673724 instance=ExtResource("4_fbm1r")]
+[node name="Tree25_26" parent="." unique_id=1267673724 instance=ExtResource("4_fbm1r")]
 position = Vector2(404, 428)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_small_pine"
 
-[node name="Tree26_4" type="Sprite2D" parent="." unique_id=1852331299 instance=ExtResource("4_fbm1r")]
+[node name="Tree26_4" parent="." unique_id=1852331299 instance=ExtResource("4_fbm1r")]
 position = Vector2(421, 76)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree28_26" type="Sprite2D" parent="." unique_id=1255496825 instance=ExtResource("4_fbm1r")]
+[node name="Tree28_26" parent="." unique_id=1255496825 instance=ExtResource("4_fbm1r")]
 position = Vector2(459, 428)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree29_4" type="Sprite2D" parent="." unique_id=1836225318 instance=ExtResource("4_fbm1r")]
+[node name="Tree29_4" parent="." unique_id=1836225318 instance=ExtResource("4_fbm1r")]
 position = Vector2(473, 76)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree31_8" type="Sprite2D" parent="." unique_id=453383124 instance=ExtResource("4_fbm1r")]
+[node name="Tree31_8" parent="." unique_id=453383124 instance=ExtResource("4_fbm1r")]
 position = Vector2(502, 140)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree32_10" type="Sprite2D" parent="." unique_id=2046029216 instance=ExtResource("4_fbm1r")]
+[node name="Tree32_10" parent="." unique_id=2046029216 instance=ExtResource("4_fbm1r")]
 position = Vector2(518, 172)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree32_16" type="Sprite2D" parent="." unique_id=1831667267 instance=ExtResource("4_fbm1r")]
+[node name="Tree32_16" parent="." unique_id=1831667267 instance=ExtResource("4_fbm1r")]
 position = Vector2(519, 268)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree32_28" type="Sprite2D" parent="." unique_id=942476705 instance=ExtResource("4_fbm1r")]
+[node name="Tree32_28" parent="." unique_id=942476705 instance=ExtResource("4_fbm1r")]
 position = Vector2(522, 460)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree33_6" type="Sprite2D" parent="." unique_id=683052955 instance=ExtResource("4_fbm1r")]
+[node name="Tree33_6" parent="." unique_id=683052955 instance=ExtResource("4_fbm1r")]
 position = Vector2(540, 108)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree33_12" type="Sprite2D" parent="." unique_id=2117720068 instance=ExtResource("4_fbm1r")]
+[node name="Tree33_12" parent="." unique_id=2117720068 instance=ExtResource("4_fbm1r")]
 position = Vector2(539, 204)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_small_pine"
 
-[node name="Tree34_8" type="Sprite2D" parent="." unique_id=993612352 instance=ExtResource("4_fbm1r")]
+[node name="Tree34_8" parent="." unique_id=993612352 instance=ExtResource("4_fbm1r")]
 position = Vector2(555, 140)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree34_14" type="Sprite2D" parent="." unique_id=565613951 instance=ExtResource("4_fbm1r")]
+[node name="Tree34_14" parent="." unique_id=565613951 instance=ExtResource("4_fbm1r")]
 position = Vector2(549, 236)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_small_pine"
 
-[node name="Tree34_26" type="Sprite2D" parent="." unique_id=2130359481 instance=ExtResource("4_fbm1r")]
+[node name="Tree34_26" parent="." unique_id=2130359481 instance=ExtResource("4_fbm1r")]
 position = Vector2(554, 428)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_small_pine"
 
-[node name="Tree35_28" type="Sprite2D" parent="." unique_id=861853407 instance=ExtResource("4_fbm1r")]
+[node name="Tree35_28" parent="." unique_id=861853407 instance=ExtResource("4_fbm1r")]
 position = Vector2(565, 460)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_small_pine"
 
-[node name="Tree37_14" type="Sprite2D" parent="." unique_id=225077035 instance=ExtResource("4_fbm1r")]
+[node name="Tree37_14" parent="." unique_id=225077035 instance=ExtResource("4_fbm1r")]
 position = Vector2(602, 236)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree37_26" type="Sprite2D" parent="." unique_id=919496724 instance=ExtResource("4_fbm1r")]
+[node name="Tree37_26" parent="." unique_id=919496724 instance=ExtResource("4_fbm1r")]
 position = Vector2(600, 428)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree38_4" type="Sprite2D" parent="." unique_id=264390849 instance=ExtResource("4_fbm1r")]
+[node name="Tree38_4" parent="." unique_id=264390849 instance=ExtResource("4_fbm1r")]
 position = Vector2(613, 76)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree38_10" type="Sprite2D" parent="." unique_id=47890095 instance=ExtResource("4_fbm1r")]
+[node name="Tree38_10" parent="." unique_id=47890095 instance=ExtResource("4_fbm1r")]
 position = Vector2(613, 172)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree38_16" type="Sprite2D" parent="." unique_id=625129439 instance=ExtResource("4_fbm1r")]
+[node name="Tree38_16" parent="." unique_id=625129439 instance=ExtResource("4_fbm1r")]
 position = Vector2(613, 268)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree39_6" type="Sprite2D" parent="." unique_id=1477411152 instance=ExtResource("4_fbm1r")]
+[node name="Tree39_6" parent="." unique_id=1477411152 instance=ExtResource("4_fbm1r")]
 position = Vector2(636, 108)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree39_12" type="Sprite2D" parent="." unique_id=1148781583 instance=ExtResource("4_fbm1r")]
+[node name="Tree39_12" parent="." unique_id=1148781583 instance=ExtResource("4_fbm1r")]
 position = Vector2(629, 204)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree40_8" type="Sprite2D" parent="." unique_id=2112522426 instance=ExtResource("4_fbm1r")]
+[node name="Tree40_8" parent="." unique_id=2112522426 instance=ExtResource("4_fbm1r")]
 position = Vector2(648, 140)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree40_14" type="Sprite2D" parent="." unique_id=1574001116 instance=ExtResource("4_fbm1r")]
+[node name="Tree40_14" parent="." unique_id=1574001116 instance=ExtResource("4_fbm1r")]
 position = Vector2(645, 236)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree40_26" type="Sprite2D" parent="." unique_id=1395788645 instance=ExtResource("4_fbm1r")]
+[node name="Tree40_26" parent="." unique_id=1395788645 instance=ExtResource("4_fbm1r")]
 position = Vector2(646, 428)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree41_4" type="Sprite2D" parent="." unique_id=1827480557 instance=ExtResource("4_fbm1r")]
+[node name="Tree41_4" parent="." unique_id=1827480557 instance=ExtResource("4_fbm1r")]
 position = Vector2(660, 76)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree41_28" type="Sprite2D" parent="." unique_id=1257334459 instance=ExtResource("4_fbm1r")]
+[node name="Tree41_28" parent="." unique_id=1257334459 instance=ExtResource("4_fbm1r")]
 position = Vector2(667, 460)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree42_6" type="Sprite2D" parent="." unique_id=1887382218 instance=ExtResource("4_fbm1r")]
+[node name="Tree42_6" parent="." unique_id=1887382218 instance=ExtResource("4_fbm1r")]
 position = Vector2(681, 108)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree43_8" type="Sprite2D" parent="." unique_id=1570534169 instance=ExtResource("4_fbm1r")]
+[node name="Tree43_8" parent="." unique_id=1570534169 instance=ExtResource("4_fbm1r")]
 position = Vector2(694, 140)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree44_28" type="Sprite2D" parent="." unique_id=1382269661 instance=ExtResource("4_fbm1r")]
+[node name="Tree44_28" parent="." unique_id=1382269661 instance=ExtResource("4_fbm1r")]
 position = Vector2(708, 460)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree46_8" type="Sprite2D" parent="." unique_id=748221741 instance=ExtResource("4_fbm1r")]
+[node name="Tree46_8" parent="." unique_id=748221741 instance=ExtResource("4_fbm1r")]
 position = Vector2(748, 140)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree47_28" type="Sprite2D" parent="." unique_id=109064172 instance=ExtResource("4_fbm1r")]
+[node name="Tree47_28" parent="." unique_id=109064172 instance=ExtResource("4_fbm1r")]
 position = Vector2(758, 460)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree48_6" type="Sprite2D" parent="." unique_id=417836952 instance=ExtResource("4_fbm1r")]
+[node name="Tree48_6" parent="." unique_id=417836952 instance=ExtResource("4_fbm1r")]
 position = Vector2(776, 108)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree48_18" type="Sprite2D" parent="." unique_id=1641866478 instance=ExtResource("4_fbm1r")]
+[node name="Tree48_18" parent="." unique_id=1641866478 instance=ExtResource("4_fbm1r")]
 position = Vector2(780, 300)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree48_24" type="Sprite2D" parent="." unique_id=426892928 instance=ExtResource("4_fbm1r")]
+[node name="Tree48_24" parent="." unique_id=426892928 instance=ExtResource("4_fbm1r")]
 position = Vector2(774, 396)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_small_pine"
 
-[node name="Tree49_20" type="Sprite2D" parent="." unique_id=120509737 instance=ExtResource("4_fbm1r")]
+[node name="Tree49_20" parent="." unique_id=120509737 instance=ExtResource("4_fbm1r")]
 position = Vector2(793, 332)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree49_26" type="Sprite2D" parent="." unique_id=866337976 instance=ExtResource("4_fbm1r")]
+[node name="Tree49_26" parent="." unique_id=866337976 instance=ExtResource("4_fbm1r")]
 position = Vector2(796, 428)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_small_pine"
 
-[node name="Tree50_4" type="Sprite2D" parent="." unique_id=492987113 instance=ExtResource("4_fbm1r")]
+[node name="Tree50_4" parent="." unique_id=492987113 instance=ExtResource("4_fbm1r")]
 position = Vector2(812, 76)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree50_16" type="Sprite2D" parent="." unique_id=303915755 instance=ExtResource("4_fbm1r")]
+[node name="Tree50_16" parent="." unique_id=303915755 instance=ExtResource("4_fbm1r")]
 position = Vector2(809, 268)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree50_22" type="Sprite2D" parent="." unique_id=1384624362 instance=ExtResource("4_fbm1r")]
+[node name="Tree50_22" parent="." unique_id=1384624362 instance=ExtResource("4_fbm1r")]
 position = Vector2(812, 364)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_small_pine"
 
-[node name="Tree51_18" type="Sprite2D" parent="." unique_id=1351258361 instance=ExtResource("4_fbm1r")]
+[node name="Tree51_18" parent="." unique_id=1351258361 instance=ExtResource("4_fbm1r")]
 position = Vector2(821, 300)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree52_8" type="Sprite2D" parent="." unique_id=341828068 instance=ExtResource("4_fbm1r")]
+[node name="Tree52_8" parent="." unique_id=341828068 instance=ExtResource("4_fbm1r")]
 position = Vector2(836, 140)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree52_20" type="Sprite2D" parent="." unique_id=1237319935 instance=ExtResource("4_fbm1r")]
+[node name="Tree52_20" parent="." unique_id=1237319935 instance=ExtResource("4_fbm1r")]
 position = Vector2(841, 332)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree53_4" type="Sprite2D" parent="." unique_id=758524746 instance=ExtResource("4_fbm1r")]
+[node name="Tree53_4" parent="." unique_id=758524746 instance=ExtResource("4_fbm1r")]
 position = Vector2(854, 76)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree53_28" type="Sprite2D" parent="." unique_id=117916117 instance=ExtResource("4_fbm1r")]
+[node name="Tree53_28" parent="." unique_id=117916117 instance=ExtResource("4_fbm1r")]
 position = Vector2(857, 460)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_small_pine"
 
-[node name="Tree54_6" type="Sprite2D" parent="." unique_id=1095960405 instance=ExtResource("4_fbm1r")]
+[node name="Tree54_6" parent="." unique_id=1095960405 instance=ExtResource("4_fbm1r")]
 position = Vector2(874, 108)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree54_18" type="Sprite2D" parent="." unique_id=317837961 instance=ExtResource("4_fbm1r")]
+[node name="Tree54_18" parent="." unique_id=317837961 instance=ExtResource("4_fbm1r")]
 position = Vector2(871, 300)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree54_24" type="Sprite2D" parent="." unique_id=1713159116 instance=ExtResource("4_fbm1r")]
+[node name="Tree54_24" parent="." unique_id=1713159116 instance=ExtResource("4_fbm1r")]
 position = Vector2(874, 396)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree55_8" type="Sprite2D" parent="." unique_id=1635508238 instance=ExtResource("4_fbm1r")]
+[node name="Tree55_8" parent="." unique_id=1635508238 instance=ExtResource("4_fbm1r")]
 position = Vector2(886, 140)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree56_4" type="Sprite2D" parent="." unique_id=1805617526 instance=ExtResource("4_fbm1r")]
+[node name="Tree56_4" parent="." unique_id=1805617526 instance=ExtResource("4_fbm1r")]
 position = Vector2(903, 76)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree56_16" type="Sprite2D" parent="." unique_id=262077573 instance=ExtResource("4_fbm1r")]
+[node name="Tree56_16" parent="." unique_id=262077573 instance=ExtResource("4_fbm1r")]
 position = Vector2(906, 268)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree56_22" type="Sprite2D" parent="." unique_id=1955188358 instance=ExtResource("4_fbm1r")]
+[node name="Tree56_22" parent="." unique_id=1955188358 instance=ExtResource("4_fbm1r")]
 position = Vector2(907, 364)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree56_28" type="Sprite2D" parent="." unique_id=1035609998 instance=ExtResource("4_fbm1r")]
+[node name="Tree56_28" parent="." unique_id=1035609998 instance=ExtResource("4_fbm1r")]
 position = Vector2(903, 460)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree57_18" type="Sprite2D" parent="." unique_id=1734631313 instance=ExtResource("4_fbm1r")]
+[node name="Tree57_18" parent="." unique_id=1734631313 instance=ExtResource("4_fbm1r")]
 position = Vector2(916, 300)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree58_8" type="Sprite2D" parent="." unique_id=1247867858 instance=ExtResource("4_fbm1r")]
+[node name="Tree58_8" parent="." unique_id=1247867858 instance=ExtResource("4_fbm1r")]
 position = Vector2(939, 140)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree58_20" type="Sprite2D" parent="." unique_id=1718587751 instance=ExtResource("4_fbm1r")]
+[node name="Tree58_20" parent="." unique_id=1718587751 instance=ExtResource("4_fbm1r")]
 position = Vector2(940, 332)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree58_26" type="Sprite2D" parent="." unique_id=996315721 instance=ExtResource("4_fbm1r")]
+[node name="Tree58_26" parent="." unique_id=996315721 instance=ExtResource("4_fbm1r")]
 position = Vector2(933, 428)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree59_4" type="Sprite2D" parent="." unique_id=622971493 instance=ExtResource("4_fbm1r")]
+[node name="Tree59_4" parent="." unique_id=622971493 instance=ExtResource("4_fbm1r")]
 position = Vector2(951, 76)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree59_16" type="Sprite2D" parent="." unique_id=170287033 instance=ExtResource("4_fbm1r")]
+[node name="Tree59_16" parent="." unique_id=170287033 instance=ExtResource("4_fbm1r")]
 position = Vector2(956, 268)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree59_22" type="Sprite2D" parent="." unique_id=1289982172 instance=ExtResource("4_fbm1r")]
+[node name="Tree59_22" parent="." unique_id=1289982172 instance=ExtResource("4_fbm1r")]
 position = Vector2(954, 364)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_pine"
 
-[node name="Tree59_28" type="Sprite2D" parent="." unique_id=1509731566 instance=ExtResource("4_fbm1r")]
+[node name="Tree59_28" parent="." unique_id=1509731566 instance=ExtResource("4_fbm1r")]
 position = Vector2(949, 460)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_small_pine"
 
-[node name="Tree60_6" type="Sprite2D" parent="." unique_id=1172506893 instance=ExtResource("4_fbm1r")]
+[node name="Tree60_6" parent="." unique_id=1172506893 instance=ExtResource("4_fbm1r")]
 position = Vector2(972, 108)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree60_18" type="Sprite2D" parent="." unique_id=1430976086 instance=ExtResource("4_fbm1r")]
+[node name="Tree60_18" parent="." unique_id=1430976086 instance=ExtResource("4_fbm1r")]
 position = Vector2(966, 300)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
 sprite_id = &"field_tree_small_pine"
 
-[node name="Tree61_8" type="Sprite2D" parent="." unique_id=1418660922 instance=ExtResource("4_fbm1r")]
+[node name="Tree61_8" parent="." unique_id=1418660922 instance=ExtResource("4_fbm1r")]
 position = Vector2(982, 140)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
-[node name="Tree61_20" type="Sprite2D" parent="." unique_id=919931182 instance=ExtResource("4_fbm1r")]
+[node name="Tree61_20" parent="." unique_id=919931182 instance=ExtResource("4_fbm1r")]
 position = Vector2(984, 332)
-offset = Vector2(0, -20)
-script = ExtResource("5_k528l")
-sprite_id = &"field_tree_oak"
 
 [node name="Spawn" type="Marker2D" parent="." unique_id=2088341883]
 unique_name_in_owner = true
@@ -646,10 +412,8 @@ script = ExtResource("7_7akjq")
 entry_id = &"from_hills"
 facing = 1
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1436769608 instance=ExtResource("8_haw0v")]
+[node name="Player" parent="." unique_id=1436769608 instance=ExtResource("8_haw0v")]
 unique_name_in_owner = true
-motion_mode = 1
-script = ExtResource("9_pg5ml")
 
 [node name="Camera" type="Camera2D" parent="Player" unique_id=1128201800]
 unique_name_in_owner = true
@@ -663,16 +427,38 @@ offset_top = 4.0
 offset_right = 6.0
 offset_bottom = 4.0
 
-[node name="DialogueBox" type="CanvasLayer" parent="." unique_id=1729209384 instance=ExtResource("10_1vyhd")]
+[node name="DialogueBox" parent="." unique_id=1729209384 instance=ExtResource("10_1vyhd")]
 unique_name_in_owner = true
-layer = 10
-script = ExtResource("11_kjnaw")
 
 [node name="CutsceneDirector" type="Node" parent="." unique_id=155157180]
 unique_name_in_owner = true
 script = ExtResource("12_tcee1")
 
-[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1718290897 instance=ExtResource("13_svlp7")]
+[node name="PauseMenu" parent="." unique_id=1718290897 instance=ExtResource("13_svlp7")]
 unique_name_in_owner = true
-layer = 20
-script = ExtResource("14_up4u7")
+
+[node name="ChestWoods" type="Area2D" parent="." unique_id=1737963124]
+position = Vector2(296, 216)
+script = ExtResource("13_h2gtk")
+actor_id = &"chest_woods"
+sprite_id = &"field_chest_closed"
+cutscenes = Array[ExtResource("3_fbm1r")]([ExtResource("14_7akjq")])
+gone_if_flag = &"got_woods_chest"
+
+[node name="Shape" type="CollisionShape2D" parent="ChestWoods" unique_id=1208049066]
+shape = SubResource("RectangleShape2D_pg5ml")
+
+[node name="ChestWoodsBody" type="StaticBody2D" parent="." unique_id=1839200481]
+position = Vector2(296, 216)
+
+[node name="Shape" type="CollisionShape2D" parent="ChestWoodsBody" unique_id=78550514]
+shape = SubResource("RectangleShape2D_1vyhd")
+
+[node name="ChestWoodsOpen" type="Sprite2D" parent="." unique_id=1985023375]
+position = Vector2(296, 216)
+script = ExtResource("5_k528l")
+sprite_id = &"field_chest_open"
+
+[node name="StoryVisibility" type="Node" parent="ChestWoodsOpen" unique_id=1623444536]
+script = ExtResource("16_haw0v")
+appears_if_flag = &"got_woods_chest"
