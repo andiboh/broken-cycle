@@ -39,5 +39,9 @@ entries = Dictionary[StringName, String]({
 &"field_house_gray_open": "res://assets/time_fantasy/props/house_gray_open.png",
 &"field_house_stone": "res://assets/time_fantasy/props/house_stone.png",
 &"field_brazier": "res://assets/time_fantasy/props/brazier.png",
-&"field_hearth_fire": "res://assets/time_fantasy/props/hearth_fire.png"
+&"field_hearth_fire": "res://assets/time_fantasy/props/hearth_fire.png",
+&"field_tree_oak": "res://assets/atlas/tree_oak.tres",
+&"field_tree_pine": "res://assets/atlas/tree_pine.tres",
+&"field_tree_small_pine": "res://assets/atlas/tree_small_pine.tres",
+&"field_tree_autumn": "res://assets/atlas/tree_autumn.tres"
 })

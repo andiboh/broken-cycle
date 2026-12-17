@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://presentation/exploration/field_prop.gd" id="1_prop"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trunk"]
+size = Vector2(12, 6)
+
+[node name="FieldTree" type="Sprite2D"]
+offset = Vector2(0, -20)
+script = ExtResource("1_prop")
+sprite_id = &"field_tree_oak"
+
+[node name="Body" type="StaticBody2D" parent="."]
+
+[node name="Trunk" type="CollisionShape2D" parent="Body"]
+shape = SubResource("RectangleShape2D_trunk")

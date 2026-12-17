@@ -127,6 +127,12 @@ func test_every_exit_leads_to_a_real_entry() -> void:
 	for location in Game.LOCATION_SCENES:
 		var map: Node = load(Game.LOCATION_SCENES[location]).instantiate()
 		for exit in map.find_children("*", "MapExit", true, false):
+			# A road to a place not built yet (the town after Hollen Hills):
+			# allowed only if it stays closed, with a scene that says so.
+			if exit.target_location == &"":
+				assert_ne(exit.required_flag, &"", "%s: a road to nowhere must stay closed." % exit.name)
+				assert_not_null(exit.closed_cutscene, "%s: needs a scene to explain." % exit.name)
+				continue
 			assert_true(Game.LOCATION_SCENES.has(exit.target_location),
 				"%s: unknown place '%s'" % [exit.name, exit.target_location])
 			var target: Node = load(Game.LOCATION_SCENES[exit.target_location]).instantiate()

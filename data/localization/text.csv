@@ -360,3 +360,7 @@ SKILL_BRAM_ROCK_FIST_NAME,Rock Fist,Pugno di roccia
 SKILL_BRAM_ROCK_FIST_DESC,An Earth blow that cracks the guard. (Placeholder),Un colpo di Terra che incrina la guardia. (Segnaposto)
 TREE_BRAM_ROCK_FIST_NAME,Rock Fist,Pugno di roccia
 TREE_BRAM_ROCK_FIST_DESC,Learn Rock Fist.,Impara Pugno di roccia.
+LOCATION_BRENNA_WOODS,Brenna Woods,Bosco di Brenna
+LOCATION_HOLLEN_HILLS,Hollen Hills,Colline di Hollen
+DLG_HOLLEN_ROAD_AHEAD_1,"The town is past that hill. We'll get there soon, I promise.","Il borgo è oltre quella collina. Ci arriviamo presto, promesso."
+DLG_HOLLEN_ROAD_AHEAD_2,(The road to the town is still being built.),(La strada per il borgo è ancora in costruzione.)

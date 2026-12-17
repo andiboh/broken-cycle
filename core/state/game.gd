@@ -20,6 +20,10 @@ const LOCATION_SCENES: Dictionary[StringName, String] = {
 	# Brenna, the village of Bram and Lin, and their house.
 	&"brenna": "res://presentation/exploration/maps/brenna.tscn",
 	&"brenna_brothers_house": "res://presentation/exploration/maps/brenna_brothers_house.tscn",
+	# The open area between Brenna and the next town: two maps with
+	# random encounters.
+	&"brenna_woods": "res://presentation/exploration/maps/brenna_woods.tscn",
+	&"hollen_hills": "res://presentation/exploration/maps/hollen_hills.tscn",
 }
 const TITLE_SCENE := "res://presentation/title/title_screen.tscn"
 
