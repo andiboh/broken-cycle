@@ -5,14 +5,20 @@
 
 [sub_resource type="Resource" id="Resource_l0"]
 script = ExtResource("1_line")
-speaker_key = "CHAR_LIN_NAME"
-text_key = "DLG_HOLLEN_ROAD_AHEAD_1"
+speaker_key = "CHAR_BRAM_NAME"
+text_key = "DLG_HOLLEN_MONUMENT_LOOK_1"
 
 [sub_resource type="Resource" id="Resource_l1"]
 script = ExtResource("1_line")
-text_key = "DLG_HOLLEN_ROAD_AHEAD_2"
+speaker_key = "CHAR_LIN_NAME"
+text_key = "DLG_HOLLEN_MONUMENT_LOOK_2"
+
+[sub_resource type="Resource" id="Resource_l2"]
+script = ExtResource("1_line")
+speaker_key = "CHAR_LIN_NAME"
+text_key = "DLG_HOLLEN_MONUMENT_LOOK_3"
 
 [resource]
 script = ExtResource("2_data")
-id = &"dlg_hollen_road_ahead"
-lines = Array[ExtResource("1_line")]([SubResource("Resource_l0"), SubResource("Resource_l1")])
+id = &"dlg_hollen_monument_look"
+lines = Array[ExtResource("1_line")]([SubResource("Resource_l0"), SubResource("Resource_l1"), SubResource("Resource_l2")])

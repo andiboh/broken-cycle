@@ -46,5 +46,10 @@ entries = Dictionary[StringName, String]({
 &"field_tree_autumn": "res://assets/atlas/tree_autumn.tres",
 &"field_chest_closed": "res://assets/atlas/chest_closed.tres",
 &"field_chest_open": "res://assets/atlas/chest_open.tres",
-&"field_sign": "res://assets/atlas/sign_wood.tres"
+&"field_sign": "res://assets/atlas/sign_wood.tres",
+&"field_statue_chosen_a": "res://assets/atlas/statue_chosen_a.tres",
+&"field_statue_chosen_b": "res://assets/atlas/statue_chosen_b.tres",
+&"field_hollen_guard": "res://assets/time_fantasy/field/military_01.png",
+&"field_hollen_old_man": "res://assets/time_fantasy/field/npc_04.png",
+&"field_hollen_woman": "res://assets/time_fantasy/field/npc_09.png"
 })

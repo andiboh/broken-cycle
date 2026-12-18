@@ -24,6 +24,9 @@ const LOCATION_SCENES: Dictionary[StringName, String] = {
 	# random encounters.
 	&"brenna_woods": "res://presentation/exploration/maps/brenna_woods.tscn",
 	&"hollen_hills": "res://presentation/exploration/maps/hollen_hills.tscn",
+	# Hollen, the town past the hills: shops, an inn and the monument to
+	# the failed cycle.
+	&"hollen": "res://presentation/exploration/maps/hollen.tscn",
 }
 const TITLE_SCENE := "res://presentation/title/title_screen.tscn"
 
