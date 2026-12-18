@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/equipment_data.gd" id="1_equip"]
+
+[resource]
+script = ExtResource("1_equip")
+slot = 1
+defense = 4
+id = &"leather_jerkin_common"
+name_key = "ITEM_LEATHER_JERKIN_NAME"
+description_key = "ITEM_LEATHER_JERKIN_DESC"
+category = 1
+price = 80

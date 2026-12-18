@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/equipment_data.gd" id="1_equip"]
+
+[resource]
+script = ExtResource("1_equip")
+allowed_characters = Array[StringName]([&"nemo"])
+attack = 5
+id = &"nemo_traveler_sword_common"
+name_key = "ITEM_NEMO_TRAVELER_SWORD_NAME"
+description_key = "ITEM_NEMO_TRAVELER_SWORD_DESC"
+category = 1
+price = 90

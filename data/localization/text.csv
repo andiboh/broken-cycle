@@ -393,3 +393,34 @@ DLG_HOLLEN_SIGN_INN_1,The Sleeping Hill · Inn,Locanda della Collina Addormentat
 DLG_HOLLEN_GUARD_1,Welcome to Hollen. We shut the gate at night now: the Blackfrost has reached the hills.,Benvenuti a Hollen. Di notte ora chiudiamo il cancello: il Blackfrost è arrivato fino alle colline.
 DLG_HOLLEN_OLD_MAN_1,"The faceless one's name? We don't say it, lad. It brings bad luck, and we've had plenty.","Il nome di quello senza volto? Non si dice, ragazzo. Porta sfortuna, e qui ne abbiamo già abbastanza."
 DLG_HOLLEN_WOMAN_1,"The east road? Since the black frost came, nobody takes it gladly.","La strada a est? Da quando c'è il gelo nero, nessuno la prende volentieri."
+CHAR_STOREKEEPER,Storekeeper,Bottegaia
+CHAR_SMITH,Smith,Armaiolo
+SHOP_HOLLEN_STORE_NAME,Hollen Store,Bottega di Hollen
+SHOP_HOLLEN_SMITHY_NAME,Hollen Smithy,Armaiolo di Hollen
+DLG_HOLLEN_STORE_HELLO_1,"Travellers! Potions for the road, and something to keep the beasts away.","Viaggiatori! Pozioni per la strada, e qualcosa per tenere lontane le bestie."
+DLG_HOLLEN_SMITHY_HELLO_1,"Blades, maces, good leather. And I buy what you bring back from the hills.","Lame, mazze, cuoio buono. E compro quello che riportate dalle colline."
+ITEM_REPELLENT_NAME,Repellent,Repellente
+ITEM_REPELLENT_DESC,Keeps wild beasts away for about 100 steps. Useless against creatures of the Blackfrost. (Placeholder),Tiene lontane le bestie selvatiche per circa 100 passi. Inutile contro le creature del Blackfrost. (Segnaposto)
+ITEM_NEMO_TRAVELER_SWORD_NAME,Traveller's Sword,Spada del viandante
+ITEM_NEMO_TRAVELER_SWORD_DESC,"A plain, honest sword for Nemo. (Placeholder)",Una spada semplice e onesta per Nemo. (Segnaposto)
+ITEM_BRAM_OAK_MACE_NAME,Oak Mace,Mazza di quercia
+ITEM_BRAM_OAK_MACE_DESC,"Heavy oak bound in iron, for Bram. (Placeholder)","Quercia pesante cerchiata di ferro, per Bram. (Segnaposto)"
+ITEM_LIN_WIND_DAGGER_NAME,Wind Dagger,Pugnale di vento
+ITEM_LIN_WIND_DAGGER_DESC,"A short, quick blade for Lin. (Placeholder)",Una lama corta e rapida per Lin. (Segnaposto)
+ITEM_LEATHER_JERKIN_NAME,Leather Jerkin,Giubba di cuoio
+ITEM_LEATHER_JERKIN_DESC,Light armour anyone can wear. (Placeholder),"Armatura leggera, va bene per tutti. (Segnaposto)"
+ITEM_COPPER_AMULET_NAME,Copper Amulet,Amuleto di rame
+ITEM_COPPER_AMULET_DESC,A warm lucky charm. (Placeholder),Un portafortuna caldo al tatto. (Segnaposto)
+UI_BUY,Buy,Compra
+UI_SELL,Sell,Vendi
+UI_LEAVE_SHOP,Leave,Esci
+UI_SHOP_BUY_ROW,%s · %d Scales (in bag: %d),%s · %d Scaglie (nella borsa: %d)
+UI_SHOP_SELL_ROW,%s x%d · %d Scales each,%s x%d · %d Scaglie l'uno
+UI_SHOP_BOUGHT,Bought: %s. In the bag: %d.,Comprato: %s. Nella borsa: %d.
+UI_SHOP_SOLD,"Sold: %s, +%d Scales.","Venduto: %s, +%d Scaglie."
+UI_SHOP_NOT_ENOUGH_SCALES,Not enough Scales.,Non hai abbastanza Scaglie.
+UI_SHOP_BAG_FULL,No room in the bag for another %s.,Nella borsa non c'è posto per un'altra unità di %s.
+UI_SHOP_NOTHING_TO_SELL,Nothing to sell.,Niente da vendere.
+UI_FOR_EVERYONE,For everyone,Per tutti
+UI_FOR_WHO,For: %s,Per: %s
+UI_REPELLENT_USED,The repellent works: no wild beasts for a while.,Il repellente fa effetto: niente bestie selvatiche per un po'.

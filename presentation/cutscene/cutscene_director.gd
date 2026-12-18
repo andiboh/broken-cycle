@@ -23,6 +23,8 @@
 class_name CutsceneDirector
 extends Node
 
+const ShopScreenScene := preload("res://presentation/shop/shop_screen.tscn")
+
 # How long the automatic tidy-up at the end of a cutscene lasts.
 const TIDY_UP_SECONDS := 0.5
 
@@ -43,6 +45,8 @@ var is_travelling: bool = false
 var _camera_home: Node2D
 # A GoToLocationStep waiting for the end of the cutscene.
 var _pending_trip: GoToLocationStep
+# The shop window, made by the first OpenShopStep (see _open_shop).
+var shop_screen: ShopScreen
 
 
 func setup(cutscene_runner: CutsceneRunner, dialogues: DialogueRunner, root: Node,
@@ -96,6 +100,8 @@ func _on_step_started(step: CutsceneStep) -> void:
 		# No step_finished() here: the runner is left with this map, and the
 		# map resumes the cutscene from the NEXT step after the battle.
 		Game.start_battle(step.battle, runner.cutscene, runner.step_index)
+	elif step is OpenShopStep:
+		_open_shop(step)
 	elif step is DialogueStep:
 		_waiting_for_dialogue = true
 		if not dialogue_runner.start(step.dialogue):
@@ -105,6 +111,20 @@ func _on_step_started(step: CutsceneStep) -> void:
 	else:
 		push_warning("CutsceneDirector: unknown step %s, skipping it." % step)
 		_step_done.call_deferred()
+
+
+# The shop window is made the first time a merchant opens it, so maps
+# without shops don't carry one. The scene goes on when the player leaves.
+func _open_shop(step: OpenShopStep) -> void:
+	if step.shop == null:
+		push_warning("CutsceneDirector: OpenShopStep without a shop, skipping it.")
+		_step_done.call_deferred()
+		return
+	if shop_screen == null:
+		shop_screen = ShopScreenScene.instantiate()
+		add_child(shop_screen)
+	shop_screen.closed.connect(_step_done, CONNECT_ONE_SHOT)
+	shop_screen.open(step.shop, Game.state, Game.database)
 
 
 func _move(step: MoveStep) -> void:

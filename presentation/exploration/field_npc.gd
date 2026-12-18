@@ -3,7 +3,9 @@
 # It blocks the way like a rock, and when the player stands close enough
 # (inside TalkArea) and presses "interact", the map asks it what to say.
 # What it says is pure data: a list of DialogueData, the first one whose
-# story conditions hold is used.
+# story conditions hold is used. Someone who must DO something when you
+# talk to them (a merchant opening the shop) has `cutscenes` too: an
+# available cutscene comes before the dialogues.
 class_name FieldNpc
 extends StaticBody2D
 
@@ -11,6 +13,8 @@ extends StaticBody2D
 @export var actor_id: StringName = &""
 @export var sprite_id: StringName = &"placeholder"
 @export var dialogues: Array[DialogueData] = []
+# Played instead of a dialogue when one of them is available (first wins).
+@export var cutscenes: Array[CutsceneData] = []
 # Whether the character is on the map at all depends on the story:
 #   appears_if_flag = &"feast_attacked" -> there only after the attack
 #   gone_if_flag    = &"bram_joined"    -> gone once Bram joined the party
@@ -33,6 +37,13 @@ func is_in_reach(body: Node2D) -> bool:
 
 func get_dialogue(state: GameState) -> DialogueData:
 	return DialogueData.pick(dialogues, state)
+
+
+func get_cutscene(state: GameState) -> CutsceneData:
+	for cutscene in cutscenes:
+		if cutscene != null and cutscene.is_available(state):
+			return cutscene
+	return null
 
 
 func should_be_present(state: GameState) -> bool:

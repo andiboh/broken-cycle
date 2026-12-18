@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/equipment_data.gd" id="1_equip"]
+[ext_resource type="Script" path="res://core/definitions/equipment_effect.gd" id="2_effect"]
+
+[sub_resource type="Resource" id="Effect_1"]
+script = ExtResource("2_effect")
+kind = 0
+stat = &"max_hp"
+value = 5
+description_key = "EQUIP_EFFECT_MAX_HP_5"
+
+[resource]
+script = ExtResource("1_equip")
+slot = 2
+rarity = 1
+effects = Array[ExtResource("2_effect")]([SubResource("Effect_1")])
+id = &"copper_amulet_uncommon"
+name_key = "ITEM_COPPER_AMULET_NAME"
+description_key = "ITEM_COPPER_AMULET_DESC"
+category = 1
+price = 150

@@ -44,6 +44,29 @@ static func stat_name(stat: StringName) -> String:
 	return tr_key(STAT_KEYS.get(stat, String(stat)))
 
 
+# What a piece of equipment gives and who can wear it, for the shop:
+#     "Attack +6 · Max HP +5% · For: Nemo"
+static func equipment_summary(item: EquipmentData, database: GameDatabase) -> String:
+	var parts: PackedStringArray = []
+	for stat in EquipmentData.STAT_NAMES:
+		var value: int = item.get(stat)
+		if value != 0:
+			parts.append("%s %+d" % [stat_name(stat), value])
+	for effect in item.effects:
+		if effect.description_key != "":
+			parts.append(tr_key(effect.description_key))
+		elif effect.kind == EquipmentEffect.Kind.STAT_PERCENT:
+			parts.append("%s %+d%%" % [stat_name(effect.stat), effect.value])
+	if item.allowed_characters.is_empty():
+		parts.append(tr_key("UI_FOR_EVERYONE"))
+	else:
+		var names: PackedStringArray = []
+		for id in item.allowed_characters:
+			names.append(member_name(id, database))
+		parts.append(tr_key("UI_FOR_WHO") % ", ".join(names))
+	return " · ".join(parts)
+
+
 # One line describing a save slot, for the Save page and the Load screen:
 #     "Slot 1 · Test meadow · Nemo Lv 3 · 0:12:05"
 static func slot_line(slot: int, summary: Dictionary, database: GameDatabase) -> String:

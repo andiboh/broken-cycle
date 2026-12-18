@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://presentation/shop/shop_screen.gd" id="1_shop"]
+[ext_resource type="Theme" path="res://presentation/ui/menu_theme.tres" id="2_theme"]
+
+[node name="ShopScreen" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_shop")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2_theme")
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.55)
+
+[node name="Nav" type="PanelContainer" parent="Root"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 146.0
+offset_bottom = 352.0
+
+[node name="Column" type="VBoxContainer" parent="Root/Nav"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ShopNameLabel" type="Label" parent="Root/Nav/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.45, 1)
+autowrap_mode = 3
+
+[node name="NavButtons" type="VBoxContainer" parent="Root/Nav/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Spacer" type="Control" parent="Root/Nav/Column"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScalesLabel" type="Label" parent="Root/Nav/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.45, 1)
+clip_text = true
+
+[node name="Content" type="PanelContainer" parent="Root"]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 8.0
+offset_right = 632.0
+offset_bottom = 352.0
+
+[node name="Column" type="VBoxContainer" parent="Root/Content"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TitleLabel" type="Label" parent="Root/Content/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.45, 1)
+theme_override_font_sizes/font_size = 14
+
+[node name="PageHolder" type="MarginContainer" parent="Root/Content/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Line" type="HSeparator" parent="Root/Content/Column"]
+layout_mode = 2
+
+[node name="HintLabel" type="Label" parent="Root/Content/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+autowrap_mode = 3
+max_lines_visible = 2

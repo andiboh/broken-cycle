@@ -144,3 +144,22 @@ func test_the_shop_signs_can_be_read() -> void:
 		map.examine(map.get_node(sign_name))
 		await _play_cutscene(map)
 		assert_false(map.cutscene_runner.is_running(), sign_name)
+
+
+# --- The store and the smithy ------------------------------------------------
+
+func test_talking_to_a_merchant_opens_the_shop_and_the_scene_waits() -> void:
+	var map := await _open_after_monument()
+	for npc_name in ["Storekeeper", "Smith"]:
+		map.talk_to(map.get_node(npc_name))
+		assert_true(map.cutscene_runner.is_running(), npc_name)
+		# The greeting first...
+		await wait_until(func(): return map.dialogue_runner.is_running(), 2.0)
+		map.dialogue_runner.advance()
+		# ...then the shop, and the scene waits for the player to leave.
+		var director: CutsceneDirector = map.get_node("%CutsceneDirector")
+		await wait_until(func(): return director.shop_screen != null and director.shop_screen.is_open(), 2.0)
+		assert_true(map.cutscene_runner.is_running(), "Still in the scene while shopping.")
+		director.shop_screen.close()
+		await wait_frames(2)
+		assert_false(map.cutscene_runner.is_running(), "Leaving the shop ends the scene.")
