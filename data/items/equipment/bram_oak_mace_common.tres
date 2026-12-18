@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/equipment_data.gd" id="1_equip"]
+
+[resource]
+script = ExtResource("1_equip")
+allowed_characters = Array[StringName]([&"bram"])
+attack = 4
+defense = 1
+id = &"bram_oak_mace_common"
+name_key = "ITEM_BRAM_OAK_MACE_NAME"
+description_key = "ITEM_BRAM_OAK_MACE_DESC"
+category = 1
+price = 90

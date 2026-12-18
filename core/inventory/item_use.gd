@@ -16,8 +16,8 @@ enum Check { OK, NOT_USABLE, NOT_IN_BAG, UNKNOWN_MEMBER, HP_FULL }
 
 
 static func check(state: GameState, member_id: StringName, item: ItemData, database: GameDatabase) -> Check:
-	# Only consumables that do something on the map. For now that means
-	# healing: a future "repellent" will be added here.
+	# Only consumables that heal someone. A repellent works on the whole
+	# party: it goes through use_repellent() instead.
 	if not item is ConsumableData or (item as ConsumableData).heal_hp <= 0:
 		return Check.NOT_USABLE
 	if not state.inventory.has(item.id):
@@ -44,3 +44,17 @@ static func use(state: GameState, member_id: StringName, item: ItemData, databas
 	member.current_hp = -1 if after >= max_hp else after
 	state.inventory.remove(item.id)
 	return after - before
+
+
+# A repellent protects the whole party, so it needs no member: it starts
+# (or tops up) the steps without random encounters and leaves the bag.
+# Two repellents don't add up: the longer protection wins, like
+# EncounterSystem.use_repellent. Returns false if refused.
+static func use_repellent(state: GameState, item: ItemData) -> bool:
+	if not item is ConsumableData or not (item as ConsumableData).is_repellent():
+		return false
+	if not state.inventory.has(item.id):
+		return false
+	state.repel_steps_left = maxi(state.repel_steps_left, (item as ConsumableData).repel_steps)
+	state.inventory.remove(item.id)
+	return true

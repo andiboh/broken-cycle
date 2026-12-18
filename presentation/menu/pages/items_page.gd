@@ -1,6 +1,7 @@
 # Items page: the bag, and potions used outside battle.
 #
 #   list of items  --press a potion-->  choose an ally  --press-->  heal
+#   list of items  --press a repellent-->  no fights for a while
 #
 # The healing itself is ItemUse (core/inventory/item_use.gd).
 class_name ItemsPage
@@ -74,6 +75,11 @@ func _build_ally_list() -> void:
 
 
 func _on_item_pressed(item: ItemData) -> void:
+	# A repellent is for the whole party: no ally to choose.
+	if item is ConsumableData and (item as ConsumableData).is_repellent():
+		var used := ItemUse.use_repellent(state, item)
+		refresh_with_message(tr("UI_REPELLENT_USED") if used else tr("UI_NOT_USABLE_HERE"))
+		return
 	if not item is ConsumableData or (item as ConsumableData).heal_hp <= 0:
 		hint_changed.emit(tr("UI_NOT_USABLE_HERE"))
 		return

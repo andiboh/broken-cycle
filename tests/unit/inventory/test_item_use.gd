@@ -51,3 +51,34 @@ func test_current_hp_never_above_max() -> void:
 	lin.current_hp = 500
 	assert_eq(Progression.current_hp(lin, db), 80)
 	assert_eq(Progression.max_hp(lin, db), 80)
+
+
+# --- Repellent: for the whole party, used from the pause menu -----------------
+
+func test_a_repellent_stops_random_encounters_for_a_while() -> void:
+	var repellent: ConsumableData = db.get_item(&"repellent")
+	state.inventory.add(repellent.id, 2)
+	assert_true(repellent.is_repellent())
+	assert_false(repellent.usable_in_battle(), "Never in battle.")
+	assert_true(ItemUse.use_repellent(state, repellent))
+	assert_eq(state.repel_steps_left, repellent.repel_steps)
+	assert_eq(state.inventory.count(repellent.id), 1)
+
+
+func test_two_repellents_do_not_add_up() -> void:
+	var repellent: ConsumableData = db.get_item(&"repellent")
+	state.inventory.add(repellent.id, 2)
+	state.repel_steps_left = 30
+	ItemUse.use_repellent(state, repellent)
+	ItemUse.use_repellent(state, repellent)
+	assert_eq(state.repel_steps_left, repellent.repel_steps, "The longer protection wins.")
+
+
+func test_a_potion_is_not_a_repellent() -> void:
+	assert_false(ItemUse.use_repellent(state, potion))
+	assert_eq(state.inventory.count(potion.id), 2, "Nothing changed.")
+
+
+func test_no_repellent_in_the_bag_is_refused() -> void:
+	assert_false(ItemUse.use_repellent(state, db.get_item(&"repellent")))
+	assert_eq(state.repel_steps_left, 0)

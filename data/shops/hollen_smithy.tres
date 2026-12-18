@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/shop_data.gd" id="1_shop"]
+[ext_resource type="Script" path="res://core/definitions/item_data.gd" id="2_item"]
+[ext_resource type="Resource" path="res://data/items/equipment/nemo_traveler_sword_common.tres" id="i0"]
+[ext_resource type="Resource" path="res://data/items/equipment/bram_oak_mace_common.tres" id="i1"]
+[ext_resource type="Resource" path="res://data/items/equipment/lin_wind_dagger_common.tres" id="i2"]
+[ext_resource type="Resource" path="res://data/items/equipment/leather_jerkin_common.tres" id="i3"]
+[ext_resource type="Resource" path="res://data/items/equipment/copper_amulet_uncommon.tres" id="i4"]
+
+[resource]
+script = ExtResource("1_shop")
+id = &"hollen_smithy"
+name_key = "SHOP_HOLLEN_SMITHY_NAME"
+items_for_sale = Array[ExtResource("2_item")]([ExtResource("i0"), ExtResource("i1"), ExtResource("i2"), ExtResource("i3"), ExtResource("i4")])

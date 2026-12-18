@@ -189,8 +189,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		examine(thing)
 
 
-# Starts the NPC's dialogue and stops the player while it runs.
+# Starts the NPC's dialogue and stops the player while it runs. An NPC
+# with a cutscene (a merchant) plays that instead.
 func talk_to(npc: FieldNpc) -> void:
+	var cutscene := npc.get_cutscene(Game.state)
+	if cutscene != null:
+		play_cutscene(cutscene)
+		return
 	if dialogue_runner.start(npc.get_dialogue(Game.state)):
 		player.can_move = false
 

@@ -27,6 +27,8 @@
 [ext_resource type="Script" path="res://presentation/cutscene/cutscene_director.gd" id="25_uortg"]
 [ext_resource type="PackedScene" path="res://presentation/menu/pause_menu.tscn" id="26_onda5"]
 [ext_resource type="Script" path="res://presentation/menu/pause_menu.gd" id="27_27mlt"]
+[ext_resource type="Resource" path="res://data/cutscenes/chapter_1/hollen_store.tres" id="40_store"]
+[ext_resource type="Resource" path="res://data/cutscenes/chapter_1/hollen_smithy.tres" id="41_smithy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sk157"]
 size = Vector2(104, 92)
@@ -393,3 +395,17 @@ script = ExtResource("25_uortg")
 unique_name_in_owner = true
 layer = 20
 script = ExtResource("27_27mlt")
+
+[node name="Storekeeper" parent="." instance=ExtResource("15_5g47w")]
+position = Vector2(112, 196)
+script = ExtResource("16_106f7")
+actor_id = &"storekeeper"
+sprite_id = &"field_hollen_storekeeper"
+cutscenes = Array[ExtResource("5_faojp")]([ExtResource("40_store")])
+
+[node name="Smith" parent="." instance=ExtResource("15_5g47w")]
+position = Vector2(672, 196)
+script = ExtResource("16_106f7")
+actor_id = &"smith"
+sprite_id = &"field_hollen_smith"
+cutscenes = Array[ExtResource("5_faojp")]([ExtResource("41_smithy")])

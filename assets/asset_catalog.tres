@@ -51,5 +51,7 @@ entries = Dictionary[StringName, String]({
 &"field_statue_chosen_b": "res://assets/atlas/statue_chosen_b.tres",
 &"field_hollen_guard": "res://assets/time_fantasy/field/military_01.png",
 &"field_hollen_old_man": "res://assets/time_fantasy/field/npc_04.png",
-&"field_hollen_woman": "res://assets/time_fantasy/field/npc_09.png"
+&"field_hollen_woman": "res://assets/time_fantasy/field/npc_09.png",
+&"field_hollen_storekeeper": "res://assets/time_fantasy/field/npc_25.png",
+&"field_hollen_smith": "res://assets/time_fantasy/field/npc_20.png"
 })
