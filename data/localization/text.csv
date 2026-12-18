@@ -362,8 +362,6 @@ TREE_BRAM_ROCK_FIST_NAME,Rock Fist,Pugno di roccia
 TREE_BRAM_ROCK_FIST_DESC,Learn Rock Fist.,Impara Pugno di roccia.
 LOCATION_BRENNA_WOODS,Brenna Woods,Bosco di Brenna
 LOCATION_HOLLEN_HILLS,Hollen Hills,Colline di Hollen
-DLG_HOLLEN_ROAD_AHEAD_1,"The town is past that hill. We'll get there soon, I promise.","Il borgo è oltre quella collina. Ci arriviamo presto, promesso."
-DLG_HOLLEN_ROAD_AHEAD_2,(The road to the town is still being built.),(La strada per il borgo è ancora in costruzione.)
 DLG_WOODS_INTRO_1,Brenna Woods. When we were kids we weren't allowed past the old stump.,Il Bosco di Brenna. Da piccoli non potevamo andare oltre il vecchio ceppo.
 DLG_WOODS_INTRO_2,And you went past it anyway.,E tu ci andavi lo stesso.
 DLG_WOODS_INTRO_3,"Exactly, I know the way. But the beasts here aren't what they used to be.","Appunto, conosco la strada. Però le bestie qui non sono più quelle di una volta."
@@ -373,3 +371,25 @@ DLG_WOODS_CHEST_FOUND_1,Inside the chest: 2 Potions.,Nel forziere: 2 Pozioni.
 DLG_HILLS_CHEST_FOUND_1,Inside the chest: 40 Scales.,Nel forziere: 40 Scaglie.
 DLG_HOLLEN_SIGN_1,← Brenna · Hollen Hills →,← Brenna · Colline di Hollen →
 DLG_OPEN_AREA_SPRING_1,The water is cool and clear. The party gets its strength back.,L'acqua è fresca e limpida. Il gruppo recupera le forze.
+LOCATION_HOLLEN,Hollen,Hollen
+CHAR_GUARD,Guard,Guardia
+CHAR_OLD_MAN,Old man,Anziano
+DLG_HOLLEN_EAST_CLOSED_1,Let's rest and get ready first. Then we go on.,Prima riposiamo e ci prepariamo. Poi proseguiamo.
+DLG_HOLLEN_EAST_CLOSED_2,(The road east is still being built.),(La strada verso est è ancora in costruzione.)
+DLG_HOLLEN_MONUMENT_ARRIVE_1,"Hollen! Real beds, warm bread... and what's that?","Hollen! Letti veri, pane caldo... e quello cos'è?"
+DLG_HOLLEN_MONUMENT_LOOK_1,The monument to the failed cycle. The chosen from last time.,Il monumento al ciclo fallito. Gli eletti dell'ultima volta.
+DLG_HOLLEN_MONUMENT_LOOK_2,And the one with no face is the traitor. His name is never spoken.,E quello senza volto è il traditore. Il suo nome non si pronuncia.
+DLG_HOLLEN_MONUMENT_LOOK_3,"They chiselled his face away, so that nobody would remember it.","Gli hanno scalpellato via la faccia, così nessuno se la ricorda."
+DLG_HOLLEN_MONUMENT_VOICE_1,— — — — !,— — — — !
+DLG_HOLLEN_MONUMENT_VOICE_2,(A voice... shouting a name. I can't make it out.),(Una voce... grida un nome. Non riesco a capirlo.)
+DLG_HOLLEN_MONUMENT_AFTER_1,"Hey, Nemo! Scared of a statue?","Ehi, Nemo! Ti fa paura una statua?"
+DLG_HOLLEN_MONUMENT_AFTER_2,You've gone pale. Are you all right?,Sei impallidito. Ti senti bene?
+DLG_HOLLEN_MONUMENT_AFTER_3,...Yes. Just tired.,...Sì. Solo un po' di stanchezza.
+DLG_HOLLEN_MONUMENT_AFTER_4,Then the inn comes first. The road can wait.,Allora prima la locanda. La strada può aspettare.
+DLG_HOLLEN_MONUMENT_EXAMINE_1,"(The chosen of the failed cycle, carved in stone. Only one of them no longer has a face.)","(Gli eletti del ciclo fallito, scolpiti nella pietra. Uno solo non ha più il volto.)"
+DLG_HOLLEN_SIGN_STORE_1,Hollen Store · Potions and travel goods,Bottega di Hollen · Pozioni e articoli da viaggio
+DLG_HOLLEN_SIGN_SMITH_1,Smithy · Weapons and armour,Armaiolo · Armi e armature
+DLG_HOLLEN_SIGN_INN_1,The Sleeping Hill · Inn,Locanda della Collina Addormentata
+DLG_HOLLEN_GUARD_1,Welcome to Hollen. We shut the gate at night now: the Blackfrost has reached the hills.,Benvenuti a Hollen. Di notte ora chiudiamo il cancello: il Blackfrost è arrivato fino alle colline.
+DLG_HOLLEN_OLD_MAN_1,"The faceless one's name? We don't say it, lad. It brings bad luck, and we've had plenty.","Il nome di quello senza volto? Non si dice, ragazzo. Porta sfortuna, e qui ne abbiamo già abbastanza."
+DLG_HOLLEN_WOMAN_1,"The east road? Since the black frost came, nobody takes it gladly.","La strada a est? Da quando c'è il gelo nero, nessuno la prende volentieri."

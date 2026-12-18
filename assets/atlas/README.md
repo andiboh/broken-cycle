@@ -15,3 +15,4 @@ them, like every other picture.
 | `chest_closed.tres`, `chest_open.tres` | `tiles/outside.png` | Stand-in chests (a banded crate, an open box): the bought packs have no real chest yet |
 | `sign_wood.tres` | `tiles/outside.png` | A wooden signpost |
 | `spring_pool.tres` | `tiles/water.png` | A small pond, the healing spring of the open area |
+| `statue_chosen_a.tres`, `statue_chosen_b.tres` | `tiles/dungeon.png` | Two winged stone statues: the chosen of the failed cycle on the Hollen monument (stand-ins) |

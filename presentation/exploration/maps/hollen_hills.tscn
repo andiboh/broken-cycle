@@ -7,7 +7,6 @@
 [ext_resource type="Script" path="res://presentation/exploration/field_prop.gd" id="5_j11rv"]
 [ext_resource type="Script" path="res://presentation/exploration/map_exit.gd" id="6_wj31x"]
 [ext_resource type="Script" path="res://presentation/exploration/map_entry.gd" id="7_7j8sm"]
-[ext_resource type="Resource" path="res://data/cutscenes/chapter_1/hollen_road_ahead.tres" id="8_v44qw"]
 [ext_resource type="PackedScene" path="res://presentation/exploration/field_player.tscn" id="9_icye2"]
 [ext_resource type="PackedScene" path="res://presentation/dialogue/dialogue_box.tscn" id="11_vncvf"]
 [ext_resource type="Script" path="res://presentation/exploration/field_interactable.gd" id="12_240gr"]
@@ -182,8 +181,8 @@ facing = 2
 [node name="ExitEast" type="Area2D" parent="." unique_id=632910483]
 position = Vector2(1020, 248)
 script = ExtResource("6_wj31x")
-required_flag = &"hollen_town_open"
-closed_cutscene = ExtResource("8_v44qw")
+target_location = &"hollen"
+target_entry = &"from_hills"
 
 [node name="Shape" type="CollisionShape2D" parent="ExitEast" unique_id=780144376]
 shape = SubResource("RectangleShape2D_5h8hh")

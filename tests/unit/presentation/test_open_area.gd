@@ -92,13 +92,12 @@ func test_the_hills_lead_back_to_the_woods() -> void:
 	assert_eq(Game.arrival_entry, &"from_hills")
 
 
-# The town does not exist yet: the road east stops with a short scene.
-func test_the_road_to_the_town_is_closed_for_now() -> void:
+# Past the hills the road reaches the town of Hollen.
+func test_the_hills_lead_on_to_hollen() -> void:
 	var hills := _open(HillsFile)
 	await wait_frames(2)
-	var east: MapExit = hills.get_node("ExitEast")
-	assert_false(east.is_open(Game.state))
-	assert_not_null(east.closed_cutscene)
+	assert_eq(await _walk_through(hills, "ExitEast"), Game.LOCATION_SCENES[&"hollen"])
+	assert_eq(Game.arrival_entry, &"from_hills")
 
 
 # Every exit that leads to these maps finds its arrival spot there, and
@@ -107,7 +106,7 @@ func test_every_arrival_spot_exists() -> void:
 	var expected := {
 		BrennaFile: [&"from_woods"],
 		WoodsFile: [&"from_brenna", &"from_hills"],
-		HillsFile: [&"from_woods"],
+		HillsFile: [&"from_woods", &"to_town"],
 	}
 	for file in expected:
 		var map := _open(file)
