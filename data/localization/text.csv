@@ -424,3 +424,20 @@ UI_SHOP_NOTHING_TO_SELL,Nothing to sell.,Niente da vendere.
 UI_FOR_EVERYONE,For everyone,Per tutti
 UI_FOR_WHO,For: %s,Per: %s
 UI_REPELLENT_USED,The repellent works: no wild beasts for a while.,Il repellente fa effetto: niente bestie selvatiche per un po'.
+UI_YES,Yes,Sì
+UI_NO,No,No
+UI_INN_QUESTION,Sleep here for %d Scales?,Dormire qui per %d Scaglie?
+CHAR_INNKEEPER,Innkeeper,Locandiere
+DLG_HOLLEN_INN_HELLO_1,"Welcome to the Sleeping Hill. A warm bed and a quiet night, for the whole party.","Benvenuti alla Collina Addormentata. Un letto caldo e una notte tranquilla, per tutto il gruppo."
+DLG_HOLLEN_INN_NIGHT_1,"(That night, at the inn.)","(Quella notte, alla locanda.)"
+DLG_HOLLEN_INN_NIGHT_2,Bram... are you awake?,Bram... sei sveglio?
+DLG_HOLLEN_INN_NIGHT_3,I am now.,Adesso sì.
+DLG_HOLLEN_INN_NIGHT_4,Remember the lanterns in Brenna? A thread of magic and they lit up. Now we need a flint.,Ti ricordi le lanterne di Brenna? Bastava un filo di magia e si accendevano. Adesso serve la pietra focaia.
+DLG_HOLLEN_INN_NIGHT_5,And the fields give half what they used to. The black frost comes a little closer every winter.,E i campi danno la metà di prima. Il gelo nero arriva un po' più vicino ogni inverno.
+DLG_HOLLEN_INN_NIGHT_6,"Everyone says this time the cycle will be mended. They said it last time too, didn't they?","Tutti dicono che stavolta il ciclo verrà purificato. Lo dicevano anche l'altra volta, no?"
+DLG_HOLLEN_INN_NIGHT_7,Last time there was a traitor.,L'altra volta c'era un traditore.
+DLG_HOLLEN_INN_NIGHT_8,"And what if the traitor wasn't the problem? What if we're just not enough? I'm... not you, Bram.","E se il problema non fosse il traditore? Se fossimo noi a non bastare? Io... non sono te, Bram."
+DLG_HOLLEN_INN_NIGHT_9,No. You're faster. And you talk more.,No. Sei più veloce. E parli di più.
+DLG_HOLLEN_INN_NIGHT_10,...Idiot.,...Idiota.
+DLG_HOLLEN_INN_NIGHT_11,"We'll go to your shrine. Together. Then we'll see. Sleep, Lin.","Andremo al tuo santuario. Insieme. Poi si vedrà. Dormi, Lin."
+DLG_HOLLEN_INN_NIGHT_12,(Mending the cycle... Why does it feel like I've heard those words before?),(Purificare il ciclo... Perché mi sembra di averlo già sentito dire?)

@@ -11,6 +11,8 @@
 #   EffectStep    -> sparks and a short glow on a character
 #   GoToLocationStep -> darkens the screen; the trip to the other map
 #                    happens when the cutscene ends
+#   OpenShopStep  -> opens a shop window, goes on when the player leaves
+#   InnStep       -> asks "sleep here?", pays, full HP, leaves the screen dark
 #   BattleStep    -> asks Game to start the battle; the map is left, and the
 #                    cutscene goes on when the map is rebuilt after the fight
 #
@@ -25,6 +27,9 @@ extends Node
 
 const ShopScreenScene := preload("res://presentation/shop/shop_screen.tscn")
 
+# A night at the inn: how long the screen takes to go dark, and stays dark.
+const INN_FADE_SECONDS := 0.8
+const INN_NIGHT_SECONDS := 1.0
 # How long the automatic tidy-up at the end of a cutscene lasts.
 const TIDY_UP_SECONDS := 0.5
 
@@ -47,6 +52,8 @@ var _camera_home: Node2D
 var _pending_trip: GoToLocationStep
 # The shop window, made by the first OpenShopStep (see _open_shop).
 var shop_screen: ShopScreen
+# The Yes/No window, made the first time the game asks something.
+var choice_prompt: ChoicePrompt
 
 
 func setup(cutscene_runner: CutsceneRunner, dialogues: DialogueRunner, root: Node,
@@ -102,6 +109,8 @@ func _on_step_started(step: CutsceneStep) -> void:
 		Game.start_battle(step.battle, runner.cutscene, runner.step_index)
 	elif step is OpenShopStep:
 		_open_shop(step)
+	elif step is InnStep:
+		_rest_at_inn(step)
 	elif step is DialogueStep:
 		_waiting_for_dialogue = true
 		if not dialogue_runner.start(step.dialogue):
@@ -125,6 +134,37 @@ func _open_shop(step: OpenShopStep) -> void:
 		add_child(shop_screen)
 	shop_screen.closed.connect(_step_done, CONNECT_ONE_SHOT)
 	shop_screen.open(step.shop, Game.state, Game.database)
+
+
+# A night at the inn: ask, pay (Inn.rest), the screen goes dark.
+# Saying no, or not having the Scales, simply ends the step.
+func _rest_at_inn(step: InnStep) -> void:
+	var prompt := _get_choice_prompt()
+	prompt.ask(tr("UI_INN_QUESTION") % step.price, tr("UI_YES"), tr("UI_NO"))
+	if not await prompt.answered:
+		_step_done()
+		return
+	if not Inn.rest(Game.state, step.price):
+		prompt.tell(tr("UI_SHOP_NOT_ENOUGH_SCALES"), tr("UI_OK"))
+		await prompt.answered
+		_step_done()
+		return
+	if step.rested_flag != &"":
+		Game.state.set_flag(step.rested_flag)
+	# The screen stays dark: the next steps can tell "that night" on a
+	# black screen, then a FadeStep brings the morning back (and if the
+	# data forgets it, the tidy-up at the end of the cutscene does).
+	screen_fade.fade(true, INN_FADE_SECONDS)
+	await screen_fade.fade_finished
+	await get_tree().create_timer(INN_NIGHT_SECONDS).timeout
+	_step_done()
+
+
+func _get_choice_prompt() -> ChoicePrompt:
+	if choice_prompt == null:
+		choice_prompt = ChoicePrompt.new()
+		add_child(choice_prompt)
+	return choice_prompt
 
 
 func _move(step: MoveStep) -> void:

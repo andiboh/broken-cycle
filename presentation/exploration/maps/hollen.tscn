@@ -29,6 +29,7 @@
 [ext_resource type="Script" path="res://presentation/menu/pause_menu.gd" id="27_27mlt"]
 [ext_resource type="Resource" path="res://data/cutscenes/chapter_1/hollen_store.tres" id="40_store"]
 [ext_resource type="Resource" path="res://data/cutscenes/chapter_1/hollen_smithy.tres" id="41_smithy"]
+[ext_resource type="Resource" path="res://data/cutscenes/chapter_1/hollen_inn.tres" id="42_inn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sk157"]
 size = Vector2(104, 92)
@@ -409,3 +410,10 @@ script = ExtResource("16_106f7")
 actor_id = &"smith"
 sprite_id = &"field_hollen_smith"
 cutscenes = Array[ExtResource("5_faojp")]([ExtResource("41_smithy")])
+
+[node name="Innkeeper" parent="." instance=ExtResource("15_5g47w")]
+position = Vector2(344, 300)
+script = ExtResource("16_106f7")
+actor_id = &"innkeeper"
+sprite_id = &"field_hollen_innkeeper"
+cutscenes = Array[ExtResource("5_faojp")]([ExtResource("42_inn")])

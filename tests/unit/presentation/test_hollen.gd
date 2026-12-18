@@ -163,3 +163,72 @@ func test_talking_to_a_merchant_opens_the_shop_and_the_scene_waits() -> void:
 		director.shop_screen.close()
 		await wait_frames(2)
 		assert_false(map.cutscene_runner.is_running(), "Leaving the shop ends the scene.")
+
+
+# --- The inn -------------------------------------------------------------------
+
+# Talks to the innkeeper, closes the greeting and answers the question.
+func _ask_the_innkeeper(map: Node2D, yes: bool) -> CutsceneDirector:
+	map.talk_to(map.get_node("Innkeeper"))
+	await wait_until(func(): return map.dialogue_runner.is_running(), 2.0)
+	map.dialogue_runner.advance()
+	var director: CutsceneDirector = map.get_node("%CutsceneDirector")
+	await wait_until(func(): return director.choice_prompt != null and director.choice_prompt.is_open(), 2.0)
+	director.choice_prompt._answer(yes)
+	return director
+
+
+func test_a_night_at_the_inn_heals_the_party_for_twenty_scales() -> void:
+	var map := await _open_after_monument()
+	Game.state.inventory.add_scales(50 - Game.state.inventory.scales)
+	for member in Game.state.members:
+		member.current_hp = 1
+	await _ask_the_innkeeper(map, true)
+	await _play_cutscene(map, 10.0)
+	assert_eq(Game.state.inventory.scales, 30)
+	for member in Game.state.members:
+		assert_eq(member.current_hp, -1, "%s back to full." % member.id)
+	assert_true(Game.state.has_flag(&"rested_hollen_inn"))
+
+
+func test_saying_no_costs_nothing() -> void:
+	var map := await _open_after_monument()
+	var before := Game.state.inventory.scales
+	await _ask_the_innkeeper(map, false)
+	await wait_until(func(): return not map.cutscene_runner.is_running(), 2.0)
+	assert_false(map.cutscene_runner.is_running())
+	assert_eq(Game.state.inventory.scales, before)
+	assert_false(Game.state.has_flag(&"rested_hollen_inn"))
+
+
+func test_without_scales_the_innkeeper_says_so() -> void:
+	var map := await _open_after_monument()
+	Game.state.inventory.spend_scales(Game.state.inventory.scales)
+	var director := await _ask_the_innkeeper(map, true)
+	await wait_until(func(): return director.choice_prompt.is_open(), 2.0)
+	assert_eq(director.choice_prompt._label.text, tr("UI_SHOP_NOT_ENOUGH_SCALES"))
+	director.choice_prompt._answer(true)
+	await wait_until(func(): return not map.cutscene_runner.is_running(), 2.0)
+	assert_false(Game.state.has_flag(&"rested_hollen_inn"))
+
+
+# The first night, Bram and Lin talk in the dark; never again after that.
+func test_the_first_night_has_a_scene_and_only_the_first() -> void:
+	var map := await _open_after_monument()
+	Game.state.inventory.add_scales(100)
+	await _ask_the_innkeeper(map, true)
+	await wait_until(func(): return map.dialogue_runner.is_running(), 6.0)
+	assert_eq(map.dialogue_runner.dialogue.id, &"dlg_hollen_inn_night")
+	await _play_cutscene(map, 10.0)
+	assert_true(Game.state.has_flag(&"seen_hollen_inn_night"))
+	assert_false(map.get_node("%CutsceneDirector").screen_fade.is_covering(), "Morning: the picture is back.")
+
+	await _ask_the_innkeeper(map, true)
+	var saw_the_night := false
+	var start := Time.get_ticks_msec()
+	while map.cutscene_runner.is_running() and Time.get_ticks_msec() - start < 8000:
+		if map.dialogue_runner.is_running():
+			saw_the_night = true
+			map.dialogue_runner.advance()
+		await wait_frames(1)
+	assert_false(saw_the_night, "Second night: just sleep.")
