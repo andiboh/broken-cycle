@@ -48,6 +48,8 @@ func _ready() -> void:
 	# keyboard hint. Every map gets them from here, so no map can forget.
 	if TouchControls.are_wanted():
 		add_touch_controls()
+	# Nemo, or the member walking alone in a shrine trial.
+	player.use_leader(Game.state.field_leader())
 	_place_player()
 	# Tells the game where we are; a new place also writes the autosave.
 	Game.enter_location(location_id, player.position)
@@ -120,6 +122,27 @@ func find_entry(entry_id: StringName) -> MapEntry:
 		if entry.entry_id == entry_id:
 			return entry
 	return null
+
+
+# A member goes on alone (SoloStep), or the party is together again.
+# The player takes the look of that member; with `take_place_of` it also
+# steps into the place of that actor, who leaves the map.
+func lead_with(member_id: StringName, take_place_of: StringName = &"") -> void:
+	if not Game.state.set_solo(member_id):
+		push_warning("Map '%s': '%s' is not in the party." % [location_id, member_id])
+		return
+	player.use_leader(Game.state.field_leader())
+	if take_place_of == &"":
+		return
+	var actor := _director.find_actor(take_place_of)
+	if actor == null:
+		push_warning("Map '%s': no actor '%s' to take the place of." % [location_id, take_place_of])
+		return
+	player.position = actor.position
+	if actor.has_method(&"set_present"):
+		actor.set_present(false)
+	else:
+		actor.visible = false
 
 
 func _on_exit_entered(exit: MapExit) -> void:

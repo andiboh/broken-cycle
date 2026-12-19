@@ -221,3 +221,33 @@ func test_summary_for_the_save_screens() -> void:
 	assert_eq(summary.leader_level, 4)
 	assert_eq(summary.member_count, 4)
 	assert_eq(summary.play_time_seconds, 125.0)
+
+
+# --- Walking alone (shrine trials) ----------------------------------------------
+
+func test_nemo_leads_unless_someone_walks_alone() -> void:
+	var state := GameState.new()
+	state.add_member(&"nemo")
+	state.add_member(&"lin")
+	assert_eq(state.field_leader(), &"nemo")
+	assert_true(state.set_solo(&"lin"))
+	assert_eq(state.field_leader(), &"lin")
+	assert_true(state.set_solo(&""))
+	assert_eq(state.field_leader(), &"nemo")
+
+
+func test_only_a_member_can_walk_alone() -> void:
+	var state := GameState.new()
+	state.add_member(&"nemo")
+	assert_false(state.set_solo(&"lin"), "Lin has not joined yet.")
+	assert_eq(state.solo_member_id, &"")
+
+
+func test_walking_alone_is_saved() -> void:
+	var state := GameState.new()
+	state.add_member(&"nemo")
+	state.add_member(&"lin")
+	state.set_solo(&"lin")
+	var loaded := GameState.from_dict(JSON.parse_string(JSON.stringify(state.to_dict())))
+	assert_eq(loaded.solo_member_id, &"lin")
+	assert_eq(GameState.from_dict({"save_version": 5}).solo_member_id, &"", "Old saves: together.")

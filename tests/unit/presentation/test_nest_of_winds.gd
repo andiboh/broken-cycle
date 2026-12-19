@@ -1,0 +1,118 @@
+# Chapter I, sixth segment: the Nest of Winds, Lin's shrine on top of the
+# ridge. This first step checks the map: the way up from the tunnel, the
+# arrival scene where Lin goes on alone while Nemo and Bram wait at the
+# threshold, and the way back that stays closed during the trial.
+extends GutTest
+
+const NestFile := preload("res://presentation/exploration/maps/nest_of_winds.tscn")
+
+var _saved_state: GameState
+var _saved_saves: SaveSystem
+
+
+func before_each() -> void:
+	_saved_state = Game.state
+	_saved_saves = Game.saves
+	Game.state = GameState.from_new_game(load(Game.NEW_GAME_PATH))
+	Game.state.add_member(&"bram")
+	Game.state.add_member(&"lin")
+	for flag in [&"brothers_joined", &"seen_tunnel_intro", &"beat_stormfang_wolf"]:
+		Game.state.set_flag(flag)
+	Game.saves = SaveSystem.new("user://test_saves")
+	Game.saves.delete_save(Game.AUTOSAVE_SLOT)
+	Game.scene_changes_enabled = false
+	Game.requested_scene = ""
+	Game.clear_arrival()
+
+
+func after_each() -> void:
+	Game.scene_changes_enabled = true
+	Game.requested_scene = ""
+	Game.clear_arrival()
+	Game.saves.delete_save(Game.AUTOSAVE_SLOT)
+	Game.saves = _saved_saves
+	Game.state = _saved_state
+
+
+func _open() -> Node2D:
+	var map: Node2D = NestFile.instantiate()
+	add_child_autofree(map)
+	await wait_frames(2)
+	return map
+
+
+func _play_cutscene(map: Node2D, timeout: float = 30.0) -> void:
+	await wait_until(func():
+		if map.dialogue_runner.is_running():
+			map.dialogue_runner.advance()
+		return not map.cutscene_runner.is_running(), timeout)
+
+
+func _walk_through(map: Node2D, exit_name: String) -> String:
+	map.exits_ready = true
+	var exit: MapExit = map.get_node(exit_name)
+	exit.player_entered.emit(exit)
+	await wait_until(func(): return Game.requested_scene != "", 2.0)
+	return Game.requested_scene
+
+
+func test_the_nest_is_a_known_place() -> void:
+	Game.state.set_flag(&"lin_trial_started")
+	assert_true(Game.LOCATION_SCENES.has(&"nest_of_winds"))
+	var map: Node2D = await _open()
+	assert_eq(map.location_id, &"nest_of_winds")
+	assert_not_null(map.find_entry(&"from_tunnel"))
+
+
+func test_arriving_lin_goes_on_alone() -> void:
+	Game.arrival_entry = &"from_tunnel"
+	var map: Node2D = await _open()
+	assert_true(map.cutscene_runner.is_running(), "The arrival plays by itself.")
+	assert_eq(map.cutscene_runner.cutscene.id, &"nest_arrival")
+	await _play_cutscene(map)
+	assert_true(Game.state.has_flag(&"lin_trial_started"))
+	assert_eq(Game.state.solo_member_id, &"lin")
+	assert_eq(map.player.actor_id, &"lin", "The player walks with Lin.")
+	assert_eq(map.player.position, map.get_node("LinArrival").position, "Lin's place at the threshold.")
+	assert_false(map.get_node("LinArrival").is_present())
+	assert_false(map.get_node("BramArrival").is_present())
+	assert_true(map.get_node("NemoWaiting").is_present(), "Nemo waits.")
+	assert_true(map.get_node("BramWaiting").is_present(), "Bram waits.")
+	assert_true(map.player.can_move)
+
+
+func test_the_arrival_plays_once() -> void:
+	Game.state.set_flag(&"lin_trial_started")
+	Game.state.set_solo(&"lin")
+	var map: Node2D = await _open()
+	assert_false(map.cutscene_runner.is_running())
+	assert_eq(map.player.actor_id, &"lin", "Loading a save in the trial: still Lin alone.")
+
+
+func test_no_way_back_during_the_trial() -> void:
+	Game.state.set_flag(&"lin_trial_started")
+	Game.state.set_solo(&"lin")
+	var map: Node2D = await _open()
+	var south: MapExit = map.get_node("ExitSouth")
+	assert_false(south.is_open(Game.state))
+	map.exits_ready = true
+	south.player_entered.emit(south)
+	assert_eq(map.cutscene_runner.cutscene.id, &"nest_trial_not_done")
+	await _play_cutscene(map)
+	assert_eq(Game.requested_scene, "", "Lin stays.")
+
+
+func test_together_the_way_back_leads_to_the_tunnel() -> void:
+	Game.state.set_flag(&"lin_trial_started")
+	var map: Node2D = await _open()
+	assert_eq(await _walk_through(map, "ExitSouth"), Game.LOCATION_SCENES[&"whispering_tunnel_hall"])
+	assert_eq(Game.arrival_entry, &"from_shrine")
+
+
+func test_the_ones_waiting_talk() -> void:
+	Game.state.set_flag(&"lin_trial_started")
+	Game.state.set_solo(&"lin")
+	var map: Node2D = await _open()
+	for name in ["NemoWaiting", "BramWaiting"]:
+		var npc: FieldNpc = map.get_node(name)
+		assert_not_null(npc.get_dialogue(Game.state), name)

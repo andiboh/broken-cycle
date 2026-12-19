@@ -152,3 +152,17 @@ func test_fragments_reach_the_battle() -> void:
 	state.transformation_fragments = 3
 	var battle := Battle.new(BattleParty.prepare(encounter, state, database))
 	assert_eq(battle.find(&"lin").transformation_fragments, 3)
+
+
+# A member walking alone (a shrine trial) fights alone: nobody else in the
+# field and nobody on the bench to swap in.
+func test_a_member_alone_fights_alone() -> void:
+	state.add_member(&"bram")
+	state.add_member(&"lin")
+	assert_true(state.set_solo(&"lin"))
+	var setup := BattleParty.prepare(encounter, state, database)
+	assert_eq(setup.party.size(), 1)
+	assert_eq(setup.party[0].id, &"lin")
+	assert_true(setup.bench.is_empty(), "No one to swap in.")
+	state.set_solo(&"")
+	assert_eq(BattleParty.prepare(encounter, state, database).party.size(), 3, "Together again.")

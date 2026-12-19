@@ -2,21 +2,21 @@
 
 [ext_resource type="Script" path="res://core/definitions/cutscene_data.gd" id="1_data"]
 [ext_resource type="Script" path="res://core/definitions/cutscene_step.gd" id="2_step"]
-[ext_resource type="Script" path="res://core/definitions/dialogue_step.gd" id="e0"]
-[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_tunnel_shrine_closed.tres" id="e1"]
-[ext_resource type="Script" path="res://core/definitions/move_step.gd" id="e2"]
+[ext_resource type="Script" path="res://core/definitions/dialogue_step.gd" id="e2"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_nest_not_ready.tres" id="e3"]
+[ext_resource type="Script" path="res://core/definitions/move_step.gd" id="e4"]
 
 [sub_resource type="Resource" id="Resource_s0"]
-script = ExtResource("e0")
-dialogue = ExtResource("e1")
+script = ExtResource("e2")
+dialogue = ExtResource("e3")
 
 [sub_resource type="Resource" id="Resource_s1"]
-script = ExtResource("e2")
-actor_id = &"nemo"
-offset = Vector2(0, 20)
+script = ExtResource("e4")
+actor_id = &"lin"
+offset = Vector2(0, 24)
 speed = 80.0
 
 [resource]
 script = ExtResource("1_data")
-id = &"tunnel_shrine_closed"
+id = &"nest_not_ready"
 steps = Array[ExtResource("2_step")]([SubResource("Resource_s0"), SubResource("Resource_s1")])

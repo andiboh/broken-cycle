@@ -111,6 +111,13 @@ func _on_step_started(step: CutsceneStep) -> void:
 		_open_shop(step)
 	elif step is InnStep:
 		_rest_at_inn(step)
+	elif step is SoloStep:
+		# The map swaps who the player walks with (see field_scene.gd).
+		if actors_root.has_method(&"lead_with"):
+			actors_root.lead_with(step.member_id, step.take_place_of)
+		else:
+			push_warning("CutsceneDirector: this map can't change its leader.")
+		_step_done.call_deferred()
 	elif step is DialogueStep:
 		_waiting_for_dialogue = true
 		if not dialogue_runner.start(step.dialogue):

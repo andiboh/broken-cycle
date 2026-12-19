@@ -25,7 +25,15 @@ var _distance_walked: float = 0.0
 
 
 func _ready() -> void:
-	_sprite.use_asset(&"field_nemo")
+	use_leader(actor_id)
+
+
+# Shows the player as a party member (field_<id> in the asset registry):
+# Nemo almost always, Lin alone in his shrine. Cutscenes then find the
+# player by that member's id.
+func use_leader(member_id: StringName) -> void:
+	actor_id = member_id
+	_sprite.use_asset(StringName("field_%s" % member_id))
 
 
 func _physics_process(_delta: float) -> void:
