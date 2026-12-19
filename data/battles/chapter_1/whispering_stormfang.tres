@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleSetup" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/battle_setup.gd" id="setup"]
+[ext_resource type="Script" path="res://core/definitions/battle_tip.gd" id="tip"]
+[ext_resource type="Script" path="res://core/definitions/battle_rewards.gd" id="rewards"]
+[ext_resource type="Script" path="res://core/definitions/enemy_data.gd" id="enemy_script"]
+[ext_resource type="Script" path="res://core/definitions/item_data.gd" id="item_script"]
+[ext_resource type="Resource" path="res://data/enemies/stormfang_wolf.tres" id="r0"]
+[ext_resource type="Resource" path="res://data/enemies/stormfang_packwolf.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/items/equipment/stormfang_charm_rare.tres" id="i0"]
+
+[sub_resource type="Resource" id="Tip_0"]
+script = ExtResource("tip")
+id = &"b3_elements"
+trigger = 0
+on_turn = 1
+speaker_key = "CHAR_BRAM_NAME"
+line_key = "TIP_B3_ELEMENTS_LINE"
+rule_key = "TIP_B3_ELEMENTS_RULE"
+
+[sub_resource type="Resource" id="Rewards"]
+script = ExtResource("rewards")
+scales = 120
+items = Array[ExtResource("item_script")]([ExtResource("i0")])
+transformation_fragments = 1
+
+[resource]
+script = ExtResource("setup")
+enemies = Array[ExtResource("enemy_script")]([ExtResource("r1"), ExtResource("r0"), ExtResource("r1")])
+rewards = SubResource("Rewards")
+tips = Array[ExtResource("tip")]([SubResource("Tip_0")])

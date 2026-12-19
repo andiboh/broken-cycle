@@ -465,3 +465,26 @@ LOCATION_WHISPERING_TUNNEL_HALL,Whispering Tunnel,Galleria del Soffio
 ENEMY_FROST_LARVA_NAME,Frost Larva,Larva di gelo
 ENEMY_SPLINTER_BAT_NAME,Splinter Bat,Pipistrello scheggiato
 ENEMY_CRACKLING_WISP_NAME,Crackling Wisp,Fuoco fatuo crepitante
+SKILL_STORMFANG_BITE_NAME,Thunder Bite,Morso del tuono
+SKILL_STORMFANG_BITE_DESC,A bite charged with black lightning.,Un morso carico di fulmine nero.
+ENEMY_STORMFANG_WOLF_NAME,Stormfang Wolf,Lupo del temporale
+ENEMY_STORMFANG_PACKWOLF_NAME,Stormfang Packwolf,Lupo gregario
+ITEM_STORMFANG_CHARM_NAME,Stormfang Charm,Zanna del temporale
+ITEM_STORMFANG_CHARM_DESC,"A fang of the Stormfang Wolf, still crackling. Bram finds in it the strength not to step back.","Una zanna del Lupo del temporale, ancora carica. Bram ci trova la forza di non arretrare."
+EQUIP_EFFECT_BETTER_DEFEND,Defend heals more,Difendi cura di più
+EQUIP_EFFECT_DEFENSE_5,Defense +5%,Difesa +5%
+TIP_B3_ELEMENTS_LINE,"Lin, behind me: that lightning will tear you apart. Earth puts it out.","Lin, stammi dietro: quel fulmine ti fa a pezzi. La terra invece lo spegne."
+TIP_B3_ELEMENTS_RULE,"Elements: Lightning beats Wind, Wind beats Earth, Earth beats Lightning. A WEAK target takes x1.5 damage and loses twice the guard.","Elementi: il Fulmine batte il Vento, il Vento batte la Terra, la Terra batte il Fulmine. Chi è DEBOLE subisce danni x1,5 e perde il doppio di guardia."
+DLG_TUNNEL_CHEST_1_FOUND_1,Inside the chest: 1 Repellent.,Nel forziere: 1 Repellente.
+DLG_TUNNEL_CHEST_2_FOUND_1,Inside the chest: 2 Potions.,Nel forziere: 2 Pozioni.
+DLG_AMBUSH_STOP_1,The wind... it stopped.,Il vento... si è fermato.
+DLG_AMBUSH_STOP_2,The cold has changed too. Nobody move.,Anche il freddo è cambiato. Fermi tutti.
+DLG_AMBUSH_WOLF_1,(Empty eyes. Black crystals. It's not like the beasts in the woods.),(Occhi vuoti. Cristalli neri. Non è come le bestie del bosco.)
+DLG_AMBUSH_WOLF_2,A hunter of the Blackfrost. It was waiting for us.,Un Cacciatore del Blackfrost. Ci stava aspettando.
+DLG_AMBUSH_WOLF_3,Not for us. For me. I can feel it.,Non noi. Me. Lo sento.
+DLG_AMBUSH_WOLF_4,"Then it'll have to get past me first. Lin, stay behind me.","Allora dovrà passare prima da me. Lin, stammi dietro."
+DLG_AMBUSH_AFTER_1,It... shattered.,Si è... frantumato.
+DLG_AMBUSH_AFTER_2,The hunters don't go back. The frost eats them whole.,I Cacciatori non tornano indietro. Il gelo se li mangia.
+DLG_AMBUSH_AFTER_3,Bram... thanks. For before.,Bram... grazie. Per prima.
+DLG_AMBUSH_AFTER_4,Don't thank me. Go and meet your dragon.,Non ringraziarmi. Va' a prenderti il tuo drago.
+DLG_AMBUSH_AFTER_5,The wind is back. It's calling again.,Il vento è tornato. Mi chiama di nuovo.

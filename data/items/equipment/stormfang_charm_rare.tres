@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/equipment_data.gd" id="1_equip"]
+[ext_resource type="Script" path="res://core/definitions/equipment_effect.gd" id="2_effect"]
+
+[sub_resource type="Resource" id="Effect_1"]
+script = ExtResource("2_effect")
+kind = 1
+tag = &"better_defend"
+description_key = "EQUIP_EFFECT_BETTER_DEFEND"
+
+[sub_resource type="Resource" id="Effect_2"]
+script = ExtResource("2_effect")
+kind = 0
+stat = &"defense"
+value = 5
+description_key = "EQUIP_EFFECT_DEFENSE_5"
+
+[resource]
+script = ExtResource("1_equip")
+slot = 2
+rarity = 2
+allowed_characters = Array[StringName]([&"bram"])
+effects = Array[ExtResource("2_effect")]([SubResource("Effect_1"), SubResource("Effect_2")])
+id = &"stormfang_charm_rare"
+name_key = "ITEM_STORMFANG_CHARM_NAME"
+description_key = "ITEM_STORMFANG_CHARM_DESC"
+category = 1
+price = 300

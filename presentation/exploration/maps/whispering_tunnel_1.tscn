@@ -1,21 +1,23 @@
 [gd_scene format=3]
 
-[ext_resource type="Resource" path="res://data/encounters/whispering_tunnel.tres" id="enc_table"]
 [ext_resource type="Script" path="res://presentation/exploration/field_scene.gd" id="e0"]
 [ext_resource type="Script" path="res://core/definitions/cutscene_data.gd" id="e1"]
 [ext_resource type="TileSet" path="res://assets/tilesets/cave_tiles.tres" id="e2"]
-[ext_resource type="Resource" path="res://data/cutscenes/chapter_1/tunnel_intro.tres" id="e3"]
-[ext_resource type="Script" path="res://presentation/exploration/field_prop.gd" id="e4"]
-[ext_resource type="Script" path="res://presentation/exploration/field_interactable.gd" id="e5"]
-[ext_resource type="Resource" path="res://data/cutscenes/chapter_1/tunnel_frost_wall_1.tres" id="e6"]
-[ext_resource type="PackedScene" path="res://presentation/exploration/field_npc.tscn" id="e7"]
-[ext_resource type="Script" path="res://presentation/exploration/field_npc.gd" id="e8"]
-[ext_resource type="Script" path="res://presentation/exploration/map_exit.gd" id="e9"]
-[ext_resource type="Script" path="res://presentation/exploration/map_entry.gd" id="e10"]
-[ext_resource type="PackedScene" path="res://presentation/exploration/field_player.tscn" id="e11"]
-[ext_resource type="PackedScene" path="res://presentation/dialogue/dialogue_box.tscn" id="e12"]
-[ext_resource type="Script" path="res://presentation/cutscene/cutscene_director.gd" id="e13"]
-[ext_resource type="PackedScene" path="res://presentation/menu/pause_menu.tscn" id="e14"]
+[ext_resource type="Resource" path="res://data/encounters/whispering_tunnel.tres" id="e3"]
+[ext_resource type="Resource" path="res://data/cutscenes/chapter_1/tunnel_intro.tres" id="e4"]
+[ext_resource type="Script" path="res://presentation/exploration/field_prop.gd" id="e5"]
+[ext_resource type="Script" path="res://presentation/exploration/field_interactable.gd" id="e6"]
+[ext_resource type="Resource" path="res://data/cutscenes/chapter_1/tunnel_frost_wall_1.tres" id="e7"]
+[ext_resource type="PackedScene" path="res://presentation/exploration/field_npc.tscn" id="e8"]
+[ext_resource type="Script" path="res://presentation/exploration/field_npc.gd" id="e9"]
+[ext_resource type="Script" path="res://presentation/exploration/story_visibility.gd" id="e10"]
+[ext_resource type="Resource" path="res://data/cutscenes/chapter_1/tunnel_chest_1.tres" id="e11"]
+[ext_resource type="Script" path="res://presentation/exploration/map_exit.gd" id="e12"]
+[ext_resource type="Script" path="res://presentation/exploration/map_entry.gd" id="e13"]
+[ext_resource type="PackedScene" path="res://presentation/exploration/field_player.tscn" id="e14"]
+[ext_resource type="PackedScene" path="res://presentation/dialogue/dialogue_box.tscn" id="e15"]
+[ext_resource type="Script" path="res://presentation/cutscene/cutscene_director.gd" id="e16"]
+[ext_resource type="PackedScene" path="res://presentation/menu/pause_menu.tscn" id="e17"]
 
 [sub_resource type="Gradient" id="Grad"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -35,17 +37,23 @@ size = Vector2(64, 52)
 size = Vector2(48, 16)
 
 [sub_resource type="RectangleShape2D" id="R4"]
-size = Vector2(16, 48)
+size = Vector2(28, 28)
 
 [sub_resource type="RectangleShape2D" id="R5"]
+size = Vector2(14, 10)
+
+[sub_resource type="RectangleShape2D" id="R6"]
+size = Vector2(16, 48)
+
+[sub_resource type="RectangleShape2D" id="R7"]
 size = Vector2(48, 16)
 
 [node name="WhisperingTunnel1" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("e0")
 location_id = &"whispering_tunnel_1"
-encounters = ExtResource("enc_table")
-enter_cutscenes = Array[ExtResource("e1")]([ExtResource("e3")])
+encounters = ExtResource("e3")
+enter_cutscenes = Array[ExtResource("e1")]([ExtResource("e4")])
 
 [node name="Ground" type="TileMapLayer" parent="."]
 unique_name_in_owner = true
@@ -102,35 +110,35 @@ position = Vector2(40, 216)
 
 [node name="FrostShard1" type="Sprite2D" parent="."]
 position = Vector2(536, 168)
-script = ExtResource("e4")
+script = ExtResource("e5")
 sprite_id = &"field_frost_shard"
 
 [node name="FrostShard2" type="Sprite2D" parent="."]
-position = Vector2(648, 168)
-script = ExtResource("e4")
+position = Vector2(520, 264)
+script = ExtResource("e5")
 sprite_id = &"field_frost_shard"
 
 [node name="FrostShard3" type="Sprite2D" parent="."]
 position = Vector2(632, 264)
-script = ExtResource("e4")
+script = ExtResource("e5")
 sprite_id = &"field_frost_shard"
 
 [node name="FrostShard4" type="Sprite2D" parent="."]
 position = Vector2(328, 200)
-script = ExtResource("e4")
+script = ExtResource("e5")
 sprite_id = &"field_frost_shard"
 
 [node name="FrostShard5" type="Sprite2D" parent="."]
 position = Vector2(456, 232)
-script = ExtResource("e4")
+script = ExtResource("e5")
 sprite_id = &"field_frost_shard"
 
 [node name="FrostWall" type="Area2D" parent="."]
 position = Vector2(584, 84)
-script = ExtResource("e5")
+script = ExtResource("e6")
 actor_id = &"frost_wall_1"
 sprite_id = &"field_frost_wall"
-cutscenes = Array[ExtResource("e1")]([ExtResource("e6")])
+cutscenes = Array[ExtResource("e1")]([ExtResource("e7")])
 gone_if_flag = &"melted_frost_wall_1"
 
 [node name="Shape" type="CollisionShape2D" parent="FrostWall"]
@@ -143,30 +151,30 @@ shape = SubResource("R2")
 position = Vector2(0, 10)
 shape = SubResource("R3")
 
-[node name="LinIntro" parent="." instance=ExtResource("e7")]
+[node name="LinIntro" parent="." instance=ExtResource("e8")]
 position = Vector2(80, 204)
-script = ExtResource("e8")
+script = ExtResource("e9")
 actor_id = &"lin_intro"
 sprite_id = &"field_lin"
 appears_if_flag = &"whispering_never"
 
-[node name="BramIntro" parent="." instance=ExtResource("e7")]
+[node name="BramIntro" parent="." instance=ExtResource("e8")]
 position = Vector2(80, 232)
-script = ExtResource("e8")
+script = ExtResource("e9")
 actor_id = &"bram_intro"
 sprite_id = &"field_bram"
 appears_if_flag = &"whispering_never"
 
-[node name="LinWall" parent="." instance=ExtResource("e7")]
+[node name="LinWall" parent="." instance=ExtResource("e8")]
 position = Vector2(568, 140)
-script = ExtResource("e8")
+script = ExtResource("e9")
 actor_id = &"lin_wall"
 sprite_id = &"field_lin"
 appears_if_flag = &"whispering_never"
 
-[node name="BramWall" parent="." instance=ExtResource("e7")]
+[node name="BramWall" parent="." instance=ExtResource("e8")]
 position = Vector2(600, 140)
-script = ExtResource("e8")
+script = ExtResource("e9")
 actor_id = &"bram_wall"
 sprite_id = &"field_bram"
 appears_if_flag = &"whispering_never"
@@ -203,37 +211,63 @@ scale_amount_min = 1.0
 scale_amount_max = 2.0
 color = Color(0.85, 0.95, 1, 0.45)
 
+[node name="ChestTunnel" type="Area2D" parent="."]
+position = Vector2(648, 168)
+script = ExtResource("e6")
+actor_id = &"chest_tunnel_1"
+sprite_id = &"field_chest_closed"
+cutscenes = Array[ExtResource("e1")]([ExtResource("e11")])
+gone_if_flag = &"got_tunnel_chest_1"
+
+[node name="Shape" type="CollisionShape2D" parent="ChestTunnel"]
+shape = SubResource("R4")
+
+[node name="ChestTunnelBody" type="StaticBody2D" parent="."]
+position = Vector2(648, 168)
+
+[node name="Shape" type="CollisionShape2D" parent="ChestTunnelBody"]
+shape = SubResource("R5")
+
+[node name="ChestTunnelOpen" type="Sprite2D" parent="."]
+position = Vector2(648, 168)
+script = ExtResource("e5")
+sprite_id = &"field_chest_open"
+
+[node name="StoryVisibility" type="Node" parent="ChestTunnelOpen"]
+script = ExtResource("e10")
+appears_if_flag = &"got_tunnel_chest_1"
+
 [node name="ExitWest" type="Area2D" parent="."]
 position = Vector2(8, 216)
-script = ExtResource("e9")
+script = ExtResource("e12")
 target_location = &"hollen"
 target_entry = &"from_east"
 
 [node name="Shape" type="CollisionShape2D" parent="ExitWest"]
-shape = SubResource("R4")
+shape = SubResource("R6")
 
 [node name="FromHollen" type="Marker2D" parent="."]
 position = Vector2(40, 216)
-script = ExtResource("e10")
+script = ExtResource("e13")
 entry_id = &"from_hollen"
 facing = 2
 
 [node name="ExitNorth" type="Area2D" parent="."]
 position = Vector2(584, 8)
-script = ExtResource("e9")
+script = ExtResource("e12")
 target_location = &"whispering_tunnel_2"
 target_entry = &"from_entrance"
 
 [node name="Shape" type="CollisionShape2D" parent="ExitNorth"]
-shape = SubResource("R5")
+shape = SubResource("R7")
 
 [node name="FromDeeper" type="Marker2D" parent="."]
 position = Vector2(584, 40)
-script = ExtResource("e10")
+script = ExtResource("e13")
 entry_id = &"from_deeper"
 facing = 0
 
-[node name="Player" parent="." instance=ExtResource("e11")]
+[node name="Player" parent="." instance=ExtResource("e14")]
 unique_name_in_owner = true
 
 [node name="Camera" type="Camera2D" parent="Player"]
@@ -248,13 +282,13 @@ offset_top = 4.0
 offset_right = 6.0
 offset_bottom = 4.0
 
-[node name="DialogueBox" parent="." instance=ExtResource("e12")]
+[node name="DialogueBox" parent="." instance=ExtResource("e15")]
 unique_name_in_owner = true
 
 [node name="CutsceneDirector" type="Node" parent="."]
 unique_name_in_owner = true
-script = ExtResource("e13")
+script = ExtResource("e16")
 
-[node name="PauseMenu" parent="." instance=ExtResource("e14")]
+[node name="PauseMenu" parent="." instance=ExtResource("e17")]
 unique_name_in_owner = true
 
