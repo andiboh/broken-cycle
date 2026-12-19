@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="CutsceneData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/cutscene_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://core/definitions/cutscene_step.gd" id="2_step"]
+[ext_resource type="Script" path="res://core/definitions/show_actor_step.gd" id="e0"]
+[ext_resource type="Script" path="res://core/definitions/face_step.gd" id="e1"]
+[ext_resource type="Script" path="res://core/definitions/dialogue_step.gd" id="e2"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_tunnel_intro.tres" id="e3"]
+[ext_resource type="Script" path="res://core/definitions/effect_step.gd" id="e4"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_tunnel_intro_call.tres" id="e5"]
+
+[sub_resource type="Resource" id="Resource_s0"]
+script = ExtResource("e0")
+actor_id = &"lin_intro"
+
+[sub_resource type="Resource" id="Resource_s1"]
+script = ExtResource("e0")
+actor_id = &"bram_intro"
+
+[sub_resource type="Resource" id="Resource_s2"]
+script = ExtResource("e1")
+actor_id = &"nemo"
+direction = 2
+
+[sub_resource type="Resource" id="Resource_s3"]
+script = ExtResource("e2")
+dialogue = ExtResource("e3")
+
+[sub_resource type="Resource" id="Resource_s4"]
+script = ExtResource("e4")
+actor_id = &"lin_intro"
+color = Color(0.6, 1, 0.75, 1)
+seconds = 0.8
+sparks = 6
+
+[sub_resource type="Resource" id="Resource_s5"]
+script = ExtResource("e2")
+dialogue = ExtResource("e5")
+
+[sub_resource type="Resource" id="Resource_s6"]
+script = ExtResource("e0")
+actor_id = &"lin_intro"
+visible = false
+
+[sub_resource type="Resource" id="Resource_s7"]
+script = ExtResource("e0")
+actor_id = &"bram_intro"
+visible = false
+
+[resource]
+script = ExtResource("1_data")
+blocked_by_flag = &"seen_tunnel_intro"
+flag_on_finish = &"seen_tunnel_intro"
+id = &"tunnel_intro"
+steps = Array[ExtResource("2_step")]([SubResource("Resource_s0"), SubResource("Resource_s1"), SubResource("Resource_s2"), SubResource("Resource_s3"), SubResource("Resource_s4"), SubResource("Resource_s5"), SubResource("Resource_s6"), SubResource("Resource_s7")])

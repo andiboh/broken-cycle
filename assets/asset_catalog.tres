@@ -20,6 +20,8 @@ entries = Dictionary[StringName, String]({
 &"field_spring": "res://assets/atlas/spring_pool.tres",
 &"fx_spark": "res://assets/fx/spark.png",
 &"field_dragon_shell": "res://assets/original/dragon_shell.png",
+&"field_frost_wall": "res://assets/original/frost_wall.png",
+&"field_frost_shard": "res://assets/original/frost_shard.png",
 &"battler_blackfrost_crawler": "res://assets/placeholder/placeholder.svg",
 &"battler_blackfrost_brute": "res://assets/placeholder/placeholder.svg",
 &"battler_blighted_boar": "res://assets/placeholder/placeholder.svg",

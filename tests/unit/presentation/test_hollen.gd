@@ -75,12 +75,16 @@ func test_the_west_road_leads_back_to_the_hills() -> void:
 	assert_eq(Game.arrival_entry, &"to_town")
 
 
-# The road to the dungeon is not built yet: it stops with a short scene.
-func test_the_road_east_is_closed_for_now() -> void:
+# The road east goes on into the Whispering Tunnel, open from the start.
+func test_the_road_east_leads_into_the_tunnel() -> void:
 	var map := await _open_after_monument()
+	map.exits_ready = true
 	var east: MapExit = map.get_node("ExitEast")
-	assert_false(east.is_open(Game.state))
-	assert_not_null(east.closed_cutscene)
+	assert_true(east.is_open(Game.state))
+	east.player_entered.emit(east)
+	await wait_until(func(): return Game.requested_scene != "", 2.0)
+	assert_eq(Game.requested_scene, Game.LOCATION_SCENES[&"whispering_tunnel_1"])
+	assert_eq(Game.arrival_entry, &"from_hollen")
 
 
 func test_every_arrival_spot_exists() -> void:
