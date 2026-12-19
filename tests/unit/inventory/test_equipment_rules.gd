@@ -120,3 +120,27 @@ func test_worn_equipment_survives_a_save() -> void:
 	var loaded := GameState.from_dict(data)
 	assert_eq(loaded.find_member(&"lin").equipment, {EquipmentData.Slot.WEAPON: blade_rare.id})
 	assert_eq(loaded.inventory.count(blade_rare.id), 0)
+
+
+# --- Passive effects from equipment (the Stormfang Charm, the tunnel's boss) -
+
+func test_a_tag_effect_of_the_equipment_reaches_the_battle_sheet() -> void:
+	var charm: EquipmentData = db.get_item(&"stormfang_charm_rare")
+	var sheet := Progression.current_character(db.get_character(&"bram"), state.find_member(&"bram"), db)
+	assert_false(sheet.passive_effects.has(BattleRules.EFFECT_BETTER_DEFEND))
+	state.inventory.add(charm.id)
+	assert_true(EquipmentRules.equip(state, &"bram", charm))
+	sheet = Progression.current_character(db.get_character(&"bram"), state.find_member(&"bram"), db)
+	assert_true(sheet.passive_effects.has(BattleRules.EFFECT_BETTER_DEFEND), "Defend heals more.")
+
+
+func test_the_same_effect_from_the_tree_and_the_equipment_counts_once() -> void:
+	var worn: Array[EquipmentData] = [db.get_item(&"stormfang_charm_rare"), db.get_item(&"stormfang_charm_rare")]
+	assert_eq(EquipmentRules.tag_effects(worn), [&"better_defend"] as Array[StringName])
+
+
+func test_the_stormfang_charm_is_a_rare_accessory_for_bram() -> void:
+	var charm: EquipmentData = db.get_item(&"stormfang_charm_rare")
+	assert_eq(charm.slot, EquipmentData.Slot.ACCESSORY)
+	assert_eq(charm.rarity, EquipmentData.Rarity.RARE)
+	assert_eq(charm.allowed_characters, [&"bram"] as Array[StringName])

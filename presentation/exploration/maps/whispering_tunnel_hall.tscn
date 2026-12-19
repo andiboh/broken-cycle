@@ -4,13 +4,18 @@
 [ext_resource type="Script" path="res://core/definitions/cutscene_data.gd" id="e1"]
 [ext_resource type="TileSet" path="res://assets/tilesets/cave_tiles.tres" id="e2"]
 [ext_resource type="Script" path="res://presentation/exploration/field_prop.gd" id="e3"]
-[ext_resource type="Script" path="res://presentation/exploration/map_exit.gd" id="e4"]
-[ext_resource type="Script" path="res://presentation/exploration/map_entry.gd" id="e5"]
-[ext_resource type="Resource" path="res://data/cutscenes/chapter_1/tunnel_shrine_closed.tres" id="e6"]
-[ext_resource type="PackedScene" path="res://presentation/exploration/field_player.tscn" id="e7"]
-[ext_resource type="PackedScene" path="res://presentation/dialogue/dialogue_box.tscn" id="e8"]
-[ext_resource type="Script" path="res://presentation/cutscene/cutscene_director.gd" id="e9"]
-[ext_resource type="PackedScene" path="res://presentation/menu/pause_menu.tscn" id="e10"]
+[ext_resource type="Script" path="res://presentation/exploration/cutscene_trigger.gd" id="e4"]
+[ext_resource type="Resource" path="res://data/cutscenes/chapter_1/whispering_ambush.tres" id="e5"]
+[ext_resource type="PackedScene" path="res://presentation/exploration/field_npc.tscn" id="e6"]
+[ext_resource type="Script" path="res://presentation/exploration/field_npc.gd" id="e7"]
+[ext_resource type="Script" path="res://presentation/exploration/field_interactable.gd" id="e8"]
+[ext_resource type="Script" path="res://presentation/exploration/map_exit.gd" id="e9"]
+[ext_resource type="Script" path="res://presentation/exploration/map_entry.gd" id="e10"]
+[ext_resource type="Resource" path="res://data/cutscenes/chapter_1/tunnel_shrine_closed.tres" id="e11"]
+[ext_resource type="PackedScene" path="res://presentation/exploration/field_player.tscn" id="e12"]
+[ext_resource type="PackedScene" path="res://presentation/dialogue/dialogue_box.tscn" id="e13"]
+[ext_resource type="Script" path="res://presentation/cutscene/cutscene_director.gd" id="e14"]
+[ext_resource type="PackedScene" path="res://presentation/menu/pause_menu.tscn" id="e15"]
 
 [sub_resource type="Gradient" id="Grad"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -24,9 +29,12 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
 [sub_resource type="RectangleShape2D" id="R2"]
-size = Vector2(16, 48)
+size = Vector2(16, 272)
 
 [sub_resource type="RectangleShape2D" id="R3"]
+size = Vector2(16, 48)
+
+[sub_resource type="RectangleShape2D" id="R4"]
 size = Vector2(48, 16)
 
 [node name="WhisperingTunnelHall" type="Node2D"]
@@ -143,39 +151,85 @@ scale_amount_min = 1.0
 scale_amount_max = 2.0
 color = Color(0.85, 0.95, 1, 0.45)
 
+[node name="AmbushTrigger" type="Area2D" parent="."]
+position = Vector2(168, 216)
+script = ExtResource("e4")
+cutscene = ExtResource("e5")
+
+[node name="Shape" type="CollisionShape2D" parent="AmbushTrigger"]
+shape = SubResource("R2")
+
+[node name="LinHall" parent="." instance=ExtResource("e6")]
+position = Vector2(196, 204)
+script = ExtResource("e7")
+actor_id = &"lin_hall"
+sprite_id = &"field_lin"
+appears_if_flag = &"whispering_never"
+
+[node name="BramHall" parent="." instance=ExtResource("e6")]
+position = Vector2(196, 232)
+script = ExtResource("e7")
+actor_id = &"bram_hall"
+sprite_id = &"field_bram"
+appears_if_flag = &"whispering_never"
+
+[node name="Wolf" type="Area2D" parent="."]
+position = Vector2(328, 140)
+scale = Vector2(1, 1)
+script = ExtResource("e8")
+actor_id = &"stormfang_wolf"
+sprite_id = &"field_stormfang_wolf"
+appears_if_flag = &"whispering_never"
+
+[node name="PackwolfA" type="Area2D" parent="."]
+position = Vector2(292, 168)
+scale = Vector2(0.7, 0.7)
+script = ExtResource("e8")
+actor_id = &"packwolf_a"
+sprite_id = &"field_stormfang_wolf"
+appears_if_flag = &"whispering_never"
+
+[node name="PackwolfB" type="Area2D" parent="."]
+position = Vector2(364, 168)
+scale = Vector2(0.7, 0.7)
+script = ExtResource("e8")
+actor_id = &"packwolf_b"
+sprite_id = &"field_stormfang_wolf"
+appears_if_flag = &"whispering_never"
+
 [node name="ExitWest" type="Area2D" parent="."]
 position = Vector2(8, 216)
-script = ExtResource("e4")
+script = ExtResource("e9")
 target_location = &"whispering_tunnel_2"
 target_entry = &"from_hall"
 
 [node name="Shape" type="CollisionShape2D" parent="ExitWest"]
-shape = SubResource("R2")
+shape = SubResource("R3")
 
 [node name="FromTunnel" type="Marker2D" parent="."]
 position = Vector2(40, 216)
-script = ExtResource("e5")
+script = ExtResource("e10")
 entry_id = &"from_tunnel"
 facing = 2
 
 [node name="ExitNorth" type="Area2D" parent="."]
 position = Vector2(328, 8)
-script = ExtResource("e4")
+script = ExtResource("e9")
 target_location = &""
 target_entry = &""
 required_flag = &"whispering_shrine_open"
-closed_cutscene = ExtResource("e6")
+closed_cutscene = ExtResource("e11")
 
 [node name="Shape" type="CollisionShape2D" parent="ExitNorth"]
-shape = SubResource("R3")
+shape = SubResource("R4")
 
 [node name="FromShrine" type="Marker2D" parent="."]
 position = Vector2(328, 40)
-script = ExtResource("e5")
+script = ExtResource("e10")
 entry_id = &"from_shrine"
 facing = 0
 
-[node name="Player" parent="." instance=ExtResource("e7")]
+[node name="Player" parent="." instance=ExtResource("e12")]
 unique_name_in_owner = true
 
 [node name="Camera" type="Camera2D" parent="Player"]
@@ -190,13 +244,13 @@ offset_top = 4.0
 offset_right = 6.0
 offset_bottom = 4.0
 
-[node name="DialogueBox" parent="." instance=ExtResource("e8")]
+[node name="DialogueBox" parent="." instance=ExtResource("e13")]
 unique_name_in_owner = true
 
 [node name="CutsceneDirector" type="Node" parent="."]
 unique_name_in_owner = true
-script = ExtResource("e9")
+script = ExtResource("e14")
 
-[node name="PauseMenu" parent="." instance=ExtResource("e10")]
+[node name="PauseMenu" parent="." instance=ExtResource("e15")]
 unique_name_in_owner = true
 

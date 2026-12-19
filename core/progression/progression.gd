@@ -127,6 +127,11 @@ static func current_character(data: CharacterData, member: PartyMemberState, dat
 				sheet.skills.append(skill)
 		sheet.passive_effects = SkillTreeRules.unlocked_effects(data.skill_tree, member)
 	EquipmentRules.apply_percent_effects(worn, sheet.base_stats)
+	# Equipment can give the same passive effects as the skill tree (the
+	# Stormfang Charm: "better_defend"). Having it twice changes nothing.
+	for tag in EquipmentRules.tag_effects(worn):
+		if not sheet.passive_effects.has(tag):
+			sheet.passive_effects.append(tag)
 	# The dragon form: unlocked by the shrine, with the bar kept from the
 	# last battle.
 	if member != null:

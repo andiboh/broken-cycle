@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="CutsceneData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/cutscene_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://core/definitions/cutscene_step.gd" id="2_step"]
+[ext_resource type="Script" path="res://core/definitions/give_item_step.gd" id="e0"]
+[ext_resource type="Script" path="res://core/definitions/set_flag_step.gd" id="e1"]
+[ext_resource type="Script" path="res://core/definitions/show_actor_step.gd" id="e2"]
+[ext_resource type="Script" path="res://core/definitions/dialogue_step.gd" id="e3"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_tunnel_chest_1_found.tres" id="e4"]
+
+[sub_resource type="Resource" id="Resource_s0"]
+script = ExtResource("e0")
+item_id = &"repellent"
+amount = 1
+
+[sub_resource type="Resource" id="Resource_s1"]
+script = ExtResource("e1")
+flag = &"got_tunnel_chest_1"
+
+[sub_resource type="Resource" id="Resource_s2"]
+script = ExtResource("e2")
+actor_id = &"chest_tunnel_1"
+visible = false
+
+[sub_resource type="Resource" id="Resource_s3"]
+script = ExtResource("e3")
+dialogue = ExtResource("e4")
+
+[resource]
+script = ExtResource("1_data")
+blocked_by_flag = &"got_tunnel_chest_1"
+flag_on_finish = &"got_tunnel_chest_1"
+id = &"tunnel_chest_1"
+steps = Array[ExtResource("2_step")]([SubResource("Resource_s0"), SubResource("Resource_s1"), SubResource("Resource_s2"), SubResource("Resource_s3")])

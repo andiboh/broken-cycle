@@ -85,6 +85,17 @@ static func apply_percent_effects(worn: Array[EquipmentData], stats: Stats) -> v
 		stats.set(stat_name, stats.get(stat_name) * (100 + percents[stat_name]) / 100)
 
 
+# The names of every TAG effect of the worn equipment, once each
+# (two pieces with the same tag don't count twice).
+static func tag_effects(worn: Array[EquipmentData]) -> Array[StringName]:
+	var tags: Array[StringName] = []
+	for item in worn:
+		for effect in item.effects:
+			if effect.kind == EquipmentEffect.Kind.TAG and effect.tag != &"" and not tags.has(effect.tag):
+				tags.append(effect.tag)
+	return tags
+
+
 # True if something worn has the named TAG effect. Future systems (the
 # transformation, the corruption) will ask this.
 static func has_effect(member: PartyMemberState, tag: StringName, database: GameDatabase) -> bool:

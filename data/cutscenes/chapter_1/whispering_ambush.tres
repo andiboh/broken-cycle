@@ -1,0 +1,162 @@
+[gd_resource type="Resource" script_class="CutsceneData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/cutscene_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://core/definitions/cutscene_step.gd" id="2_step"]
+[ext_resource type="Script" path="res://core/definitions/show_actor_step.gd" id="e0"]
+[ext_resource type="Script" path="res://core/definitions/face_step.gd" id="e1"]
+[ext_resource type="Script" path="res://core/definitions/dialogue_step.gd" id="e2"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_ambush_stop.tres" id="e3"]
+[ext_resource type="Script" path="res://core/definitions/camera_step.gd" id="e4"]
+[ext_resource type="Script" path="res://core/definitions/effect_step.gd" id="e5"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_ambush_wolf.tres" id="e6"]
+[ext_resource type="Resource" path="res://data/battles/chapter_1/whispering_stormfang.tres" id="battle_res"]
+[ext_resource type="Script" path="res://core/definitions/battle_step.gd" id="e7"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_ambush_after.tres" id="e8"]
+
+[sub_resource type="Resource" id="Resource_s0"]
+script = ExtResource("e0")
+actor_id = &"lin_hall"
+
+[sub_resource type="Resource" id="Resource_s1"]
+script = ExtResource("e0")
+actor_id = &"bram_hall"
+
+[sub_resource type="Resource" id="Resource_s2"]
+script = ExtResource("e1")
+actor_id = &"nemo"
+direction = 2
+
+[sub_resource type="Resource" id="Resource_s3"]
+script = ExtResource("e2")
+dialogue = ExtResource("e3")
+
+[sub_resource type="Resource" id="Resource_s4"]
+script = ExtResource("e4")
+target_actor_id = &"stormfang_wolf"
+seconds = 1.2
+
+[sub_resource type="Resource" id="Resource_s5"]
+script = ExtResource("e0")
+actor_id = &"stormfang_wolf"
+
+[sub_resource type="Resource" id="Resource_s6"]
+script = ExtResource("e5")
+actor_id = &"stormfang_wolf"
+color = Color(1, 0.95, 0.5, 1)
+seconds = 1.0
+sparks = 30
+
+[sub_resource type="Resource" id="Resource_s7"]
+script = ExtResource("e0")
+actor_id = &"packwolf_a"
+
+[sub_resource type="Resource" id="Resource_s8"]
+script = ExtResource("e0")
+actor_id = &"packwolf_b"
+
+[sub_resource type="Resource" id="Resource_s9"]
+script = ExtResource("e5")
+actor_id = &"packwolf_a"
+color = Color(0.25, 0.3, 0.6, 1)
+seconds = 0.6
+sparks = 8
+run_in_parallel = true
+
+[sub_resource type="Resource" id="Resource_s10"]
+script = ExtResource("e5")
+actor_id = &"packwolf_b"
+color = Color(0.25, 0.3, 0.6, 1)
+seconds = 0.6
+sparks = 8
+
+[sub_resource type="Resource" id="Resource_s11"]
+script = ExtResource("e2")
+dialogue = ExtResource("e6")
+
+[sub_resource type="Resource" id="Resource_s12"]
+script = ExtResource("e4")
+target_actor_id = &""
+seconds = 0.8
+
+[sub_resource type="Resource" id="Resource_s13"]
+script = ExtResource("e7")
+battle = ExtResource("battle_res")
+
+[sub_resource type="Resource" id="Resource_s14"]
+script = ExtResource("e0")
+actor_id = &"lin_hall"
+
+[sub_resource type="Resource" id="Resource_s15"]
+script = ExtResource("e0")
+actor_id = &"bram_hall"
+
+[sub_resource type="Resource" id="Resource_s16"]
+script = ExtResource("e0")
+actor_id = &"stormfang_wolf"
+
+[sub_resource type="Resource" id="Resource_s17"]
+script = ExtResource("e0")
+actor_id = &"packwolf_a"
+
+[sub_resource type="Resource" id="Resource_s18"]
+script = ExtResource("e0")
+actor_id = &"packwolf_b"
+
+[sub_resource type="Resource" id="Resource_s19"]
+script = ExtResource("e5")
+actor_id = &"stormfang_wolf"
+color = Color(1, 1, 1, 1)
+seconds = 1.0
+sparks = 40
+run_in_parallel = true
+
+[sub_resource type="Resource" id="Resource_s20"]
+script = ExtResource("e5")
+actor_id = &"packwolf_a"
+color = Color(1, 1, 1, 1)
+seconds = 1.0
+sparks = 16
+run_in_parallel = true
+
+[sub_resource type="Resource" id="Resource_s21"]
+script = ExtResource("e5")
+actor_id = &"packwolf_b"
+color = Color(1, 1, 1, 1)
+seconds = 1.0
+sparks = 16
+
+[sub_resource type="Resource" id="Resource_s22"]
+script = ExtResource("e0")
+actor_id = &"stormfang_wolf"
+visible = false
+
+[sub_resource type="Resource" id="Resource_s23"]
+script = ExtResource("e0")
+actor_id = &"packwolf_a"
+visible = false
+
+[sub_resource type="Resource" id="Resource_s24"]
+script = ExtResource("e0")
+actor_id = &"packwolf_b"
+visible = false
+
+[sub_resource type="Resource" id="Resource_s25"]
+script = ExtResource("e2")
+dialogue = ExtResource("e8")
+
+[sub_resource type="Resource" id="Resource_s26"]
+script = ExtResource("e0")
+actor_id = &"lin_hall"
+visible = false
+
+[sub_resource type="Resource" id="Resource_s27"]
+script = ExtResource("e0")
+actor_id = &"bram_hall"
+visible = false
+
+[resource]
+script = ExtResource("1_data")
+blocked_by_flag = &"beat_stormfang_wolf"
+flag_on_finish = &"beat_stormfang_wolf"
+id = &"whispering_ambush"
+steps = Array[ExtResource("2_step")]([SubResource("Resource_s0"), SubResource("Resource_s1"), SubResource("Resource_s2"), SubResource("Resource_s3"), SubResource("Resource_s4"), SubResource("Resource_s5"), SubResource("Resource_s6"), SubResource("Resource_s7"), SubResource("Resource_s8"), SubResource("Resource_s9"), SubResource("Resource_s10"), SubResource("Resource_s11"), SubResource("Resource_s12"), SubResource("Resource_s13"), SubResource("Resource_s14"), SubResource("Resource_s15"), SubResource("Resource_s16"), SubResource("Resource_s17"), SubResource("Resource_s18"), SubResource("Resource_s19"), SubResource("Resource_s20"), SubResource("Resource_s21"), SubResource("Resource_s22"), SubResource("Resource_s23"), SubResource("Resource_s24"), SubResource("Resource_s25"), SubResource("Resource_s26"), SubResource("Resource_s27")])
