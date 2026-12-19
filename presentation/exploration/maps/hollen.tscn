@@ -13,7 +13,6 @@
 [ext_resource type="Resource" path="res://data/cutscenes/chapter_1/hollen_monument.tres" id="11_44tc7"]
 [ext_resource type="Script" path="res://presentation/exploration/map_exit.gd" id="12_0vrw8"]
 [ext_resource type="Script" path="res://presentation/exploration/map_entry.gd" id="13_h67xq"]
-[ext_resource type="Resource" path="res://data/cutscenes/chapter_1/hollen_east_closed.tres" id="14_ey6gc"]
 [ext_resource type="PackedScene" path="res://presentation/exploration/field_npc.tscn" id="15_5g47w"]
 [ext_resource type="Script" path="res://presentation/exploration/field_npc.gd" id="16_106f7"]
 [ext_resource type="Script" path="res://core/definitions/dialogue_data.gd" id="17_dgqsw"]
@@ -319,8 +318,8 @@ facing = 2
 [node name="ExitEast" type="Area2D" parent="." unique_id=115337072]
 position = Vector2(764, 248)
 script = ExtResource("12_0vrw8")
-required_flag = &"hollen_east_open"
-closed_cutscene = ExtResource("14_ey6gc")
+target_location = &"whispering_tunnel_1"
+target_entry = &"from_hollen"
 
 [node name="Shape" type="CollisionShape2D" parent="ExitEast" unique_id=2035121362]
 shape = SubResource("RectangleShape2D_q6m2r")

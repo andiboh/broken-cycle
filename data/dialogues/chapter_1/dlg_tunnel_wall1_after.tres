@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://core/definitions/dialogue_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Resource_l0"]
+script = ExtResource("1_line")
+speaker_key = "CHAR_LIN_NAME"
+text_key = "DLG_TUNNEL_WALL1_AFTER_1"
+
+[sub_resource type="Resource" id="Resource_l1"]
+script = ExtResource("1_line")
+speaker_key = "CHAR_BRAM_NAME"
+text_key = "DLG_TUNNEL_WALL1_AFTER_2"
+
+[sub_resource type="Resource" id="Resource_l2"]
+script = ExtResource("1_line")
+speaker_key = "CHAR_NEMO_NAME"
+text_key = "DLG_TUNNEL_WALL1_AFTER_3"
+
+[sub_resource type="Resource" id="Resource_l3"]
+script = ExtResource("1_line")
+speaker_key = "CHAR_LIN_NAME"
+text_key = "DLG_TUNNEL_WALL1_AFTER_4"
+
+[resource]
+script = ExtResource("2_data")
+id = &"dlg_tunnel_wall1_after"
+lines = Array[ExtResource("1_line")]([SubResource("Resource_l0"), SubResource("Resource_l1"), SubResource("Resource_l2"), SubResource("Resource_l3")])

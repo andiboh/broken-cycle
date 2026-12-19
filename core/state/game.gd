@@ -27,6 +27,11 @@ const LOCATION_SCENES: Dictionary[StringName, String] = {
 	# Hollen, the town past the hills: shops, an inn and the monument to
 	# the failed cycle.
 	&"hollen": "res://presentation/exploration/maps/hollen.tscn",
+	# The Whispering Tunnel, the only way from Hollen to the Wind shrine:
+	# two stretches of tunnel and the great hall where the boss waits.
+	&"whispering_tunnel_1": "res://presentation/exploration/maps/whispering_tunnel_1.tscn",
+	&"whispering_tunnel_2": "res://presentation/exploration/maps/whispering_tunnel_2.tscn",
+	&"whispering_tunnel_hall": "res://presentation/exploration/maps/whispering_tunnel_hall.tscn",
 }
 const TITLE_SCENE := "res://presentation/title/title_screen.tscn"
 

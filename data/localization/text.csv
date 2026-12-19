@@ -374,8 +374,6 @@ DLG_OPEN_AREA_SPRING_1,The water is cool and clear. The party gets its strength 
 LOCATION_HOLLEN,Hollen,Hollen
 CHAR_GUARD,Guard,Guardia
 CHAR_OLD_MAN,Old man,Anziano
-DLG_HOLLEN_EAST_CLOSED_1,Let's rest and get ready first. Then we go on.,Prima riposiamo e ci prepariamo. Poi proseguiamo.
-DLG_HOLLEN_EAST_CLOSED_2,(The road east is still being built.),(La strada verso est è ancora in costruzione.)
 DLG_HOLLEN_MONUMENT_ARRIVE_1,"Hollen! Real beds, warm bread... and what's that?","Hollen! Letti veri, pane caldo... e quello cos'è?"
 DLG_HOLLEN_MONUMENT_LOOK_1,The monument to the failed cycle. The chosen from last time.,Il monumento al ciclo fallito. Gli eletti dell'ultima volta.
 DLG_HOLLEN_MONUMENT_LOOK_2,And the one with no face is the traitor. His name is never spoken.,E quello senza volto è il traditore. Il suo nome non si pronuncia.
@@ -441,3 +439,26 @@ DLG_HOLLEN_INN_NIGHT_9,No. You're faster. And you talk more.,No. Sei più veloce
 DLG_HOLLEN_INN_NIGHT_10,...Idiot.,...Idiota.
 DLG_HOLLEN_INN_NIGHT_11,"We'll go to your shrine. Together. Then we'll see. Sleep, Lin.","Andremo al tuo santuario. Insieme. Poi si vedrà. Dormi, Lin."
 DLG_HOLLEN_INN_NIGHT_12,(Mending the cycle... Why does it feel like I've heard those words before?),(Purificare il ciclo... Perché mi sembra di averlo già sentito dire?)
+DLG_TUNNEL_INTRO_1,Feel that? Wind. Down here.,Lo senti? C'è vento. Qui sotto.
+DLG_TUNNEL_INTRO_2,The registers put the Wind shrine past the Whispering Tunnel. Now I see why they call it that.,I registri dicono che il santuario del Vento sta oltre la Galleria del Soffio. Ora capisco il nome.
+DLG_TUNNEL_INTRO_CALL_1,It's not just wind. It's like... someone calling me. From the other side.,Non è solo vento. È come se... qualcuno mi chiamasse. Dall'altra parte.
+DLG_TUNNEL_INTRO_CALL_2,Then stay close to me. That black frost on the walls doesn't belong down here.,Allora resta vicino a me. Quel gelo nero sulle pareti qui sotto non ci dovrebbe stare.
+DLG_TUNNEL_INTRO_CALL_3,(This cold... it feels like it's watching us.),(Questo freddo... sembra che ci osservi.)
+DLG_TUNNEL_WALL1_SEE_1,Black frost. All the way down here.,Gelo nero. Fin quaggiù.
+DLG_TUNNEL_WALL1_SEE_2,Step back. I'll handle it.,Fatevi indietro. Ci penso io.
+DLG_TUNNEL_WALL1_BRAM_1,...Nothing. It's like hitting water: the blow sinks in and vanishes.,...Niente. È come colpire l'acqua: il colpo ci affonda dentro e sparisce.
+DLG_TUNNEL_WALL1_BRAM_2,Great. Shall we go back and tell the registers the wind is closed for frost?,Ottimo. Torniamo indietro a dire ai registri che il vento è chiuso per gelo?
+DLG_TUNNEL_WALL1_BRAM_3,"(It's pulling at me. Like in Brenna, when the power woke up.)","(Mi attira. Come a Brenna, quando il potere si è acceso.)"
+DLG_TUNNEL_WALL1_AFTER_1,...You melted it. With one hand.,...L'hai sciolto. Con una mano.
+DLG_TUNNEL_WALL1_AFTER_2,Black frost doesn't melt. Every child knows that.,Il gelo nero non si scioglie. Lo sa anche un bambino.
+DLG_TUNNEL_WALL1_AFTER_3,I didn't know.,Io non lo sapevo.
+DLG_TUNNEL_WALL1_AFTER_4,"Wonderful. One of us has a mysterious power and knows nothing about the world. Let's move, before the frost changes its mind.","Magnifico. Uno di noi ha un potere misterioso e non sa niente del mondo. Andiamo, prima che il gelo cambi idea."
+DLG_TUNNEL_WALL2_SEE_1,"Another one. Nemo, please: your turn.","Un altro. Nemo, prego: tocca a te."
+DLG_TUNNEL_WALL2_AFTER_1,"Two walls, both right across the path. This frost didn't grow here on its own.","Due muri, tutti e due di traverso sulla strada. Questo gelo non è cresciuto qui da solo."
+DLG_TUNNEL_WALL2_AFTER_2,You mean someone put it there? For us?,Vuoi dire che qualcuno l'ha messo qui? Per noi?
+DLG_TUNNEL_WALL2_AFTER_3,For whoever was coming to the shrine. Eyes open.,Per chi doveva arrivare al santuario. Occhi aperti.
+DLG_TUNNEL_SHRINE_CLOSED_1,The wind comes from up there. We're almost there.,Il vento viene da lassù. Ci siamo quasi.
+DLG_TUNNEL_SHRINE_CLOSED_2,(The way to the shrine is still being built.),(La strada verso il santuario è ancora in costruzione.)
+LOCATION_WHISPERING_TUNNEL_1,Whispering Tunnel,Galleria del Soffio
+LOCATION_WHISPERING_TUNNEL_2,Whispering Tunnel,Galleria del Soffio
+LOCATION_WHISPERING_TUNNEL_HALL,Whispering Tunnel,Galleria del Soffio

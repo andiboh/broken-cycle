@@ -22,6 +22,10 @@ and the test `test_real_catalog_has_no_missing_files` flags broken paths.
 `original/` holds pictures drawn for this project (so they are tracked in git,
 unlike the bought art). `original/dragon_shell.png` (id `field_dragon_shell`)
 is a stand-in for the cave's centrepiece until the real art is chosen.
+`original/frost_wall.png` (id `field_frost_wall`) and `original/frost_shard.png`
+(id `field_frost_shard`) are stand-ins for the black frost of the Whispering
+Tunnel: a wall of dark crystals that blocks the way, and a small cluster used
+as decoration.
 
 ## Tilesets
 
