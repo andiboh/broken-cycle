@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Resource" path="res://data/encounters/whispering_tunnel.tres" id="enc_table"]
 [ext_resource type="Script" path="res://presentation/exploration/field_scene.gd" id="e0"]
 [ext_resource type="Script" path="res://core/definitions/cutscene_data.gd" id="e1"]
 [ext_resource type="TileSet" path="res://assets/tilesets/cave_tiles.tres" id="e2"]
@@ -43,6 +44,7 @@ size = Vector2(48, 16)
 y_sort_enabled = true
 script = ExtResource("e0")
 location_id = &"whispering_tunnel_1"
+encounters = ExtResource("enc_table")
 enter_cutscenes = Array[ExtResource("e1")]([ExtResource("e3")])
 
 [node name="Ground" type="TileMapLayer" parent="."]

@@ -132,11 +132,14 @@ func test_arriving_from_hollen_writes_the_autosave() -> void:
 	assert_eq(Game.state.location, &"whispering_tunnel_1")
 
 
-func test_no_random_encounters_yet() -> void:
+func test_creatures_roam_the_tunnel_but_not_the_hall() -> void:
 	Game.state.set_flag(&"seen_tunnel_intro")
-	for file in [Tunnel1File, Tunnel2File, HallFile]:
+	var table: EncounterTable = load("res://data/encounters/whispering_tunnel.tres")
+	for file in [Tunnel1File, Tunnel2File]:
 		var map: Node2D = await _open(file)
-		assert_null(map.encounters, "The creatures come in the next step.")
+		assert_eq(map.encounters, table, "Both stretches share the tunnel's table.")
+	var hall: Node2D = await _open(HallFile)
+	assert_null(hall.encounters, "The hall is the boss's: no random fights there.")
 
 
 # --- The entrance --------------------------------------------------------------

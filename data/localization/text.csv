@@ -462,3 +462,6 @@ DLG_TUNNEL_SHRINE_CLOSED_2,(The way to the shrine is still being built.),(La str
 LOCATION_WHISPERING_TUNNEL_1,Whispering Tunnel,Galleria del Soffio
 LOCATION_WHISPERING_TUNNEL_2,Whispering Tunnel,Galleria del Soffio
 LOCATION_WHISPERING_TUNNEL_HALL,Whispering Tunnel,Galleria del Soffio
+ENEMY_FROST_LARVA_NAME,Frost Larva,Larva di gelo
+ENEMY_SPLINTER_BAT_NAME,Splinter Bat,Pipistrello scheggiato
+ENEMY_CRACKLING_WISP_NAME,Crackling Wisp,Fuoco fatuo crepitante

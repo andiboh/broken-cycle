@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="EncounterTable" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/encounter_table.gd" id="table"]
+[ext_resource type="Script" path="res://core/definitions/encounter_entry.gd" id="entry"]
+[ext_resource type="Resource" path="res://data/battles/whispering_tunnel/larva.tres" id="b0"]
+[ext_resource type="Resource" path="res://data/battles/whispering_tunnel/larva_pair.tres" id="b1"]
+[ext_resource type="Resource" path="res://data/battles/whispering_tunnel/bat_pair.tres" id="b2"]
+[ext_resource type="Resource" path="res://data/battles/whispering_tunnel/bat_trio.tres" id="b3"]
+[ext_resource type="Resource" path="res://data/battles/whispering_tunnel/wisp_pair.tres" id="b4"]
+[ext_resource type="Resource" path="res://data/battles/whispering_tunnel/larva_and_bat.tres" id="b5"]
+[ext_resource type="Resource" path="res://data/battles/whispering_tunnel/wisp_and_bat.tres" id="b6"]
+[ext_resource type="Resource" path="res://data/battles/whispering_tunnel/mixed_trio.tres" id="b7"]
+
+[sub_resource type="Resource" id="Entry_0"]
+script = ExtResource("entry")
+battle = ExtResource("b0")
+weight = 10
+
+[sub_resource type="Resource" id="Entry_1"]
+script = ExtResource("entry")
+battle = ExtResource("b1")
+weight = 14
+
+[sub_resource type="Resource" id="Entry_2"]
+script = ExtResource("entry")
+battle = ExtResource("b2")
+weight = 14
+
+[sub_resource type="Resource" id="Entry_3"]
+script = ExtResource("entry")
+battle = ExtResource("b3")
+weight = 8
+
+[sub_resource type="Resource" id="Entry_4"]
+script = ExtResource("entry")
+battle = ExtResource("b4")
+weight = 14
+
+[sub_resource type="Resource" id="Entry_5"]
+script = ExtResource("entry")
+battle = ExtResource("b5")
+weight = 14
+
+[sub_resource type="Resource" id="Entry_6"]
+script = ExtResource("entry")
+battle = ExtResource("b6")
+weight = 14
+
+[sub_resource type="Resource" id="Entry_7"]
+script = ExtResource("entry")
+battle = ExtResource("b7")
+weight = 12
+
+[resource]
+script = ExtResource("table")
+entries = Array[ExtResource("entry")]([SubResource("Entry_0"), SubResource("Entry_1"), SubResource("Entry_2"), SubResource("Entry_3"), SubResource("Entry_4"), SubResource("Entry_5"), SubResource("Entry_6"), SubResource("Entry_7")])
+min_steps = 60
+max_steps = 100
