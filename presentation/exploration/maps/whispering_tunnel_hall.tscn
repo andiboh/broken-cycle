@@ -11,7 +11,6 @@
 [ext_resource type="Script" path="res://presentation/exploration/field_interactable.gd" id="e8"]
 [ext_resource type="Script" path="res://presentation/exploration/map_exit.gd" id="e9"]
 [ext_resource type="Script" path="res://presentation/exploration/map_entry.gd" id="e10"]
-[ext_resource type="Resource" path="res://data/cutscenes/chapter_1/tunnel_shrine_closed.tres" id="e11"]
 [ext_resource type="PackedScene" path="res://presentation/exploration/field_player.tscn" id="e12"]
 [ext_resource type="PackedScene" path="res://presentation/dialogue/dialogue_box.tscn" id="e13"]
 [ext_resource type="Script" path="res://presentation/cutscene/cutscene_director.gd" id="e14"]
@@ -215,10 +214,9 @@ facing = 2
 [node name="ExitNorth" type="Area2D" parent="."]
 position = Vector2(328, 8)
 script = ExtResource("e9")
-target_location = &""
-target_entry = &""
-required_flag = &"whispering_shrine_open"
-closed_cutscene = ExtResource("e11")
+target_location = &"nest_of_winds"
+target_entry = &"from_tunnel"
+required_flag = &"beat_stormfang_wolf"
 
 [node name="Shape" type="CollisionShape2D" parent="ExitNorth"]
 shape = SubResource("R4")

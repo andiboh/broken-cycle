@@ -13,7 +13,8 @@ extends RefCounted
 # Version 3 (PR 15): bag, Scales, transformation fragments, worn equipment.
 # Version 4 (PR 18): bestiary (weaknesses found) and Combo Book.
 # Version 5 (PR 19): each member's transformation bar.
-const SAVE_VERSION := 5
+# Version 6 (PR 34): the member who walks alone in a shrine trial.
+const SAVE_VERSION := 6
 # How many party members fight at the same time.
 const MAX_ACTIVE_MEMBERS := 3
 
@@ -45,6 +46,10 @@ var transformation_fragments: int = 0
 var bestiary := Bestiary.new()
 # Secret combos already pulled off.
 var combo_book := ComboBook.new()
+# The member who is walking ALONE right now (a shrine trial: only the chosen
+# one may enter), or empty when the party travels together. While it is
+# set, that member leads on the map and fights alone (see BattleParty).
+var solo_member_id: StringName = &""
 
 
 # A fresh game, as described by a NewGameData file.
@@ -76,6 +81,23 @@ func has_flag(flag: StringName) -> bool:
 
 
 # --- Party ---------------------------------------------------------------
+
+# Who the player walks around with on the map: Nemo, unless a member is
+# walking alone in a shrine trial.
+func field_leader() -> StringName:
+	return solo_member_id if solo_member_id != &"" else &"nemo"
+
+
+# Starts (a member id) or ends (empty) a stretch where one member is alone.
+# Only a member of the party can walk alone.
+func set_solo(member_id: StringName) -> bool:
+	if member_id != &"" and not has_member(member_id):
+		return false
+	solo_member_id = member_id
+	party_changed.emit()
+	return true
+
+
 
 func has_member(id: StringName) -> bool:
 	return find_member(id) != null
@@ -173,6 +195,7 @@ func to_dict() -> Dictionary:
 		"transformation_fragments": transformation_fragments,
 		"bestiary": bestiary.to_dict(),
 		"combo_book": combo_book.to_list(),
+		"solo_member_id": String(solo_member_id),
 		"field_position": {"x": field_position.x, "y": field_position.y} if has_field_position else null,
 	}
 
@@ -195,6 +218,7 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.transformation_fragments = int(data.get("transformation_fragments", 0))
 	state.bestiary = Bestiary.from_dict(data.get("bestiary", {}))
 	state.combo_book = ComboBook.from_list(data.get("combo_book", []))
+	state.solo_member_id = StringName(data.get("solo_member_id", ""))
 	var position_data: Variant = data.get("field_position")
 	if position_data is Dictionary:
 		state.field_position = Vector2(float(position_data.get("x", 0.0)), float(position_data.get("y", 0.0)))

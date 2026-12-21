@@ -142,12 +142,14 @@ func test_the_hall_leads_back() -> void:
 	assert_eq(Game.arrival_entry, &"from_hall")
 
 
-# The way up to the shrine is not built yet: it stops with a short scene.
-func test_the_way_to_the_shrine_is_closed_for_now() -> void:
+# The way up to the Nest of Winds opens once the wolf is beaten.
+func test_the_hall_leads_up_to_the_shrine_after_the_wolf() -> void:
 	var map: Node2D = await _open(HallFile)
 	var north: MapExit = map.get_node("ExitNorth")
-	assert_false(north.is_open(Game.state))
-	assert_not_null(north.closed_cutscene)
+	assert_false(north.is_open(Game.state), "The hunters still bar the way.")
+	Game.state.set_flag(&"beat_stormfang_wolf")
+	assert_eq(await _walk_through(map, "ExitNorth"), Game.LOCATION_SCENES[&"nest_of_winds"])
+	assert_eq(Game.arrival_entry, &"from_tunnel")
 
 
 func test_every_arrival_spot_exists() -> void:

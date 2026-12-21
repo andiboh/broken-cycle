@@ -32,6 +32,8 @@ const LOCATION_SCENES: Dictionary[StringName, String] = {
 	&"whispering_tunnel_1": "res://presentation/exploration/maps/whispering_tunnel_1.tscn",
 	&"whispering_tunnel_2": "res://presentation/exploration/maps/whispering_tunnel_2.tscn",
 	&"whispering_tunnel_hall": "res://presentation/exploration/maps/whispering_tunnel_hall.tscn",
+	# The Nest of Winds, Lin's shrine, in the open on top of the ridge.
+	&"nest_of_winds": "res://presentation/exploration/maps/nest_of_winds.tscn",
 }
 const TITLE_SCENE := "res://presentation/title/title_screen.tscn"
 

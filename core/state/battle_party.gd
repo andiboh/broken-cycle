@@ -30,6 +30,12 @@ static func prepare(base: BattleSetup, state: GameState, database: GameDatabase)
 		sheet.transformation_fragments = state.transformation_fragments
 		# "???" until the story gives the name (see CharacterData.name_key_for).
 		sheet.name_key = data.name_key_for(state)
+		# A member walking alone (shrine trial) fights alone: nobody else
+		# in the field, nobody on the bench.
+		if state.solo_member_id != &"":
+			if member.id == state.solo_member_id:
+				setup.party.append(sheet)
+			continue
 		# Who is not in the active team waits on the bench (Swap command).
 		if state.active_ids.has(member.id):
 			setup.party.append(sheet)

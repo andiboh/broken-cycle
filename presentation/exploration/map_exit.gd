@@ -15,6 +15,9 @@ signal player_entered(exit: MapExit)
 # Empty = always open. Otherwise the exit works only once the story has
 # set this flag (you can't leave the village before the attack is over).
 @export var required_flag: StringName = &""
+# true = closed while a member walks alone (a shrine trial): the chosen
+# one can't leave the others waiting at the threshold.
+@export var closed_while_alone: bool = false
 # Played when the player walks in while the exit is closed (a line that
 # says why, and a step back). Empty = the closed exit just does nothing.
 @export var closed_cutscene: CutsceneData
@@ -25,6 +28,8 @@ func _ready() -> void:
 
 
 func is_open(state: GameState) -> bool:
+	if closed_while_alone and state.solo_member_id != &"":
+		return false
 	return required_flag == &"" or state.has_flag(required_flag)
 
 

@@ -457,8 +457,6 @@ DLG_TUNNEL_WALL2_SEE_1,"Another one. Nemo, please: your turn.","Un altro. Nemo, 
 DLG_TUNNEL_WALL2_AFTER_1,"Two walls, both right across the path. This frost didn't grow here on its own.","Due muri, tutti e due di traverso sulla strada. Questo gelo non è cresciuto qui da solo."
 DLG_TUNNEL_WALL2_AFTER_2,You mean someone put it there? For us?,Vuoi dire che qualcuno l'ha messo qui? Per noi?
 DLG_TUNNEL_WALL2_AFTER_3,For whoever was coming to the shrine. Eyes open.,Per chi doveva arrivare al santuario. Occhi aperti.
-DLG_TUNNEL_SHRINE_CLOSED_1,The wind comes from up there. We're almost there.,Il vento viene da lassù. Ci siamo quasi.
-DLG_TUNNEL_SHRINE_CLOSED_2,(The way to the shrine is still being built.),(La strada verso il santuario è ancora in costruzione.)
 LOCATION_WHISPERING_TUNNEL_1,Whispering Tunnel,Galleria del Soffio
 LOCATION_WHISPERING_TUNNEL_2,Whispering Tunnel,Galleria del Soffio
 LOCATION_WHISPERING_TUNNEL_HALL,Whispering Tunnel,Galleria del Soffio
@@ -488,3 +486,15 @@ DLG_AMBUSH_AFTER_2,The hunters don't go back. The frost eats them whole.,I Cacci
 DLG_AMBUSH_AFTER_3,Bram... thanks. For before.,Bram... grazie. Per prima.
 DLG_AMBUSH_AFTER_4,Don't thank me. Go and meet your dragon.,Non ringraziarmi. Va' a prenderti il tuo drago.
 DLG_AMBUSH_AFTER_5,The wind is back. It's calling again.,Il vento è tornato. Mi chiama di nuovo.
+DLG_NEST_ARRIVAL_1,There it is. The Nest of Winds.,Eccolo. Il Nido dei Venti.
+DLG_NEST_ARRIVAL_2,Any higher and you'd be flying.,Più in alto di così si vola.
+DLG_NEST_ARRIVAL_3,The mark... it's burning. But it doesn't hurt.,Il marchio... brucia. Ma non fa male.
+DLG_NEST_ARRIVAL_4,It's calling you.,Ti sta chiamando.
+DLG_NEST_ARRIVAL_5,"The records are clear: past the stones, the chosen one goes alone. We stay here.",I registri parlano chiaro: oltre le pietre l'eletto va da solo. Noi restiamo qui.
+DLG_NEST_ARRIVAL_6,No big brother watching my back. That's new.,Niente fratello maggiore a guardarmi le spalle. Che novità.
+DLG_NEST_ARRIVAL_7,"...Come back in one piece, Lin.","...Torna intero, Lin."
+DLG_NEST_ARRIVAL_8,I'll come back with a dragon. Keep my seat warm.,Torno con un drago. Tu tienimi il posto caldo.
+DLG_NEST_TRIAL_NOT_DONE_1,No turning back now. Bram would never let me hear the end of it.,Non si torna indietro adesso. Bram non me lo farebbe dimenticare più.
+DLG_NEST_WAIT_NEMO_1,Go on. We're right here.,Vai. Noi siamo qui.
+DLG_NEST_WAIT_BRAM_1,Don't look back. Watch the wind.,Non guardare indietro. Guarda il vento.
+DLG_NEST_NOT_READY_1,(Lin's trial is still being built.),(La prova di Lin è ancora in costruzione.)

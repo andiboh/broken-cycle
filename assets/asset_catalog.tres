@@ -22,6 +22,8 @@ entries = Dictionary[StringName, String]({
 &"field_dragon_shell": "res://assets/original/dragon_shell.png",
 &"field_frost_wall": "res://assets/original/frost_wall.png",
 &"field_frost_shard": "res://assets/original/frost_shard.png",
+&"field_wind_pillar": "res://assets/original/wind_pillar.png",
+&"field_tunnel_mouth": "res://assets/original/tunnel_mouth.png",
 &"field_stormfang_wolf": "res://assets/original/stormfang_wolf.png",
 &"battler_blackfrost_crawler": "res://assets/placeholder/placeholder.svg",
 &"battler_blackfrost_brute": "res://assets/placeholder/placeholder.svg",
