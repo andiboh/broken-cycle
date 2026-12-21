@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BattleSetup" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/battle_setup.gd" id="setup"]
+[ext_resource type="Script" path="res://core/definitions/battle_tip.gd" id="tip"]
+[ext_resource type="Script" path="res://core/definitions/enemy_data.gd" id="enemy_script"]
+[ext_resource type="Resource" path="res://data/enemies/echo_of_the_mark.tres" id="r0"]
+
+[sub_resource type="Resource" id="Tip_0"]
+script = ExtResource("tip")
+id = &"trial_alone"
+trigger = 0
+on_turn = 1
+speaker_key = "CHAR_WIND_VOICE"
+line_key = "TIP_TRIAL_ALONE_LINE"
+rule_key = "TIP_TRIAL_ALONE_RULE"
+
+[resource]
+script = ExtResource("setup")
+enemies = Array[ExtResource("enemy_script")]([ExtResource("r0")])
+tips = Array[ExtResource("tip")]([SubResource("Tip_0")])
