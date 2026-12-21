@@ -130,6 +130,8 @@ func _lin_alone(level: int) -> void:
 	Game.state.set_flag(&"lin_trial_started")
 	Game.state.set_solo(&"lin")
 	Game.state.find_member(&"lin").level = level
+	# The fragment the Stormfang Wolf left in the bag.
+	Game.state.transformation_fragments = 1
 
 
 # Plays the battle simply: Lin attacks, and uses Double Strike when he can.
@@ -176,7 +178,26 @@ func test_the_trial_lin_against_his_echo() -> void:
 	await _play_cutscene(again)
 	assert_true(Game.state.has_flag(&"lin_trial_won"))
 	assert_false(again.get_node("LinEcho").is_present(), "The echo is gone.")
+	assert_false(again.get_node("WindDragon").is_present(), "The dragon fades back into the wind.")
 	assert_false(trigger.cutscene.is_available(Game.state), "Only once.")
+
+	# The offering: the Wolf's fragment gives birth to the Wind Form.
+	var lin := Game.state.find_member(&"lin")
+	assert_eq(Game.state.transformation_fragments, 0, "The fragment left the bag.")
+	assert_eq(lin.offered_fragments, 1)
+	assert_eq(lin.shrine_level, 1, "The Wind Form is unlocked.")
+	var sheet := Progression.current_character(Game.database.get_character(&"lin"), lin, Game.database)
+	sheet.offered_fragments = lin.offered_fragments
+	assert_eq(BattleRules.form_turns(Combatant.from_character(sheet)), 3, "The form is born with 3 turns.")
+
+	# The reunion at the threshold: Nemo leads again, the party is together.
+	assert_eq(Game.state.solo_member_id, &"")
+	assert_eq(again.player.actor_id, &"nemo")
+	assert_true(Game.state.has_flag(&"lin_trial_done"))
+	for waiting in ["NemoWaiting", "BramWaiting", "LinBack"]:
+		assert_false(again.get_node(waiting).is_present(), "%s walks with the player now." % waiting)
+	Game.requested_scene = ""
+	assert_eq(await _walk_through(again, "ExitSouth"), Game.LOCATION_SCENES[&"whispering_tunnel_hall"], "The way back is open.")
 
 
 # The echo fights like Lin: same element, his Double Strike.

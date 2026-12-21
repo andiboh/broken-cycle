@@ -72,7 +72,7 @@ static func basic_attack(power: int = 10) -> SkillData:
 
 
 # A dragon form with one level: +10 attack, +5 speed, and its own skills.
-static func form(extra_turns: int = 0) -> TransformationData:
+static func form() -> TransformationData:
 	var bonus := Stats.new()
 	bonus.max_hp = 20
 	bonus.attack = 10
@@ -83,7 +83,6 @@ static func form(extra_turns: int = 0) -> TransformationData:
 	var level := TransformationLevel.new()
 	level.bonus = bonus
 	level.skills = [basic_attack(), named_skill(&"form_claw", 30)]
-	level.extra_turns = extra_turns
 	var data := TransformationData.new()
 	data.id = &"test_form"
 	data.name_key = "FORM_TEST"

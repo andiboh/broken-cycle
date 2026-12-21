@@ -12,6 +12,14 @@
 [ext_resource type="Script" path="res://core/definitions/battle_step.gd" id="e9"]
 [ext_resource type="Resource" path="res://data/battles/chapter_1/nest_trial_echo.tres" id="e10"]
 [ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_nest_trial_after.tres" id="e11"]
+[ext_resource type="Script" path="res://core/definitions/offer_fragment_step.gd" id="e12"]
+[ext_resource type="Script" path="res://core/definitions/fade_step.gd" id="e13"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_nest_form_born.tres" id="e14"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_nest_lin_alone.tres" id="e15"]
+[ext_resource type="Script" path="res://core/definitions/solo_step.gd" id="e16"]
+[ext_resource type="Script" path="res://core/definitions/face_step.gd" id="e17"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_nest_reunion.tres" id="e18"]
+[ext_resource type="Script" path="res://core/definitions/set_flag_step.gd" id="e19"]
 
 [sub_resource type="Resource" id="Resource_s0"]
 script = ExtResource("e2")
@@ -87,9 +95,104 @@ visible = false
 script = ExtResource("e6")
 dialogue = ExtResource("e11")
 
+[sub_resource type="Resource" id="Resource_s15"]
+script = ExtResource("e12")
+member_id = &"lin"
+
+[sub_resource type="Resource" id="Resource_s16"]
+script = ExtResource("e5")
+actor_id = &"lin"
+color = Color(0.6, 1, 0.8, 1)
+seconds = 1.6
+sparks = 60
+
+[sub_resource type="Resource" id="Resource_s17"]
+script = ExtResource("e13")
+to_black = true
+seconds = 0.3
+color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_s18"]
+script = ExtResource("e13")
+to_black = false
+seconds = 0.8
+color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_s19"]
+script = ExtResource("e6")
+dialogue = ExtResource("e14")
+
+[sub_resource type="Resource" id="Resource_s20"]
+script = ExtResource("e5")
+actor_id = &"wind_dragon"
+color = Color(0.6, 1, 0.8, 1)
+seconds = 1.0
+sparks = 30
+
+[sub_resource type="Resource" id="Resource_s21"]
+script = ExtResource("e4")
+actor_id = &"wind_dragon"
+visible = false
+
+[sub_resource type="Resource" id="Resource_s22"]
+script = ExtResource("e6")
+dialogue = ExtResource("e15")
+
+[sub_resource type="Resource" id="Resource_s23"]
+script = ExtResource("e13")
+to_black = true
+seconds = 0.8
+
+[sub_resource type="Resource" id="Resource_s24"]
+script = ExtResource("e16")
+member_id = &""
+take_place_of = &"nemo_wait"
+
+[sub_resource type="Resource" id="Resource_s25"]
+script = ExtResource("e17")
+actor_id = &"nemo"
+direction = 2
+
+[sub_resource type="Resource" id="Resource_s26"]
+script = ExtResource("e4")
+actor_id = &"lin_back"
+
+[sub_resource type="Resource" id="Resource_s27"]
+script = ExtResource("e13")
+to_black = false
+seconds = 0.8
+
+[sub_resource type="Resource" id="Resource_s28"]
+script = ExtResource("e6")
+dialogue = ExtResource("e18")
+
+[sub_resource type="Resource" id="Resource_s29"]
+script = ExtResource("e13")
+to_black = true
+seconds = 0.6
+
+[sub_resource type="Resource" id="Resource_s30"]
+script = ExtResource("e4")
+actor_id = &"lin_back"
+visible = false
+
+[sub_resource type="Resource" id="Resource_s31"]
+script = ExtResource("e4")
+actor_id = &"bram_wait"
+visible = false
+
+[sub_resource type="Resource" id="Resource_s32"]
+script = ExtResource("e19")
+flag = &"lin_trial_done"
+
+[sub_resource type="Resource" id="Resource_s33"]
+script = ExtResource("e13")
+to_black = false
+seconds = 0.6
+
 [resource]
 script = ExtResource("1_data")
 blocked_by_flag = &"lin_trial_won"
 flag_on_finish = &"lin_trial_won"
 id = &"nest_trial"
-steps = Array[ExtResource("2_step")]([SubResource("Resource_s0"), SubResource("Resource_s1"), SubResource("Resource_s2"), SubResource("Resource_s3"), SubResource("Resource_s4"), SubResource("Resource_s5"), SubResource("Resource_s6"), SubResource("Resource_s7"), SubResource("Resource_s8"), SubResource("Resource_s9"), SubResource("Resource_s10"), SubResource("Resource_s11"), SubResource("Resource_s12"), SubResource("Resource_s13"), SubResource("Resource_s14")])
+steps = Array[ExtResource("2_step")]([SubResource("Resource_s0"), SubResource("Resource_s1"), SubResource("Resource_s2"), SubResource("Resource_s3"), SubResource("Resource_s4"), SubResource("Resource_s5"), SubResource("Resource_s6"), SubResource("Resource_s7"), SubResource("Resource_s8"), SubResource("Resource_s9"), SubResource("Resource_s10"), SubResource("Resource_s11"), SubResource("Resource_s12"), SubResource("Resource_s13"), SubResource("Resource_s14"), SubResource("Resource_s15"), SubResource("Resource_s16"), SubResource("Resource_s17"), SubResource("Resource_s18"), SubResource("Resource_s19"), SubResource("Resource_s20"), SubResource("Resource_s21"), SubResource("Resource_s22"), SubResource("Resource_s23"), SubResource("Resource_s24"), SubResource("Resource_s25"), SubResource("Resource_s26"), SubResource("Resource_s27"), SubResource("Resource_s28"), SubResource("Resource_s29"), SubResource("Resource_s30"), SubResource("Resource_s31"), SubResource("Resource_s32"), SubResource("Resource_s33")])

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://core/definitions/dialogue_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Resource_l0"]
+script = ExtResource("1_line")
+text_key = "DLG_NEST_FORM_1"
+
+[sub_resource type="Resource" id="Resource_l1"]
+script = ExtResource("1_line")
+speaker_key = "CHAR_WIND_VOICE"
+text_key = "DLG_NEST_FORM_2"
+
+[resource]
+script = ExtResource("2_data")
+id = &"dlg_nest_form_born"
+lines = Array[ExtResource("1_line")]([SubResource("Resource_l0"), SubResource("Resource_l1")])

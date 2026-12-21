@@ -43,10 +43,10 @@ enum PersonalTrait { NONE, FIRST_STRIKE, GUARDIAN }
 var passive_effects: Array[StringName] = []
 # Filled in the same way from the playthrough, before a battle:
 # trials passed in the shrine (0 = the form is still locked), the
-# transformation bar kept from the last battle, and the fragments found.
+# transformation bar kept from the last battle, and the fragments offered.
 var shrine_level: int = 0
 var transformation_charge: int = 0
-var transformation_fragments: int = 0
+var offered_fragments: int = 0
 
 
 # The localization key of the name to show at this point of the story.

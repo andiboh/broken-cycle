@@ -14,7 +14,8 @@ extends RefCounted
 # Version 4 (PR 18): bestiary (weaknesses found) and Combo Book.
 # Version 5 (PR 19): each member's transformation bar.
 # Version 6 (PR 34): the member who walks alone in a shrine trial.
-const SAVE_VERSION := 6
+# Version 7 (PR 36): pure fragments in the bag, fragments offered by each member.
+const SAVE_VERSION := 7
 # How many party members fight at the same time.
 const MAX_ACTIVE_MEMBERS := 3
 
@@ -38,10 +39,11 @@ var has_field_position: bool = false
 var repel_steps_left: int = 0
 # The shared bag and the Scales (the money).
 var inventory := Inventory.new()
-# Transformation fragments collected from bosses. For now ONE counter for
-# the whole party (to be confirmed): every few fragments, the dragon forms
-# last one turn longer (GameBalance.transformation_fragments_per_extra_turn).
+# Transformation fragments in the party's bag, waiting to be offered to a
+# dragon in a shrine (see FragmentRules). Normal ones come from story
+# bosses, pure ones (the last step of the ladder) from secret bosses.
 var transformation_fragments: int = 0
+var pure_fragments: int = 0
 # Weaknesses and resistances found by hitting enemies.
 var bestiary := Bestiary.new()
 # Secret combos already pulled off.
@@ -193,6 +195,7 @@ func to_dict() -> Dictionary:
 		"repel_steps_left": repel_steps_left,
 		"inventory": inventory.to_dict(),
 		"transformation_fragments": transformation_fragments,
+		"pure_fragments": pure_fragments,
 		"bestiary": bestiary.to_dict(),
 		"combo_book": combo_book.to_list(),
 		"solo_member_id": String(solo_member_id),
@@ -216,6 +219,7 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.repel_steps_left = int(data.get("repel_steps_left", 0))
 	state.inventory = Inventory.from_dict(data.get("inventory", {}))
 	state.transformation_fragments = int(data.get("transformation_fragments", 0))
+	state.pure_fragments = int(data.get("pure_fragments", 0))
 	state.bestiary = Bestiary.from_dict(data.get("bestiary", {}))
 	state.combo_book = ComboBook.from_list(data.get("combo_book", []))
 	state.solo_member_id = StringName(data.get("solo_member_id", ""))
