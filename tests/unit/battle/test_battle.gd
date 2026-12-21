@@ -178,6 +178,24 @@ func test_scripted_defeat_is_never_a_game_over() -> void:
 	assert_ne(battle.result, Battle.Result.DEFEAT)
 
 
+# Vesh's storm grows at every turn he takes, so the fight always ends.
+func test_enemy_damage_can_grow_turn_after_turn() -> void:
+	var setup := H.setup(_party([H.hero(&"nemo", 1000, 10, 10)]), _enemies([H.foe(&"vesh", 300, 80, 10)]))
+	setup.enemy_damage_growth = 0.5
+	var battle := Battle.new(setup)
+	var hits: Array[int] = []
+	battle.damage_dealt.connect(func(target: Combatant, amount: int):
+		if target.team == Combatant.Team.PARTY:
+			hits.append(amount))
+	battle.start()
+	while hits.size() < 3:
+		if battle.is_party_turn():
+			battle.use_skill(battle.current_actor().skills[0], battle.find(&"vesh_1"))
+		else:
+			battle.run_enemy_turn()
+	assert_eq(hits, [90, 135, 180] as Array[int])
+
+
 func test_scripted_defeat_cannot_be_won() -> void:
 	var battle := _vesh_battle()
 	var vesh := battle.find(&"vesh_1")

@@ -9,3 +9,5 @@ extends Resource
 @export var starting_scales: int = 0
 # Items in the bag at the start. One entry = one item.
 @export var starting_items: Array[ItemData] = []
+# Told before the first map opens. Null = straight to the map.
+@export var prologue: NarrationData

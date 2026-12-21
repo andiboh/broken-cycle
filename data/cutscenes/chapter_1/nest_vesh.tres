@@ -1,0 +1,232 @@
+[gd_resource type="Resource" script_class="CutsceneData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/cutscene_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://core/definitions/cutscene_step.gd" id="2_step"]
+[ext_resource type="Script" path="res://core/definitions/fade_step.gd" id="e0"]
+[ext_resource type="Script" path="res://core/definitions/solo_step.gd" id="e1"]
+[ext_resource type="Script" path="res://core/definitions/face_step.gd" id="e2"]
+[ext_resource type="Script" path="res://core/definitions/show_actor_step.gd" id="e3"]
+[ext_resource type="Script" path="res://core/definitions/wait_step.gd" id="e4"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_vesh_still.tres" id="e5"]
+[ext_resource type="Script" path="res://core/definitions/dialogue_step.gd" id="e6"]
+[ext_resource type="Script" path="res://core/definitions/effect_step.gd" id="e7"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_vesh_arrives.tres" id="e8"]
+[ext_resource type="Resource" path="res://data/battles/chapter_1/nest_vesh.tres" id="e9"]
+[ext_resource type="Script" path="res://core/definitions/battle_step.gd" id="e10"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_vesh_after.tres" id="e11"]
+[ext_resource type="Script" path="res://core/definitions/move_step.gd" id="e12"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_vesh_enough.tres" id="e13"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_vesh_blocked.tres" id="e14"]
+[ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_vesh_gone.tres" id="e15"]
+[ext_resource type="Script" path="res://core/definitions/heal_party_step.gd" id="e16"]
+[ext_resource type="Resource" path="res://data/narrations/chapter_1_end.tres" id="e17"]
+[ext_resource type="Script" path="res://core/definitions/narration_step.gd" id="e18"]
+
+[sub_resource type="Resource" id="Resource_s0"]
+script = ExtResource("e0")
+to_black = true
+seconds = 0.3
+
+[sub_resource type="Resource" id="Resource_s1"]
+script = ExtResource("e1")
+member_id = &""
+take_place_of = &"nemo_vesh"
+
+[sub_resource type="Resource" id="Resource_s2"]
+script = ExtResource("e2")
+actor_id = &"nemo"
+direction = 0
+
+[sub_resource type="Resource" id="Resource_s3"]
+script = ExtResource("e3")
+actor_id = &"bram_vesh"
+
+[sub_resource type="Resource" id="Resource_s4"]
+script = ExtResource("e3")
+actor_id = &"lin_vesh"
+
+[sub_resource type="Resource" id="Resource_s5"]
+script = ExtResource("e0")
+to_black = false
+seconds = 0.5
+
+[sub_resource type="Resource" id="Resource_s6"]
+script = ExtResource("e4")
+seconds = 0.6
+
+[sub_resource type="Resource" id="Resource_s7"]
+script = ExtResource("e6")
+dialogue = ExtResource("e5")
+
+[sub_resource type="Resource" id="Resource_s8"]
+script = ExtResource("e3")
+actor_id = &"vesh"
+
+[sub_resource type="Resource" id="Resource_s9"]
+script = ExtResource("e2")
+actor_id = &"vesh"
+direction = 3
+
+[sub_resource type="Resource" id="Resource_s10"]
+script = ExtResource("e7")
+actor_id = &"vesh"
+color = Color(0.45, 0.25, 0.7, 1)
+seconds = 1.2
+sparks = 50
+
+[sub_resource type="Resource" id="Resource_s11"]
+script = ExtResource("e6")
+dialogue = ExtResource("e8")
+
+[sub_resource type="Resource" id="Resource_s12"]
+script = ExtResource("e7")
+actor_id = &"vesh"
+color = Color(0.45, 0.25, 0.7, 1)
+seconds = 0.6
+sparks = 30
+
+[sub_resource type="Resource" id="Resource_s13"]
+script = ExtResource("e10")
+battle = ExtResource("e9")
+
+[sub_resource type="Resource" id="Resource_s14"]
+script = ExtResource("e3")
+actor_id = &"vesh"
+
+[sub_resource type="Resource" id="Resource_s15"]
+script = ExtResource("e2")
+actor_id = &"vesh"
+direction = 3
+
+[sub_resource type="Resource" id="Resource_s16"]
+script = ExtResource("e2")
+actor_id = &"nemo"
+direction = 0
+
+[sub_resource type="Resource" id="Resource_s17"]
+script = ExtResource("e3")
+actor_id = &"bram_down"
+
+[sub_resource type="Resource" id="Resource_s18"]
+script = ExtResource("e3")
+actor_id = &"lin_down"
+
+[sub_resource type="Resource" id="Resource_s19"]
+script = ExtResource("e4")
+seconds = 0.6
+
+[sub_resource type="Resource" id="Resource_s20"]
+script = ExtResource("e6")
+dialogue = ExtResource("e11")
+
+[sub_resource type="Resource" id="Resource_s21"]
+script = ExtResource("e12")
+actor_id = &"vesh"
+offset = Vector2(14, -18)
+speed = 24.0
+
+[sub_resource type="Resource" id="Resource_s22"]
+script = ExtResource("e7")
+actor_id = &"vesh"
+color = Color(0.45, 0.25, 0.7, 1)
+seconds = 0.8
+sparks = 40
+
+[sub_resource type="Resource" id="Resource_s23"]
+script = ExtResource("e12")
+actor_id = &"nemo"
+offset = Vector2(14, 6)
+speed = 110.0
+
+[sub_resource type="Resource" id="Resource_s24"]
+script = ExtResource("e4")
+seconds = 0.1
+
+[sub_resource type="Resource" id="Resource_s25"]
+script = ExtResource("e2")
+actor_id = &"nemo"
+direction = 0
+
+[sub_resource type="Resource" id="Resource_s26"]
+script = ExtResource("e6")
+dialogue = ExtResource("e13")
+
+[sub_resource type="Resource" id="Resource_s27"]
+script = ExtResource("e7")
+actor_id = &"nemo"
+color = Color(1, 1, 1, 1)
+seconds = 1.0
+sparks = 60
+
+[sub_resource type="Resource" id="Resource_s28"]
+script = ExtResource("e0")
+to_black = true
+seconds = 0.25
+color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_s29"]
+script = ExtResource("e12")
+actor_id = &"vesh"
+offset = Vector2(0, 20)
+speed = 200.0
+
+[sub_resource type="Resource" id="Resource_s30"]
+script = ExtResource("e4")
+seconds = 0.1
+
+[sub_resource type="Resource" id="Resource_s31"]
+script = ExtResource("e2")
+actor_id = &"vesh"
+direction = 3
+
+[sub_resource type="Resource" id="Resource_s32"]
+script = ExtResource("e0")
+to_black = false
+seconds = 0.9
+color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_s33"]
+script = ExtResource("e7")
+actor_id = &"vesh"
+color = Color(1, 1, 1, 1)
+seconds = 0.8
+sparks = 20
+
+[sub_resource type="Resource" id="Resource_s34"]
+script = ExtResource("e6")
+dialogue = ExtResource("e14")
+
+[sub_resource type="Resource" id="Resource_s35"]
+script = ExtResource("e7")
+actor_id = &"vesh"
+color = Color(0.45, 0.25, 0.7, 1)
+seconds = 0.8
+sparks = 50
+
+[sub_resource type="Resource" id="Resource_s36"]
+script = ExtResource("e3")
+actor_id = &"vesh"
+visible = false
+
+[sub_resource type="Resource" id="Resource_s37"]
+script = ExtResource("e4")
+seconds = 0.8
+
+[sub_resource type="Resource" id="Resource_s38"]
+script = ExtResource("e6")
+dialogue = ExtResource("e15")
+
+[sub_resource type="Resource" id="Resource_s39"]
+script = ExtResource("e16")
+
+[sub_resource type="Resource" id="Resource_s40"]
+script = ExtResource("e18")
+narration = ExtResource("e17")
+
+[resource]
+script = ExtResource("1_data")
+required_flag = &"lin_trial_done"
+blocked_by_flag = &"vesh_retreated"
+flag_on_finish = &"vesh_retreated"
+id = &"nest_vesh"
+steps = Array[ExtResource("2_step")]([SubResource("Resource_s0"), SubResource("Resource_s1"), SubResource("Resource_s2"), SubResource("Resource_s3"), SubResource("Resource_s4"), SubResource("Resource_s5"), SubResource("Resource_s6"), SubResource("Resource_s7"), SubResource("Resource_s8"), SubResource("Resource_s9"), SubResource("Resource_s10"), SubResource("Resource_s11"), SubResource("Resource_s12"), SubResource("Resource_s13"), SubResource("Resource_s14"), SubResource("Resource_s15"), SubResource("Resource_s16"), SubResource("Resource_s17"), SubResource("Resource_s18"), SubResource("Resource_s19"), SubResource("Resource_s20"), SubResource("Resource_s21"), SubResource("Resource_s22"), SubResource("Resource_s23"), SubResource("Resource_s24"), SubResource("Resource_s25"), SubResource("Resource_s26"), SubResource("Resource_s27"), SubResource("Resource_s28"), SubResource("Resource_s29"), SubResource("Resource_s30"), SubResource("Resource_s31"), SubResource("Resource_s32"), SubResource("Resource_s33"), SubResource("Resource_s34"), SubResource("Resource_s35"), SubResource("Resource_s36"), SubResource("Resource_s37"), SubResource("Resource_s38"), SubResource("Resource_s39"), SubResource("Resource_s40")])

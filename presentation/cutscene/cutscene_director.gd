@@ -11,6 +11,8 @@
 #   EffectStep    -> sparks and a short glow on a character
 #   GoToLocationStep -> darkens the screen; the trip to the other map
 #                    happens when the cutscene ends
+#   NarrationStep -> darkens the screen; the narration (end of the chapter)
+#                    opens when the cutscene ends
 #   OpenShopStep  -> opens a shop window, goes on when the player leaves
 #   InnStep       -> asks "sleep here?", pays, full HP, leaves the screen dark
 #   BattleStep    -> asks Game to start the battle; the map is left, and the
@@ -50,6 +52,8 @@ var is_travelling: bool = false
 var _camera_home: Node2D
 # A GoToLocationStep waiting for the end of the cutscene.
 var _pending_trip: GoToLocationStep
+# A NarrationStep waiting for the end of the cutscene.
+var _pending_narration: NarrationStep
 # The shop window, made by the first OpenShopStep (see _open_shop).
 var shop_screen: ShopScreen
 # The Yes/No window, made the first time the game asks something.
@@ -101,6 +105,10 @@ func _on_step_started(step: CutsceneStep) -> void:
 		_play_effect(step)
 	elif step is GoToLocationStep:
 		_pending_trip = step
+		screen_fade.fade(true, step.fade_seconds)
+		screen_fade.fade_finished.connect(_step_done, CONNECT_ONE_SHOT)
+	elif step is NarrationStep:
+		_pending_narration = step
 		screen_fade.fade(true, step.fade_seconds)
 		screen_fade.fade_finished.connect(_step_done, CONNECT_ONE_SHOT)
 	elif step is BattleStep:
@@ -313,6 +321,14 @@ func _on_cutscene_finished(_cutscene: CutsceneData) -> void:
 		if Game.travel_to(trip.location_id, trip.entry_id):
 			is_travelling = true
 			return
+	if _pending_narration != null:
+		var narration := _pending_narration.narration
+		_pending_narration = null
+		# Same as a trip: the map is about to go, nobody walks any more.
+		is_travelling = true
+		var player: Variant = actors_root.get(&"player")
+		Game.end_chapter(narration, player.position if player is Node2D else Vector2.ZERO)
+		return
 	if screen_fade.is_covering():
 		screen_fade.fade(false, TIDY_UP_SECONDS)
 	if is_camera_away():
