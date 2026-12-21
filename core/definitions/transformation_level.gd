@@ -12,5 +12,5 @@ extends Resource
 # The skills of the form. While transformed these REPLACE the normal ones
 # (put a basic attack in the list too, or the form has no plain Attack).
 @export var skills: Array[SkillData] = []
-# Turns added to the base duration (GameBalance.transformation_base_turns).
-@export var extra_turns: int = 0
+# No turns here on purpose: trials give power, fragments give duration
+# (see FragmentRules).

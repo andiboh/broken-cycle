@@ -22,6 +22,9 @@ var shrine_level: int = 0
 # The transformation bar, KEPT from one battle to the next (decided with
 # Andrea, 12 Dec 2026): 0..GameBalance.transformation_bar_max.
 var transformation_charge: int = 0
+# Fragments this member offered to their own dragon (see FragmentRules):
+# the first gave birth to the form, the next ones make it last longer.
+var offered_fragments: int = 0
 # What the member wears: slot -> item id. An empty slot is simply missing.
 # The items themselves are out of the bag while worn (see EquipmentRules).
 var equipment: Dictionary[EquipmentData.Slot, StringName] = {}
@@ -48,6 +51,7 @@ func to_dict() -> Dictionary:
 		"unlocked_nodes": node_list,
 		"shrine_level": shrine_level,
 		"transformation_charge": transformation_charge,
+		"offered_fragments": offered_fragments,
 		"equipment": equipment_dict,
 	}
 
@@ -62,6 +66,7 @@ static func from_dict(data: Dictionary) -> PartyMemberState:
 		member.unlocked_nodes.append(StringName(node_id))
 	member.shrine_level = int(data.get("shrine_level", 0))
 	member.transformation_charge = int(data.get("transformation_charge", 0))
+	member.offered_fragments = int(data.get("offered_fragments", 0))
 	var saved_equipment: Dictionary = data.get("equipment", {})
 	for slot_name in saved_equipment:
 		if EquipmentData.Slot.has(slot_name):

@@ -147,11 +147,13 @@ func test_the_transformation_bar_carries_over() -> void:
 	assert_eq(lin_state.transformation_charge, 75)
 
 
-func test_fragments_reach_the_battle() -> void:
+# Only the fragments the member OFFERED count, not the ones in the bag.
+func test_offered_fragments_reach_the_battle() -> void:
 	state.add_member(&"lin")
 	state.transformation_fragments = 3
+	state.find_member(&"lin").offered_fragments = 2
 	var battle := Battle.new(BattleParty.prepare(encounter, state, database))
-	assert_eq(battle.find(&"lin").transformation_fragments, 3)
+	assert_eq(battle.find(&"lin").offered_fragments, 2)
 
 
 # A member walking alone (a shrine trial) fights alone: nobody else in the

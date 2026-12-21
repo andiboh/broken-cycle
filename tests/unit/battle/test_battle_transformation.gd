@@ -175,14 +175,14 @@ func test_hp_above_the_normal_max_are_cut_when_the_form_ends() -> void:
 	assert_eq(lin.hp, 100)
 
 
-func test_duration_grows_with_shrine_level_and_fragments() -> void:
+func test_duration_grows_with_the_offered_fragments() -> void:
 	var data := H.transforming_hero(&"lin", 100, 10, 20, 100)
-	data.transformation = H.form(1)
-	data.transformation_fragments = 6
+	# The first fragment unlocked the form, then steps 1 (+1), 2 (+1), 3 (skin).
+	data.offered_fragments = 4
 	var battle := _battle(data)
 	battle.transform()
-	# 3 base + 1 from the level + 6 fragments / 3 = 2.
-	assert_eq(battle.find(&"lin").form_turns_left, 6)
+	# 3 base + 1 + 1 + 0.
+	assert_eq(battle.find(&"lin").form_turns_left, 5)
 
 
 func test_the_form_ends_with_the_battle() -> void:

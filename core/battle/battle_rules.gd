@@ -127,14 +127,11 @@ static func max_combo_points() -> int:
 # --- Transformation and squad bar -------------------------------------------
 
 # How many of the member's own turns the dragon form lasts: the base turns
-# of the balance file, plus the extra turns of the shrine level, plus one
-# turn every few fragments.
+# of the balance file, plus the turns of the fragments the member offered
+# to their dragon (shrine trials give power, not duration).
 static func form_turns(member: Combatant) -> int:
 	var turns := balance().transformation_base_turns
-	if member.form_level != null:
-		turns += member.form_level.extra_turns
-	if balance().transformation_fragments_per_extra_turn > 0:
-		turns += member.transformation_fragments / balance().transformation_fragments_per_extra_turn
+	turns += FragmentRules.extra_turns(member.offered_fragments, balance())
 	return maxi(turns, 1)
 
 

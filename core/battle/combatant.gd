@@ -61,8 +61,8 @@ var form_level: TransformationLevel
 # The bar: 0..GameBalance.transformation_bar_max. It starts with the
 # value kept from the last battle.
 var transformation_charge: int = 0
-# Fragments found (they make the form last longer).
-var transformation_fragments: int = 0
+# Fragments offered to the dragon (they make the form last longer).
+var offered_fragments: int = 0
 var is_transformed: bool = false
 # Own turns of form left, the current one included.
 var form_turns_left: int = 0
@@ -104,7 +104,7 @@ static func from_character(data: CharacterData) -> Combatant:
 		if c.form_level != null:
 			c.transformation = data.transformation
 	c.transformation_charge = data.transformation_charge
-	c.transformation_fragments = data.transformation_fragments
+	c.offered_fragments = data.offered_fragments
 	return c
 
 

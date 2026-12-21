@@ -27,7 +27,7 @@ static func prepare(base: BattleSetup, state: GameState, database: GameDatabase)
 			continue
 		# Stats for the member's level, equipment and skill tree.
 		var sheet := Progression.current_character(data, member, database)
-		sheet.transformation_fragments = state.transformation_fragments
+		sheet.offered_fragments = member.offered_fragments
 		# "???" until the story gives the name (see CharacterData.name_key_for).
 		sheet.name_key = data.name_key_for(state)
 		# A member walking alone (shrine trial) fights alone: nobody else
@@ -92,7 +92,7 @@ static func experience_reward(battle: Battle, database: GameDatabase) -> int:
 #      "lost_items": [], "fragments": 1}
 # "lost_items" lists items that didn't fit (already 99 in the bag).
 static func award_loot(battle: Battle, state: GameState, database: GameDatabase) -> Dictionary:
-	var loot := {"scales": 0, "items": [] as Array[StringName], "lost_items": [] as Array[StringName], "fragments": 0}
+	var loot := {"scales": 0, "items": [] as Array[StringName], "lost_items": [] as Array[StringName], "fragments": 0, "pure_fragments": 0}
 	if battle.result != Battle.Result.VICTORY:
 		return loot
 	for combatant in battle.combatants:
@@ -105,6 +105,7 @@ static func award_loot(battle: Battle, state: GameState, database: GameDatabase)
 	if rewards != null:
 		loot.scales += rewards.scales
 		loot.fragments = rewards.transformation_fragments
+		loot.pure_fragments = rewards.pure_fragments
 		for item in rewards.items:
 			if item == null:
 				continue
@@ -114,6 +115,7 @@ static func award_loot(battle: Battle, state: GameState, database: GameDatabase)
 				loot.lost_items.append(item.id)
 	state.inventory.add_scales(loot.scales)
 	state.transformation_fragments += loot.fragments
+	state.pure_fragments += loot.pure_fragments
 	return loot
 
 

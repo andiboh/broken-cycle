@@ -160,12 +160,16 @@ func test_round_trip_keeps_the_bag_and_fragments() -> void:
 	state.inventory.add(&"pulsing_stone")
 	state.inventory.add_scales(321)
 	state.transformation_fragments = 2
+	state.pure_fragments = 1
+	state.find_member(&"lin").offered_fragments = 3
 	state.find_member(&"lin").equipment[EquipmentData.Slot.WEAPON] = &"lin_wind_blade_epic"
 	var copy := GameState.from_dict(JSON.parse_string(JSON.stringify(state.to_dict())))
 	assert_eq(copy.inventory.count(&"potion"), 5)
 	assert_eq(copy.inventory.count(&"pulsing_stone"), 1)
 	assert_eq(copy.inventory.scales, 321)
 	assert_eq(copy.transformation_fragments, 2)
+	assert_eq(copy.pure_fragments, 1)
+	assert_eq(copy.find_member(&"lin").offered_fragments, 3)
 	assert_eq(copy.find_member(&"lin").equipment[EquipmentData.Slot.WEAPON], &"lin_wind_blade_epic")
 
 

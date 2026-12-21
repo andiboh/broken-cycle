@@ -290,6 +290,13 @@ dialogues = Array[ExtResource("e19")]([ExtResource("e17")])
 appears_if_flag = &"lin_trial_started"
 gone_if_flag = &"lin_trial_done"
 
+[node name="LinBack" parent="." instance=ExtResource("e6")]
+position = Vector2(344, 336)
+script = ExtResource("e7")
+actor_id = &"lin_back"
+sprite_id = &"field_lin"
+appears_if_flag = &"nest_never"
+
 [node name="ExitSouth" type="Area2D" parent="."]
 position = Vector2(320, 472)
 script = ExtResource("e9")

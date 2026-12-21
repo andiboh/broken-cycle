@@ -84,9 +84,10 @@ const DEFAULT_PATH := "res://data/balance/game_balance.tres"
 # How many of the member's own turns the form lasts at shrine level 1
 # (the turn of the transformation counts as the first).
 @export var transformation_base_turns: int = 3
-# One more turn of form every this many fragments found (placeholder:
-# fragments also give skins, later). 0 = fragments give no turns.
-@export var transformation_fragments_per_extra_turn: int = 3
+# Turns added by each step of the fragment ladder (see FragmentRules):
+# the first fragment only unlocks the form, then steps 1..5. Step 3 is the
+# first skin and gives no turn (decided with Andrea, 19 Dec 2026).
+@export var fragment_step_extra_turns: Array[int] = [1, 1, 0, 1, 1]
 
 @export_group("Squad bar")
 # ONE bar for the whole squad, from 0 to this. Empty at the start of

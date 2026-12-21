@@ -106,6 +106,13 @@ func _on_step_started(step: CutsceneStep) -> void:
 	elif step is BattleStep:
 		# No step_finished() here: the runner is left with this map, and the
 		# map resumes the cutscene from the NEXT step after the battle.
+		# The scene may have moved the player (MoveStep does not count as
+		# walking): remember where they stand now, so the scene goes on
+		# from the same spot after the fight.
+		var player: Variant = actors_root.get(&"player")
+		if player is Node2D:
+			Game.state.field_position = player.position
+			Game.state.has_field_position = true
 		Game.start_battle(step.battle, runner.cutscene, runner.step_index)
 	elif step is OpenShopStep:
 		_open_shop(step)

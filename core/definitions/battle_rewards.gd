@@ -11,6 +11,7 @@ extends Resource
 @export var scales: int = 0
 # One entry = one item. Put the same item twice to give two.
 @export var items: Array[ItemData] = []
-# Fragments make the transformation last longer and unlock its skins.
-# For now they are only counted (the transformation does not exist yet).
+# Fragments go to the party's bag; a chosen one offers them to their dragon
+# in the shrine (see FragmentRules). Pure ones come only from secret bosses.
 @export var transformation_fragments: int = 0
+@export var pure_fragments: int = 0

@@ -86,6 +86,9 @@ func _run_story_step(step: CutsceneStep) -> bool:
 		_state.heal_party()
 	elif step is JoinPartyStep:
 		_state.add_member(step.member_id)
+	elif step is OfferFragmentStep:
+		if not FragmentRules.offer(_state, step.member_id):
+			push_warning("CutsceneRunner: '%s' has no fragment to offer." % step.member_id)
 	elif step is GiveItemStep:
 		if step.item_id != &"":
 			_state.inventory.add(step.item_id, step.amount)
