@@ -26,6 +26,8 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	Game.pending_battle = null
+	Game.clear_paused_cutscene()
 	Game.scene_changes_enabled = true
 	Game.requested_scene = ""
 	Game.clear_arrival()
@@ -45,7 +47,7 @@ func _play_cutscene(map: Node2D, timeout: float = 30.0) -> void:
 	await wait_until(func():
 		if map.dialogue_runner.is_running():
 			map.dialogue_runner.advance()
-		return not map.cutscene_runner.is_running(), timeout)
+		return not map.cutscene_runner.is_running() or Game.pending_battle != null, timeout)
 
 
 func _walk_through(map: Node2D, exit_name: String) -> String:
@@ -116,3 +118,82 @@ func test_the_ones_waiting_talk() -> void:
 	for name in ["NemoWaiting", "BramWaiting"]:
 		var npc: FieldNpc = map.get_node(name)
 		assert_not_null(npc.get_dialogue(Game.state), name)
+
+
+# --- The trial --------------------------------------------------------------------
+
+const TRIAL := "res://data/battles/chapter_1/nest_trial_echo.tres"
+
+
+# Lin alone in the trial, at the level he has around here.
+func _lin_alone(level: int) -> void:
+	Game.state.set_flag(&"lin_trial_started")
+	Game.state.set_solo(&"lin")
+	Game.state.find_member(&"lin").level = level
+
+
+# Plays the battle simply: Lin attacks, and uses Double Strike when he can.
+func _fight_pending_battle() -> Battle:
+	var setup := BattleParty.prepare(Game.pending_battle, Game.state, Game.database)
+	var battle := Battle.new(setup)
+	battle.start()
+	var guard := 0
+	while not battle.is_over() and guard < 500:
+		guard += 1
+		if battle.is_party_turn():
+			var actor := battle.current_actor()
+			var skill: SkillData = actor.skills[0]
+			for s in actor.skills:
+				if s.id == &"lin_double_strike" and battle.can_use_skill(s):
+					skill = s
+			battle.use_skill(skill, battle.alive_on_team(Combatant.Team.ENEMY)[0])
+		else:
+			battle.run_enemy_turn()
+	return battle
+
+
+func test_the_trial_lin_against_his_echo() -> void:
+	_lin_alone(8)
+	var map: Node2D = await _open()
+	var trigger: CutsceneTrigger = map.get_node("TrialTrigger")
+	map.play_cutscene(trigger.cutscene)
+	assert_eq(map.cutscene_runner.cutscene.id, &"nest_trial")
+	await _play_cutscene(map)
+	assert_true(map.get_node("WindDragon").is_present(), "The dragon shows itself as a shape of wind.")
+	assert_eq(Game.pending_battle.resource_path, TRIAL)
+	assert_true(Game.can_retry(), "A story battle: Retry on Game Over.")
+	var setup := BattleParty.prepare(Game.pending_battle, Game.state, Game.database)
+	assert_eq(setup.party.size(), 1, "Lin fights alone.")
+	assert_eq(setup.party[0].id, &"lin")
+	assert_true(setup.bench.is_empty())
+
+	var battle := _fight_pending_battle()
+	assert_eq(battle.result, Battle.Result.VICTORY)
+	Game.reward_victory(battle)
+	Game.finish_battle(battle)
+	var again: Node2D = await _open()
+	assert_true(again.cutscene_runner.is_running(), "The scene goes on after the battle.")
+	await _play_cutscene(again)
+	assert_true(Game.state.has_flag(&"lin_trial_won"))
+	assert_false(again.get_node("LinEcho").is_present(), "The echo is gone.")
+	assert_false(trigger.cutscene.is_available(Game.state), "Only once.")
+
+
+# The echo fights like Lin: same element, his Double Strike.
+func test_the_echo_is_lin_s_own_wind() -> void:
+	var echo: EnemyData = load("res://data/enemies/echo_of_the_mark.tres")
+	var lin: CharacterData = Game.database.get_character(&"lin")
+	assert_eq(echo.element, lin.element)
+	assert_eq(echo.skills[0].name_key, lin.skills[1].name_key, "His Double Strike.")
+
+
+# A fair trial: Lin wins it at the level he has here, but not with no effort
+# (the echo is not a pushover at a much lower level).
+func test_the_trial_is_fair() -> void:
+	for level in [7, 9]:
+		Game.pending_battle = load(TRIAL)
+		_lin_alone(level)
+		assert_eq(_fight_pending_battle().result, Battle.Result.VICTORY, "Level %d" % level)
+	Game.pending_battle = load(TRIAL)
+	_lin_alone(2)
+	assert_ne(_fight_pending_battle().result, Battle.Result.VICTORY, "Too weak at level 2.")

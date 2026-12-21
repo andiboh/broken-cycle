@@ -497,4 +497,14 @@ DLG_NEST_ARRIVAL_8,I'll come back with a dragon. Keep my seat warm.,Torno con un
 DLG_NEST_TRIAL_NOT_DONE_1,No turning back now. Bram would never let me hear the end of it.,Non si torna indietro adesso. Bram non me lo farebbe dimenticare più.
 DLG_NEST_WAIT_NEMO_1,Go on. We're right here.,Vai. Noi siamo qui.
 DLG_NEST_WAIT_BRAM_1,Don't look back. Watch the wind.,Non guardare indietro. Guarda il vento.
-DLG_NEST_NOT_READY_1,(Lin's trial is still being built.),(La prova di Lin è ancora in costruzione.)
+CHAR_WIND_VOICE,Voice in the wind,Voce nel vento
+ENEMY_ECHO_OF_THE_MARK_NAME,Echo of the Mark,Eco del marchio
+TIP_TRIAL_ALONE_LINE,Show me what you can do with the wind you were given.,Mostrami cosa sai fare con il vento che ti è stato dato.
+TIP_TRIAL_ALONE_RULE,"A trial is fought alone: no one to swap in, no help. Use your techniques, and Defend when the wind turns against you.","Una prova si affronta da soli: nessuno da far entrare, nessun aiuto. Usa le tue tecniche, e Difendi quando il vento ti gira contro."
+DLG_NEST_TRIAL_1,Bearer of the mark.,Portatore del marchio.
+DLG_NEST_TRIAL_2,...It's you. It's really you.,...Sei tu. Sei davvero tu.
+DLG_NEST_TRIAL_3,The wind chose you. The mark is not enough: now show me that you can carry it.,Il vento ti ha scelto. Il marchio non basta: ora mostrami che sai portarlo.
+DLG_NEST_TRIAL_4,That... is me?,Quello... sono io?
+DLG_NEST_TRIAL_5,"It is your wind. Nothing more, nothing less. Beat it.","È il tuo vento. Niente di più, niente di meno. Battilo."
+DLG_NEST_TRIAL_6,"The wind answered you, bearer of the mark.","Il vento ti ha risposto, portatore del marchio."
+DLG_NEST_TRIAL_7,(What happens next is still being built.),(Il seguito è ancora in costruzione.)
