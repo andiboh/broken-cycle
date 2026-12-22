@@ -8,6 +8,8 @@ const PARTY: Array[StringName] = [&"nemo", &"bram", &"lin"]
 
 var _saved_state: GameState
 var _saved_saves: SaveSystem
+# How many times Lin took his form in the last _fight().
+var _lin_transformations: int
 
 
 func before_each() -> void:
@@ -19,8 +21,9 @@ func before_each() -> void:
 	for flag in [&"nemo_named", &"brothers_joined", &"beat_stormfang_wolf", &"lin_trial_started",
 			&"lin_trial_won", &"lin_trial_done"]:
 		Game.state.set_flag(flag)
-	Game.state.find_member(&"lin").shrine_level = 1
-	Game.state.find_member(&"lin").offered_fragments = 1
+	# The form is born at the shrine, right before Vesh: its bar is full.
+	Game.state.transformation_fragments = 1
+	FragmentRules.offer(Game.state, &"lin")
 	_set_level(8)
 	Game.saves = SaveSystem.new("user://test_vesh_saves")
 	Game.saves.delete_save(Game.AUTOSAVE_SLOT)
@@ -64,6 +67,10 @@ func _play_cutscene(map: Node2D) -> void:
 # Bram's Stone Shield always up: the longest the party can hold out.
 func _fight(careful: bool = false) -> Battle:
 	var battle := Battle.new(BattleParty.prepare(load(VESH_BATTLE), Game.state, Game.database))
+	_lin_transformations = 0
+	battle.transformed.connect(func(member: Combatant):
+		if member.data_id == &"lin":
+			_lin_transformations += 1)
 	battle.start()
 	var turns := 0
 	while not battle.is_over() and turns < 400:
@@ -143,6 +150,7 @@ func test_the_fight_is_lost_at_any_level_of_the_demo() -> void:
 	for level in [5, 8, 11, 14, 20]:
 		_set_level(level)
 		var battle := _fight()
+		assert_gt(_lin_transformations, 0, "Level %d: the player sees the new form." % level)
 		var vesh := battle.find(&"vesh_1")
 		gut.p("Level %d: %d turns, Vesh %d HP left" % [level, battle.find(&"nemo").last_turn, vesh.hp])
 		assert_eq(battle.result, Battle.Result.SCRIPTED_END, "Level %d" % level)

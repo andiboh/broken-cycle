@@ -523,8 +523,8 @@ CHAR_VESH_NAME,Vesh,Vesh
 ENEMY_VESH_NAME,Vesh,Vesh
 SKILL_VESH_BLACK_GALE_NAME,Black Gale,Burrasca nera
 SKILL_VESH_BLACK_GALE_DESC,A wind thick with black frost that hits the whole party.,Un vento carico di gelo nero che colpisce tutto il gruppo.
-TIP_VESH_FORM_LINE,"The wind still answers me. If it grows enough, I can call it back!","Il vento mi risponde ancora. Se cresce abbastanza, posso richiamarlo!"
-TIP_VESH_FORM_RULE,"Lin's form bar fills with his attacks, and faster by breaking the guard and striking the BREACH. When it is full, Transform doesn't cost the turn.","La barra della forma di Lin si riempie con i suoi attacchi, e più in fretta rompendo la guardia e colpendo nel VARCO. Quando è piena, Trasforma non costa il turno."
+TIP_VESH_FORM_LINE,"The wind still answers me. It's time to call it back!","Il vento mi risponde ancora. È il momento di richiamarlo!"
+TIP_VESH_FORM_RULE,"Lin's form bar is full: Transform doesn't cost the turn. Afterwards it fills again with his attacks, faster by breaking the guard and striking the BREACH.","La barra della forma di Lin è piena: Trasforma non costa il turno. Poi si ricarica con i suoi attacchi, più in fretta rompendo la guardia e colpendo nel VARCO."
 UI_SKIP,Skip,Salta
 DLG_VESH_STILL_1,...The wind has stopped.,...Il vento si è fermato.
 DLG_VESH_STILL_2,Behind me. Both of you.,Dietro di me. Tutti e due.
