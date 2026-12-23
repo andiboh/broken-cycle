@@ -12,31 +12,37 @@ text_key = "DLG_VESH_ARRIVES_1"
 script = ExtResource("1_line")
 speaker_key = "CHAR_LIN_NAME"
 text_key = "DLG_VESH_ARRIVES_2"
+portrait_id = &"portrait_lin"
 
 [sub_resource type="Resource" id="Resource_l2"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_VESH_NAME"
 text_key = "DLG_VESH_ARRIVES_3"
+portrait_id = &"portrait_vesh"
 
 [sub_resource type="Resource" id="Resource_l3"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_LIN_NAME"
 text_key = "DLG_VESH_ARRIVES_4"
+portrait_id = &"portrait_lin"
 
 [sub_resource type="Resource" id="Resource_l4"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_VESH_NAME"
 text_key = "DLG_VESH_ARRIVES_5"
+portrait_id = &"portrait_vesh"
 
 [sub_resource type="Resource" id="Resource_l5"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_BRAM_NAME"
 text_key = "DLG_VESH_ARRIVES_6"
+portrait_id = &"portrait_bram"
 
 [sub_resource type="Resource" id="Resource_l6"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_VESH_NAME"
 text_key = "DLG_VESH_ARRIVES_7"
+portrait_id = &"portrait_vesh"
 
 [resource]
 script = ExtResource("2_data")

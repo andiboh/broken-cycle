@@ -39,17 +39,17 @@ DLG_TEST_GUIDE_2,"Or step on the spot next to me: a scene will carry you back to
 DLG_TEST_SHORTCUT_1,A warm wind lifts you off your feet...,Un vento caldo ti solleva da terra...
 UI_LOAD_LAST_SAVE,Load last save,Carica ultimo salvataggio
 SKILL_LIN_DOUBLE_STRIKE_NAME,Double Strike,Colpo doppio
-SKILL_LIN_DOUBLE_STRIKE_DESC,Two quick blows that wear down the guard. (Placeholder),Due colpi rapidi che consumano la guardia. (Segnaposto)
+SKILL_LIN_DOUBLE_STRIKE_DESC,Two quick blows that wear down the guard.,Due colpi rapidi che consumano la guardia.
 SKILL_LIN_AIR_SLASH_NAME,Air Slash,Fendente d'aria
-SKILL_LIN_AIR_SLASH_DESC,A cut carried by the wind. (Placeholder),Un fendente portato dal vento. (Segnaposto)
+SKILL_LIN_AIR_SLASH_DESC,A cut carried by the wind.,Un fendente portato dal vento.
 SKILL_LIN_CYCLONE_NAME,Cyclone,Ciclone
-SKILL_LIN_CYCLONE_DESC,A whirlwind that strikes every enemy. (Placeholder),Un turbine che colpisce tutti i nemici. (Segnaposto)
+SKILL_LIN_CYCLONE_DESC,A whirlwind that strikes every enemy.,Un turbine che colpisce tutti i nemici.
 TREE_BRANCH_COMBO,Combo,Combo
 TREE_BRANCH_MAGIC,Magic,Magia
 TREE_BRANCH_SUPPORT,Support,Supporto
 TREE_BRANCH_SOUL,Soul,Anima
 TREE_LIN_LIGHT_BLADE_NAME,Light Blade,Lama leggera
-TREE_LIN_LIGHT_BLADE_DESC,Attack +2. (Placeholder),Attacco +2. (Segnaposto)
+TREE_LIN_LIGHT_BLADE_DESC,Attack +2.,Attacco +2.
 TREE_LIN_ATTACK_UP_NAME,Attack +5%,Attacco +5%
 TREE_LIN_ATTACK_UP_DESC,Attack grows by 5%.,L'attacco aumenta del 5%.
 TREE_LIN_AIR_SLASH_NAME,Air Slash,Fendente d'aria
@@ -79,13 +79,13 @@ RARITY_EPIC,Epic,Epico
 RARITY_LEGENDARY,Legendary,Leggendario
 CURRENCY_SCALES,Scales,Scaglie
 ITEM_POTION_NAME,Potion,Pozione
-ITEM_POTION_DESC,Restores 50 HP to one ally. (Placeholder),Ripristina 50 PV a un alleato. (Segnaposto)
+ITEM_POTION_DESC,Restores 50 HP to one ally.,Ripristina 50 PV a un alleato.
 ITEM_CORRUPTED_FANG_NAME,Corrupted Fang,Zanna corrotta
 ITEM_CORRUPTED_FANG_DESC,"Blackened by the frost. Merchants pay a fair price for it, and some trade it.","Annerita dal gelo. I mercanti la pagano un buon prezzo, e qualcuno la baratta."
 ITEM_PULSING_STONE_NAME,Pulsing Stone,Pietra pulsante
 ITEM_PULSING_STONE_DESC,It pulses with an ancient energy. Parting with it feels like a mistake.,Pulsa di un'energia antica. Separarsene sembra un errore.
 ITEM_LIN_WIND_BLADE_NAME,Wind Blade,Lama del vento
-ITEM_LIN_WIND_BLADE_DESC,A light blade for Lin. (Placeholder),Una lama leggera per Lin. (Segnaposto)
+ITEM_LIN_WIND_BLADE_DESC,A light blade for Lin.,Una lama leggera per Lin.
 EQUIP_EFFECT_MAX_HP_5,Max HP +5%,PV massimi +5%
 EQUIP_EFFECT_MAX_HP_8,Max HP +8%,PV massimi +8%
 EQUIP_EFFECT_ATTACK_3,Attack +3%,Attacco +3%
@@ -174,7 +174,7 @@ UI_TOUCH_HINT_MOVE,Put your thumb anywhere on this side to walk,Appoggia il poll
 UI_TOUCH_INTERACT,Interact,Interagisci
 UI_TOUCH_MENU,Menu,Menu
 TREE_BRAM_STEADY_GUARD_NAME,Steady Guard,Guardia salda
-TREE_BRAM_STEADY_GUARD_DESC,Defend heals 15% of max HP instead of 10%. Needs the first shrine trial. (Placeholder),Difendi cura il 15% dei PV massimi invece del 10%. Richiede la prima prova del santuario. (Segnaposto)
+TREE_BRAM_STEADY_GUARD_DESC,Defend heals 15% of max HP instead of 10%. Needs the first shrine trial.,Difendi cura il 15% dei PV massimi invece del 10%. Richiede la prima prova del santuario.
 COMBO_LIN_TWIN_GALE_NAME,Twin Gale,Raffica gemella
 COMBO_LIN_TWIN_GALE_DESC,Lin's secret finisher: the wind strikes twice. (Placeholder name),Il finale segreto di Lin: il vento colpisce due volte. (Nome segnaposto)
 ELEMENT_NONE,No element,Nessun elemento
@@ -206,9 +206,9 @@ UI_COMBO_BOOK_EMPTY,%s has no secret combos yet.,%s non ha ancora combo segrete.
 UI_BACK_TO_TREE,Back to the tree,Torna all'albero
 FORM_LIN_NAME,Wind Form,Forma del Vento
 SKILL_LIN_FORM_GALE_CLAW_NAME,Gale Claw,Artiglio di burrasca
-SKILL_LIN_FORM_GALE_CLAW_DESC,Wind form only: a wind claw that tears the guard. (Placeholder),Solo nella forma: un artiglio di vento che squarcia la guardia. (Segnaposto)
+SKILL_LIN_FORM_GALE_CLAW_DESC,Wind form only: a wind claw that tears the guard.,Solo nella forma: un artiglio di vento che squarcia la guardia.
 SKILL_LIN_FORM_TEMPEST_DANCE_NAME,Tempest Dance,Danza della tempesta
-SKILL_LIN_FORM_TEMPEST_DANCE_DESC,Wind form only: a storm that hits every enemy. (Placeholder),Solo nella forma: una tempesta che colpisce tutti i nemici. (Segnaposto)
+SKILL_LIN_FORM_TEMPEST_DANCE_DESC,Wind form only: a storm that hits every enemy.,Solo nella forma: una tempesta che colpisce tutti i nemici.
 SKILL_TEAM_UNITY_STRIKE_NAME,Unity Strike,Assalto unito
 SKILL_TEAM_UNITY_STRIKE_DESC,The whole squad strikes together. (Placeholder name),Tutta la squadra colpisce insieme. (Nome segnaposto)
 UI_TRANSFORM,Transform,Trasforma
@@ -333,7 +333,7 @@ TIP_B2_BREACH_RULE,BREACH! The guard is broken: the enemy loses its next turn an
 ENEMY_BLACKFROST_CRAWLER_NAME,Blackfrost Crawler,Strisciante del Blackfrost
 ENEMY_BLACKFROST_BRUTE_NAME,Blackfrost Brute,Bruto del Blackfrost
 SKILL_NEMO_PRIMORDIAL_SPARK_NAME,Primordial Spark,Scintilla primordiale
-SKILL_NEMO_PRIMORDIAL_SPARK_DESC,A light nobody can name. No enemy resists it. (Placeholder),Una luce che nessuno sa nominare. Nessun nemico la respinge. (Segnaposto)
+SKILL_NEMO_PRIMORDIAL_SPARK_DESC,A light nobody can name. No enemy resists it.,Una luce che nessuno sa nominare. Nessun nemico la respinge.
 CHAR_BRENNA_CHIEF,Village chief,Capo villaggio
 CHAR_VILLAGER,Villager,Abitante
 CHAR_CHILD,Child,Bambino
@@ -344,7 +344,7 @@ LOCATION_BRENNA_BROTHERS_HOUSE,Bram and Lin's house,Casa di Bram e Lin
 UI_OK,OK,OK
 UI_TIP_SPEECH,"%s: ""%s""",%s: «%s»
 SKILL_BRAM_STONE_SHIELD_NAME,Stone Shield,Scudo di pietra
-SKILL_BRAM_STONE_SHIELD_DESC,"Bram covers the whole party: everyone takes less damage until his next turn. (Placeholder)","Bram copre tutto il gruppo: tutti subiscono meno danni fino al suo prossimo turno. (Segnaposto)"
+SKILL_BRAM_STONE_SHIELD_DESC,"Bram covers the whole party: everyone takes less damage until his next turn.","Bram copre tutto il gruppo: tutti subiscono meno danni fino al suo prossimo turno."
 LOG_SHIELD,%s shields the party.,%s protegge il gruppo.
 UI_SHIELDED,SHIELD,SCUDO
 TIP_B1_TECHNIQUE_LINE,"Watch this, big brother. I've been saving it.","Guarda qua, fratellone. Me la tenevo da parte."
@@ -357,7 +357,7 @@ ENEMY_SHARDWING_CROW_NAME,Shardwing Crow,Corvo scheggiato
 ENEMY_OLD_TUSK_NAME,Old Tusk,Vecchia Zanna
 ENEMY_BLACKFROST_HOUND_NAME,Blackfrost Hound,Segugio del Blackfrost
 SKILL_BRAM_ROCK_FIST_NAME,Rock Fist,Pugno di roccia
-SKILL_BRAM_ROCK_FIST_DESC,An Earth blow that cracks the guard. (Placeholder),Un colpo di Terra che incrina la guardia. (Segnaposto)
+SKILL_BRAM_ROCK_FIST_DESC,An Earth blow that cracks the guard.,Un colpo di Terra che incrina la guardia.
 TREE_BRAM_ROCK_FIST_NAME,Rock Fist,Pugno di roccia
 TREE_BRAM_ROCK_FIST_DESC,Learn Rock Fist.,Impara Pugno di roccia.
 LOCATION_BRENNA_WOODS,Brenna Woods,Bosco di Brenna
@@ -369,7 +369,7 @@ DLG_WOODS_INTRO_4,"The Blackfrost has reached the animals too. We stay on the pa
 DLG_WOODS_INTRO_5,...Let's go.,...Andiamo.
 DLG_WOODS_CHEST_FOUND_1,Inside the chest: 2 Potions.,Nel forziere: 2 Pozioni.
 DLG_HILLS_CHEST_FOUND_1,Inside the chest: 40 Scales.,Nel forziere: 40 Scaglie.
-DLG_HOLLEN_SIGN_1,← Brenna · Hollen Hills →,← Brenna · Colline di Hollen →
+DLG_HOLLEN_SIGN_1,< Brenna · Hollen Hills >,< Brenna · Colline di Hollen >
 DLG_OPEN_AREA_SPRING_1,The water is cool and clear. The party gets its strength back.,L'acqua è fresca e limpida. Il gruppo recupera le forze.
 LOCATION_HOLLEN,Hollen,Hollen
 CHAR_GUARD,Guard,Guardia
@@ -398,17 +398,17 @@ SHOP_HOLLEN_SMITHY_NAME,Hollen Smithy,Armaiolo di Hollen
 DLG_HOLLEN_STORE_HELLO_1,"Travellers! Potions for the road, and something to keep the beasts away.","Viaggiatori! Pozioni per la strada, e qualcosa per tenere lontane le bestie."
 DLG_HOLLEN_SMITHY_HELLO_1,"Blades, maces, good leather. And I buy what you bring back from the hills.","Lame, mazze, cuoio buono. E compro quello che riportate dalle colline."
 ITEM_REPELLENT_NAME,Repellent,Repellente
-ITEM_REPELLENT_DESC,Keeps wild beasts away for about 100 steps. Useless against creatures of the Blackfrost. (Placeholder),Tiene lontane le bestie selvatiche per circa 100 passi. Inutile contro le creature del Blackfrost. (Segnaposto)
+ITEM_REPELLENT_DESC,Keeps wild beasts away for about 100 steps. Useless against creatures of the Blackfrost.,Tiene lontane le bestie selvatiche per circa 100 passi. Inutile contro le creature del Blackfrost.
 ITEM_NEMO_TRAVELER_SWORD_NAME,Traveller's Sword,Spada del viandante
-ITEM_NEMO_TRAVELER_SWORD_DESC,"A plain, honest sword for Nemo. (Placeholder)",Una spada semplice e onesta per Nemo. (Segnaposto)
+ITEM_NEMO_TRAVELER_SWORD_DESC,"A plain, honest sword for Nemo.",Una spada semplice e onesta per Nemo.
 ITEM_BRAM_OAK_MACE_NAME,Oak Mace,Mazza di quercia
-ITEM_BRAM_OAK_MACE_DESC,"Heavy oak bound in iron, for Bram. (Placeholder)","Quercia pesante cerchiata di ferro, per Bram. (Segnaposto)"
+ITEM_BRAM_OAK_MACE_DESC,"Heavy oak bound in iron, for Bram.","Quercia pesante cerchiata di ferro, per Bram."
 ITEM_LIN_WIND_DAGGER_NAME,Wind Dagger,Pugnale di vento
-ITEM_LIN_WIND_DAGGER_DESC,"A short, quick blade for Lin. (Placeholder)",Una lama corta e rapida per Lin. (Segnaposto)
+ITEM_LIN_WIND_DAGGER_DESC,"A short, quick blade for Lin.",Una lama corta e rapida per Lin.
 ITEM_LEATHER_JERKIN_NAME,Leather Jerkin,Giubba di cuoio
-ITEM_LEATHER_JERKIN_DESC,Light armour anyone can wear. (Placeholder),"Armatura leggera, va bene per tutti. (Segnaposto)"
+ITEM_LEATHER_JERKIN_DESC,Light armour anyone can wear.,"Armatura leggera, va bene per tutti."
 ITEM_COPPER_AMULET_NAME,Copper Amulet,Amuleto di rame
-ITEM_COPPER_AMULET_DESC,A warm lucky charm. (Placeholder),Un portafortuna caldo al tatto. (Segnaposto)
+ITEM_COPPER_AMULET_DESC,A warm lucky charm.,Un portafortuna caldo al tatto.
 UI_BUY,Buy,Compra
 UI_SELL,Sell,Vendi
 UI_LEAVE_SHOP,Leave,Esci

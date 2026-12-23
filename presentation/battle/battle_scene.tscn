@@ -5,7 +5,6 @@
 [ext_resource type="Resource" path="res://data/items/consumables/potion.tres" id="3_potion"]
 [ext_resource type="Script" path="res://core/definitions/item_data.gd" id="4_item"]
 
-[ext_resource type="Theme" path="res://presentation/battle/battle_theme.tres" id="5_theme"]
 [ext_resource type="Script" path="res://presentation/battle/backdrop/battle_backdrop.gd" id="6_backdrop"]
 [ext_resource type="Script" path="res://presentation/ui/pixel_bar.gd" id="7_bar"]
 
@@ -16,7 +15,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("5_theme")
 script = ExtResource("1_scene")
 setup = ExtResource("2_setup")
 test_items = Array[ExtResource("4_item")]([ExtResource("3_potion"), ExtResource("3_potion"), ExtResource("3_potion")])

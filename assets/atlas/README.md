@@ -16,3 +16,5 @@ them, like every other picture.
 | `sign_wood.tres` | `tiles/outside.png` | A wooden signpost |
 | `spring_pool.tres` | `tiles/water.png` | A small pond, the healing spring of the open area |
 | `statue_chosen_a.tres`, `statue_chosen_b.tres` | `tiles/dungeon.png` | Two winged stone statues: the chosen of the failed cycle on the Hollen monument (stand-ins) |
+| `tree_wind_a.tres`, `tree_wind_b.tres` | `tiles/outside.png` | The teal trees of the Nest of Winds |
+| `home_*.tres` | `tiles/inside.png` | Furniture of the brothers' house |

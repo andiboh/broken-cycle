@@ -7,16 +7,19 @@
 script = ExtResource("1_line")
 speaker_key = "CHAR_LIN_NAME"
 text_key = "DLG_BRENNA_FEAST_AFTER_1"
+portrait_id = &"portrait_lin"
 
 [sub_resource type="Resource" id="Resource_l1"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_LIN_NAME"
 text_key = "DLG_BRENNA_FEAST_AFTER_2"
+portrait_id = &"portrait_lin"
 
 [sub_resource type="Resource" id="Resource_l2"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_UNKNOWN_NAME"
 text_key = "DLG_BRENNA_FEAST_AFTER_3"
+portrait_id = &"portrait_nemo"
 
 [sub_resource type="Resource" id="Resource_l3"]
 script = ExtResource("1_line")

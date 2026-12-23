@@ -4,7 +4,6 @@
 [ext_resource type="Script" path="res://presentation/touch/touch_joystick.gd" id="2_joystick"]
 [ext_resource type="Script" path="res://presentation/touch/touch_action_button.gd" id="3_button"]
 [ext_resource type="Script" path="res://presentation/touch/hint_ring.gd" id="4_ring"]
-[ext_resource type="Theme" path="res://presentation/ui/menu_theme.tres" id="5_theme"]
 
 [sub_resource type="StyleBoxFlat" id="HintBox"]
 content_margin_left = 8.0
@@ -30,7 +29,6 @@ offset_left = 0.0
 offset_top = 0.0
 offset_right = 320.0
 offset_bottom = 360.0
-theme = ExtResource("5_theme")
 
 [node name="HintRing" type="Control" parent="Hint"]
 unique_name_in_owner = true

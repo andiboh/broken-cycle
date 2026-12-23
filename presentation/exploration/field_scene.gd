@@ -13,6 +13,8 @@ const EXIT_FADE_SECONDS := 0.35
 # Exits ignore the player for this long after the map opens: if the player
 # appears inside an exit, they must step out and back in to use it.
 const EXIT_GRACE_SECONDS := 0.3
+# How long the list of the controls stays on the screen.
+const CONTROLS_HINT_SECONDS := 5.0
 
 # Logical id of this place, saved in GameState.location.
 @export var location_id: StringName = &""
@@ -43,7 +45,7 @@ var is_leaving: bool = false
 
 
 func _ready() -> void:
-	_hint_label.text = tr("UI_MOVE_HINT")
+	_show_controls_hint()
 	# Phones and tablets get the on-screen controls instead of the
 	# keyboard hint. Every map gets them from here, so no map can forget.
 	if TouchControls.are_wanted():
@@ -175,6 +177,15 @@ func _play_enter_cutscene() -> void:
 		if cutscene != null and cutscene.is_available(Game.state):
 			play_cutscene(cutscene)
 			return
+
+
+# The list of the controls: there when a map opens, then it fades away and
+# leaves the view free.
+func _show_controls_hint() -> void:
+	_hint_label.text = tr("UI_MOVE_HINT")
+	var tween := create_tween()
+	tween.tween_interval(CONTROLS_HINT_SECONDS)
+	tween.tween_property(_hint_label, "modulate:a", 0.0, 1.0)
 
 
 func add_touch_controls() -> void:
