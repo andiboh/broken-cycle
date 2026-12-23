@@ -1,18 +1,28 @@
-# Shows ONE fighter on screen: sprite, name, HP bar, guard bar, STAGGERED,
-# combo points (party) or element (enemies), DEF while defending, the
-# transformation bar (members with a dragon form) and the form itself.
+# Shows ONE fighter standing on the battlefield: the animated sprite, its
+# shadow, short tags over the head (BREACH!, DEF, form turns) and, for the
+# enemies, a small plate under the feet with name, HP, guard and element.
+# The numbers of the party are in the panel at the bottom (PartyStatusRow).
 #
 # It only READS the Combatant (the logic object) to know what to draw.
 # It never changes HP or guard: that is the Battle's job.
 class_name BattlerView
-extends PanelContainer
+extends Control
 
 # The player touched (or clicked) this fighter. The battle scene decides
 # what that means: while choosing a target, it IS the choice.
 signal tapped(view: BattlerView)
+# This view was redrawn: whoever shows the same fighter should do it too.
+signal refreshed
 
 const DAMAGE_FLASH_COLOR := Color(1.0, 0.4, 0.4)
-const DEFEATED_COLOR := Color(0.4, 0.4, 0.4)
+const DEFEATED_COLOR := Color(0.55, 0.55, 0.6)
+# The art is shown twice as big, like the backdrop.
+const PIXEL_SCALE := 2
+# The part of the screen that belongs to a fighter (and can be tapped).
+# A sheet frame is 96 px wide on screen, but the body fills only the middle.
+const BODY_SIZE := Vector2(64, 64)
+# Empty pixels under the feet in a sheet frame.
+const FRAME_FEET_MARGIN := 3
 # Gold frame around the fighters you can pick right now.
 const SELECTABLE_BORDER := Color(1, 0.85, 0.45)
 # Popup colours: a weakness in gold, a resistance in grey-blue.
@@ -52,6 +62,8 @@ const FRAME_SIZE := 48
 const FRAMES_PER_POSE := 3
 const POSE_COUNT := 13
 const FRAMES_PER_SECOND := 6.0
+# Monsters step on the spot, slowly: they look alive, not in a hurry.
+const MONSTER_FRAMES_PER_SECOND := 3.5
 # A looping pose goes back and forth: 0, 1, 2, 1, 0, 1, 2...
 const LOOP_CYCLE: Array[int] = [0, 1, 2, 1]
 
@@ -60,23 +72,26 @@ var combatant: Combatant
 # Only set when the picture is a battler sheet; a single picture (like the
 # magenta placeholder) is shown still.
 var _atlas: AtlasTexture
+# Only set for monsters (see BattlerLook).
+var _look: BattlerLook
 var _pose: Pose = Pose.IDLE
 var _pose_loops: bool = true
 var _pose_time: float = 0.0
 var _selectable: bool = false
 
-@onready var _turn_marker: Label = %TurnMarker
+@onready var _turn_marker: Polygon2D = %TurnMarker
 @onready var _sprite: TextureRect = %Sprite
+@onready var _plate: Control = %Plate
 @onready var _name_label: Label = %NameLabel
-@onready var _hp_bar: ProgressBar = %HpBar
-@onready var _hp_label: Label = %HpLabel
-@onready var _guard_bar: ProgressBar = %GuardBar
+@onready var _hp_bar: PixelBar = %HpBar
+@onready var _guard_bar: PixelBar = %GuardBar
 @onready var _staggered_label: Label = %StaggeredLabel
 @onready var _defend_label: Label = %DefendLabel
-# Combo points for the party, element for the enemies.
 @onready var _tag_label: Label = %TagLabel
-@onready var _form_bar: ProgressBar = %FormBar
 @onready var _form_label: Label = %FormLabel
+# Where the sprite rests; attacks and hits move it and bring it back.
+var _sprite_home: Vector2
+var _motion: Tween
 
 # The form effects, made when the member transforms (see set_transformed).
 var _glow: ShaderMaterial
@@ -94,26 +109,29 @@ func setup(target: Combatant, display_name: String) -> void:
 	combatant = target
 	_name_label.text = display_name
 	# The sprite is asked for by id: "battler_bram", "battler_corrupted_beast"...
-	_use_picture(AssetRegistry.get_asset(StringName("battler_%s" % target.data_id)) as Texture2D)
 	# Enemies stand on the left and look right; the party looks left.
 	_sprite.flip_h = target.team == Combatant.Team.ENEMY
+	var look := AssetRegistry.get_asset(StringName("battler_%s" % target.data_id))
+	if look is BattlerLook:
+		_use_look(look)
+	else:
+		_use_picture(look as Texture2D)
+	_plate.visible = target.team == Combatant.Team.ENEMY
 	_hp_bar.max_value = target.stats.max_hp
 	_guard_bar.max_value = maxi(target.max_guard, 1)
 	_guard_bar.visible = target.has_guard()
-	_form_bar.max_value = GameBalance.current().transformation_bar_max
-	_form_bar.visible = target.has_transformation()
 	_form_label.add_theme_color_override("font_color", form_color())
 	_staggered_label.text = tr("UI_STAGGERED")
 	_defend_label.text = tr("UI_DEFENDING")
-	if target.team == Combatant.Team.ENEMY:
-		_tag_label.add_theme_color_override("font_color", ELEMENT_COLORS.get(target.element, Color.WHITE))
-	else:
-		_tag_label.add_theme_color_override("font_color", COMBO_COLOR)
-	# Only the panel listens to taps: its children (picture, bars, labels)
+	_tag_label.add_theme_color_override("font_color", ELEMENT_COLORS.get(target.element, Color.WHITE))
+	# Only the view itself listens to taps: its children (picture, bars, labels)
 	# let them through, so a tap anywhere on the fighter counts.
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	for child in find_children("*", "Control", true, false):
 		child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bob := create_tween().set_loops().set_trans(Tween.TRANS_SINE)
+	bob.tween_property(_turn_marker, "position:y", _turn_marker.position.y + 4, 0.4)
+	bob.tween_property(_turn_marker, "position:y", _turn_marker.position.y, 0.4)
 	set_active(false)
 	refresh()
 
@@ -121,49 +139,70 @@ func setup(target: Combatant, display_name: String) -> void:
 # Redraws everything from the current state of the combatant.
 func refresh() -> void:
 	_hp_bar.value = combatant.hp
-	_hp_label.text = "%d / %d" % [combatant.hp, combatant.stats.max_hp]
 	_guard_bar.value = combatant.guard
 	_staggered_label.visible = combatant.is_staggered and combatant.is_alive()
 	# The same small tag says DEF while defending, SHIELD under a party
 	# shield (Defend wins when both are on: it is the stronger one).
 	_defend_label.visible = (combatant.is_defending or combatant.is_shielded()) and combatant.is_alive()
 	_defend_label.text = tr("UI_DEFENDING") if combatant.is_defending else tr("UI_SHIELDED")
-	_form_bar.value = combatant.transformation_charge
-	# A full bar shines: the Transform command is ready.
-	_form_bar.modulate = Color(1.6, 1.6, 1.6) if _form_bar.value >= _form_bar.max_value else Color.WHITE
 	_form_label.visible = combatant.is_transformed
 	_form_label.text = tr("UI_FORM_TURNS") % combatant.form_turns_left
-	if combatant.team == Combatant.Team.ENEMY:
-		# The element is always visible (decided with Andrea, 12 Dec 2026).
-		var element_name := tr("ELEMENT_" + Element.Type.find_key(combatant.element))
-		_tag_label.text = tr("UI_ELEMENT_NOTE") % [element_name, _note] if _note != "" else element_name
-	else:
-		_tag_label.text = tr("UI_COMBO_POINTS") % [combatant.combo_points, BattleRules.max_combo_points()]
-	modulate = Color.WHITE if combatant.is_alive() else DEFEATED_COLOR
+	# HP and element of an enemy. The element is always visible (decided
+	# with Andrea, 12 Dec 2026).
+	var element_name := tr("ELEMENT_" + Element.Type.find_key(combatant.element))
+	_tag_label.text = tr("UI_ELEMENT_NOTE") % [element_name, _note] if _note != "" else element_name
 	if not combatant.is_alive():
 		play_pose(Pose.DEAD, false)
+		_fall()
 	elif _pose == Pose.DEAD:
 		play_pose(Pose.IDLE)
+		modulate = Color.WHITE
+	queue_redraw()
+	refreshed.emit()
+
+
+# A fallen enemy fades away; a fallen party member stays on the ground.
+func _fall() -> void:
+	set_active(false)
+	if combatant.team == Combatant.Team.PARTY:
+		modulate = DEFEATED_COLOR
+	elif modulate.a == 1.0:
+		var fade := create_tween()
+		fade.tween_interval(0.3)
+		fade.tween_property(self, "modulate", Color(0.4, 0.3, 0.6, 0.0), 0.5)
+
+
+# Puts the feet of the fighter on a point of the battlefield.
+func stand_at(feet: Vector2) -> void:
+	position = (feet - Vector2(size.x / 2, size.y)).round()
 
 
 func set_active(active: bool) -> void:
-	# visible=false would make the panel jump; transparent keeps its place.
-	_turn_marker.modulate.a = 1.0 if active else 0.0
+	_turn_marker.visible = active
 
 
 # While choosing a target, the fighters you can pick get a gold frame,
 # so a finger knows where to tap.
 func set_selectable(selectable: bool) -> void:
 	_selectable = selectable
-	if selectable:
-		var frame := StyleBoxFlat.new()
-		frame.bg_color = Color(0.3, 0.26, 0.12, 0.6)
-		frame.set_border_width_all(2)
-		frame.border_color = SELECTABLE_BORDER
-		frame.set_content_margin_all(2)
-		add_theme_stylebox_override("panel", frame)
-	else:
-		remove_theme_stylebox_override("panel")
+	queue_redraw()
+
+
+# The shadow on the ground, and the four gold corners of a possible target.
+func _draw() -> void:
+	if _look == null or not _look.has_painted_shadow:
+		draw_set_transform(Vector2(size.x / 2, size.y - 2), 0.0, Vector2(1.0, 0.28))
+		draw_circle(Vector2.ZERO, size.x * 0.38, Color(0.02, 0.03, 0.08, 0.45))
+		draw_set_transform(Vector2.ZERO)
+	if not _selectable:
+		return
+	var frame := Rect2(Vector2.ZERO, size).grow(2)
+	for corner: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(0, 1), Vector2(1, 1)]:
+		var point: Vector2 = frame.position + frame.size * corner
+		var inward := Vector2.ONE - corner * 2
+		for thickness: Array in [[4.0, Color.BLACK], [2.0, SELECTABLE_BORDER]]:
+			draw_line(point, point + Vector2(inward.x * 12, 0), thickness[1], thickness[0])
+			draw_line(point, point + Vector2(0, inward.y * 12), thickness[1], thickness[0])
 
 
 func is_selectable() -> bool:
@@ -211,7 +250,6 @@ func _enter_form_look() -> void:
 	_aura = _make_aura(color)
 	_sprite.add_child(_aura)
 	# The flash: the sprite grows for a moment and the glow starts at full.
-	_sprite.pivot_offset = _sprite.size / 2
 	var pop := create_tween()
 	pop.tween_property(_sprite, "scale", Vector2(1.35, 1.35), 0.12)
 	pop.tween_property(_sprite, "scale", Vector2.ONE, 0.25)
@@ -300,22 +338,28 @@ func _gui_input(event: InputEvent) -> void:
 func show_damage(amount: int) -> void:
 	play_pose(Pose.HIT, false)
 	refresh()
+	# Knocked back, away from the attacker.
+	_move_sprite(-_forward() * 8, 0.05, 0.25)
 
 	var flash := create_tween()
 	flash.tween_property(_sprite, "modulate", DAMAGE_FLASH_COLOR, 0.08)
 	flash.tween_property(_sprite, "modulate", Color.WHITE, 0.2)
 
-	var number := _floating_label(str(amount), Color.WHITE, Vector2(14, 0))
-	var float_up := create_tween()
-	float_up.set_parallel(true)
-	float_up.tween_property(number, "position:y", number.position.y - 16, 0.6)
-	float_up.tween_property(number, "modulate:a", 0.0, 0.6)
-	float_up.chain().tween_callback(number.queue_free)
+	# The number jumps up, falls back, then fades.
+	var number := _floating_label(str(amount), Color.WHITE, 24)
+	number.add_theme_font_size_override("font_size", 32)
+	var top := number.position.y
+	var jump := create_tween()
+	jump.tween_property(number, "position:y", top - 16, 0.14).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	jump.tween_property(number, "position:y", top, 0.2).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	jump.tween_interval(0.35)
+	jump.tween_property(number, "modulate:a", 0.0, 0.25)
+	jump.tween_callback(number.queue_free)
 
 
 # "DEBOLE!" / "RESISTE" floating up next to the damage number.
 func show_popup(text: String, color: Color) -> void:
-	var popup := _floating_label(text, color, Vector2(-6, 20))
+	var popup := _floating_label(text, color, 0)
 	var float_up := create_tween()
 	float_up.set_parallel(true)
 	float_up.tween_property(popup, "position:y", popup.position.y - 14, 0.9)
@@ -323,19 +367,20 @@ func show_popup(text: String, color: Color) -> void:
 	float_up.chain().tween_callback(popup.queue_free)
 
 
-# A label drawn over the sprite. top_level = true takes it out of the
-# panel's automatic layout (a container would otherwise move it to the
-# corner), so it can sit exactly where we put it, in screen coordinates.
-func _floating_label(text: String, color: Color, offset: Vector2) -> Label:
+# A label centred over the fighter, `height` pixels below the top of its body.
+# top_level = true draws it above every other fighter, in screen coordinates.
+func _floating_label(text: String, color: Color, height: float) -> Label:
 	var label := Label.new()
 	label.text = text
 	label.top_level = true
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.size = Vector2(160, 0)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_color_override("font_outline_color", Color.BLACK)
-	label.add_theme_constant_override("outline_size", 4)
+	label.add_theme_constant_override("outline_size", 6)
 	add_child(label)
-	label.global_position = _sprite.global_position + offset
+	label.position = global_position + Vector2(size.x / 2 - 80, height - 8)
 	return label
 
 
@@ -346,12 +391,28 @@ func _floating_label(text: String, color: Color, offset: Vector2) -> Label:
 func play_pose(pose: Pose, loops: bool = true) -> void:
 	_pose = pose
 	_pose_loops = loops
-	_pose_time = 0.0
+	if _look == null:
+		_pose_time = 0.0
 	_show_frame(0)
 
 
 func play_attack() -> void:
 	play_pose(Pose.ATTACK, false)
+	_move_sprite(_forward() * 26, 0.12, 0.3)
+
+
+# Towards the other team: enemies look right, the party looks left.
+func _forward() -> Vector2:
+	return Vector2.RIGHT if combatant.team == Combatant.Team.ENEMY else Vector2.LEFT
+
+
+# A quick step and back. Still pictures get life this way too.
+func _move_sprite(offset: Vector2, go_time: float, back_time: float) -> void:
+	if _motion != null:
+		_motion.kill()
+	_motion = create_tween().set_trans(Tween.TRANS_QUAD)
+	_motion.tween_property(_sprite, "position", _sprite_home + offset, go_time).set_ease(Tween.EASE_OUT)
+	_motion.tween_property(_sprite, "position", _sprite_home, back_time).set_ease(Tween.EASE_IN_OUT)
 
 
 func play_victory() -> void:
@@ -360,6 +421,11 @@ func play_victory() -> void:
 
 
 func _process(delta: float) -> void:
+	if _look != null and combatant.is_alive() and not combatant.is_staggered:
+		_pose_time += delta
+		var step_now := int(_pose_time * MONSTER_FRAMES_PER_SECOND)
+		_atlas.region.position.x = LOOP_CYCLE[step_now % LOOP_CYCLE.size()] % _look.frame_count * _look.frame_size().x
+		return
 	if _atlas == null or _pose == Pose.DEAD:
 		return
 	_pose_time += delta
@@ -372,22 +438,49 @@ func _process(delta: float) -> void:
 		play_pose(Pose.IDLE)
 
 
-func _use_picture(picture: Texture2D) -> void:
-	var is_sheet := picture != null \
+static func is_battler_sheet(picture: Texture2D) -> bool:
+	return picture != null \
 		and picture.get_width() == FRAME_SIZE * FRAMES_PER_POSE \
 		and picture.get_height() == FRAME_SIZE * POSE_COUNT
-	if not is_sheet:
+
+
+func _use_look(look: BattlerLook) -> void:
+	_look = look
+	_atlas = look.frame(1 % look.frame_count)
+	_sprite.texture = _atlas
+	_sprite.flip_h = _sprite.flip_h != look.looks_right
+	# Twins don't move in step.
+	_pose_time = randf() * 2.0
+	_fit_body(look.frame_size() * PIXEL_SCALE, 0)
+
+
+func _use_picture(picture: Texture2D) -> void:
+	if not is_battler_sheet(picture):
 		_atlas = null
 		_sprite.texture = picture
+		_fit_body(picture.get_size() * PIXEL_SCALE if picture != null else BODY_SIZE, 0)
 		return
 	# An AtlasTexture shows only one rectangle (region) of a bigger picture:
 	# moving the region is how we change frame.
 	_atlas = AtlasTexture.new()
 	_atlas.atlas = picture
 	_sprite.texture = _atlas
+	_fit_body(Vector2.ONE * FRAME_SIZE * PIXEL_SCALE, FRAME_FEET_MARGIN * PIXEL_SCALE)
 	play_pose(Pose.IDLE)
 
 
+# Sizes the view around the sprite: feet on the bottom edge, centred. A sheet
+# frame is wider than the body, so it sticks out of the view on purpose.
+func _fit_body(sprite_size: Vector2, feet_margin: float) -> void:
+	size = BODY_SIZE if is_battler_sheet(_atlas.atlas if _atlas != null else null) else sprite_size.max(BODY_SIZE)
+	_sprite.size = sprite_size
+	_sprite.pivot_offset = Vector2(sprite_size.x / 2, sprite_size.y - feet_margin)
+	_sprite_home = Vector2((size.x - sprite_size.x) / 2, size.y - sprite_size.y + feet_margin).round()
+	_sprite.position = _sprite_home
+	_plate.position = Vector2(size.x / 2 - _plate.size.x / 2, size.y + 3).round()
+	_turn_marker.position = Vector2(size.x / 2, -14)
+
+
 func _show_frame(index: int) -> void:
-	if _atlas != null:
+	if _atlas != null and _look == null:
 		_atlas.region = Rect2(index * FRAME_SIZE, _pose * FRAME_SIZE, FRAME_SIZE, FRAME_SIZE)

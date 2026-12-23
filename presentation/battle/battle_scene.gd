@@ -11,7 +11,16 @@ const BattlerViewScene := preload("res://presentation/battle/battler_view.tscn")
 # Command buttons are sized for a finger: on a phone the 640x360 screen is
 # about as big as the phone's own screen points, and 32 px is close to the
 # smallest size a thumb can hit without missing.
-const COMMAND_BUTTON_SIZE := Vector2(72, 32)
+const COMMAND_BUTTON_SIZE := Vector2(76, 32)
+# Where the feet of each fighter stand, by how many are on that side.
+# From the back (top) to the front (bottom), so who is nearer is drawn over
+# who is farther.
+const PARTY_SPOTS: Array[Vector2] = [Vector2(462, 150), Vector2(504, 194), Vector2(546, 238)]
+const ENEMY_SPOTS: Dictionary[int, Array] = {
+	1: [Vector2(168, 196)],
+	2: [Vector2(192, 160), Vector2(96, 208)],
+	3: [Vector2(146, 148), Vector2(262, 196), Vector2(66, 208)],
+}
 
 # Which battle to play. Set in the Inspector (a file in data/battles/).
 @export var setup: BattleSetup
@@ -32,6 +41,8 @@ var battle: Battle
 var tutorial: BattleTutorial
 
 var _views: Dictionary[Combatant, BattlerView] = {}
+# The lines of the party panel, one per member in battle.
+var _rows: Dictionary[Combatant, PartyStatusRow] = {}
 var _names: Dictionary[Combatant, String] = {}
 var _chosen_skill: SkillData
 # While choosing a target, what a tap on a fighter does (an empty Callable
@@ -41,17 +52,19 @@ var _pick: Callable
 var _can_go_back: bool = false
 
 @onready var _timeline_bar: HBoxContainer = %TimelineBar
-@onready var _enemy_column: VBoxContainer = %EnemyColumn
-@onready var _party_column: VBoxContainer = %PartyColumn
+@onready var _backdrop: BattleBackdrop = %Backdrop
+@onready var _enemy_side: Control = %EnemySide
+@onready var _party_side: Control = %PartySide
+@onready var _status_rows: VBoxContainer = %StatusRows
 @onready var _log_label: Label = %LogLabel
-@onready var _command_row: HBoxContainer = %CommandRow
+@onready var _command_row: HFlowContainer = %CommandRow
 @onready var _result_panel: Control = %ResultPanel
 @onready var _result_label: Label = %ResultLabel
 @onready var _restart_button: Button = %RestartButton
 @onready var _continue_button: Button = %ContinueButton
 @onready var _enemy_turn_timer: Timer = %EnemyTurnTimer
 @onready var _squad_label: Label = %SquadLabel
-@onready var _squad_bar: ProgressBar = %SquadBar
+@onready var _squad_bar: PixelBar = %SquadBar
 @onready var _flash: ColorRect = %Flash
 
 # The tutorial box, built in code the first time a tip is shown.
@@ -77,14 +90,17 @@ func _ready() -> void:
 	_enemy_turn_timer.timeout.connect(play_enemy_turn)
 	_squad_label.text = tr("UI_SQUAD_BAR")
 	_squad_bar.max_value = GameBalance.current().squad_bar_max
+	_show_backdrop()
 	start_battle()
 
 
 func start_battle() -> void:
 	_enemy_turn_timer.stop()
 	_result_panel.hide()
-	_clear_children(_enemy_column)
-	_clear_children(_party_column)
+	_clear_children(_enemy_side)
+	_clear_children(_party_side)
+	_clear_children(_status_rows)
+	_rows.clear()
 	_views.clear()
 	_names.clear()
 
@@ -142,6 +158,7 @@ func start_battle() -> void:
 		battle.squad_bar = GameBalance.current().squad_bar_max
 	for combatant in battle.combatants:
 		_add_view(combatant)
+	_place_fighters()
 	_on_squad_bar_changed(battle.squad_bar)
 	battle.start()
 
@@ -219,6 +236,10 @@ func _refresh(combatant: Combatant) -> void:
 func _on_turn_started(actor: Combatant) -> void:
 	for combatant in _views:
 		_views[combatant].set_active(combatant == actor)
+	for member in _rows:
+		_rows[member].set_active(member == actor)
+	# The view leans a little towards the team that acts.
+	_backdrop.lean(1.0 if actor.team == Combatant.Team.PARTY else -1.0)
 	_write_log(tr("LOG_TURN_OF") % _names[actor])
 	if battle.is_party_turn():
 		# Tutorial tips first: the commands appear when the player closes them.
@@ -231,21 +252,16 @@ func _on_turn_started(actor: Combatant) -> void:
 		_enemy_turn_timer.start(enemy_turn_delay)
 
 
-# The timeline sits inside a clipping box (TimelineClip): if the names are too
-# long for the screen, the last ones are cut off instead of stretching the
-# whole layout sideways.
+# The timeline: one face per upcoming turn, the current one first and in gold.
+# It sits inside a clipping box (TimelineClip): if it is too long for the
+# screen, the last faces are cut off instead of stretching the layout.
 func _on_timeline_changed(upcoming: Array[Combatant]) -> void:
 	_clear_children(_timeline_bar)
-	var title := Label.new()
-	title.text = tr("UI_NEXT_TURNS")
-	_timeline_bar.add_child(title)
-	for combatant in upcoming:
-		var entry := Label.new()
-		entry.text = _names[combatant]
-		# Enemies in red, party in white: readable at a glance.
-		if combatant.team == Combatant.Team.ENEMY:
-			entry.modulate = Color(1, 0.55, 0.55)
-		_timeline_bar.add_child(entry)
+	for i in upcoming.size():
+		var chip := TurnChip.new()
+		chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		chip.setup(upcoming[i], i == 0, _twin_number(upcoming[i]))
+		_timeline_bar.add_child(chip)
 
 
 func _on_transformation_charged(member: Combatant, charge: int) -> void:
@@ -294,11 +310,17 @@ func _on_team_attack_used(_user: Combatant, attack: TeamAttackData, participants
 func _on_swapped(outgoing: Combatant, incoming: Combatant) -> void:
 	var old_view := _views[outgoing]
 	var slot := old_view.get_index()
+	var old_row := _rows[outgoing]
+	_rows.erase(outgoing)
+	_status_rows.remove_child(old_row)
+	old_row.queue_free()
 	_views.erase(outgoing)
-	_party_column.remove_child(old_view)
+	_party_side.remove_child(old_view)
 	old_view.queue_free()
 	_add_view(incoming)
-	_party_column.move_child(_views[incoming], slot)
+	_party_side.move_child(_views[incoming], slot)
+	_status_rows.move_child(_rows[incoming], slot)
+	_place_fighters()
 	_write_log(tr("LOG_SWAP") % [_names[outgoing], _names[incoming]])
 
 
@@ -476,14 +498,6 @@ func is_tip_open() -> bool:
 # the 640 px screen.
 func _build_tip_panel() -> void:
 	_tip_panel = PanelContainer.new()
-	# Dark blue with a gold frame, like the menus.
-	var frame := StyleBoxFlat.new()
-	frame.bg_color = Color(0.08, 0.08, 0.16, 0.96)
-	frame.border_color = Color(1, 0.85, 0.45)
-	frame.set_border_width_all(2)
-	frame.set_corner_radius_all(4)
-	frame.set_content_margin_all(10)
-	_tip_panel.add_theme_stylebox_override(&"panel", frame)
 	_tip_panel.custom_minimum_size = Vector2(400, 0)
 	_tip_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	_tip_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -512,24 +526,54 @@ func _build_tip_panel() -> void:
 
 func _add_view(combatant: Combatant) -> void:
 	var view: BattlerView = BattlerViewScene.instantiate()
-	var column := _party_column if combatant.team == Combatant.Team.PARTY else _enemy_column
-	column.add_child(view)
+	var is_party := combatant.team == Combatant.Team.PARTY
+	(_party_side if is_party else _enemy_side).add_child(view)
 	_names[combatant] = _display_name(combatant)
 	view.setup(combatant, _names[combatant])
 	view.tapped.connect(func(tapped_view: BattlerView): tap_combatant(tapped_view.combatant))
 	_views[combatant] = view
+	if is_party:
+		var row := PartyStatusRow.new()
+		_status_rows.add_child(row)
+		row.setup(combatant, _names[combatant])
+		row.tapped.connect(func(tapped_row: PartyStatusRow): tap_combatant(tapped_row.combatant))
+		view.refreshed.connect(row.refresh)
+		_rows[combatant] = row
+
+
+# Everyone on their spot. With fewer than 3 members the front spots stay
+# empty; more enemies than spots would share the last one.
+func _place_fighters() -> void:
+	for view: BattlerView in _party_side.get_children():
+		view.stand_at(PARTY_SPOTS[mini(view.get_index(), PARTY_SPOTS.size() - 1)])
+	var spots: Array = ENEMY_SPOTS[clampi(_enemy_side.get_child_count(), 1, ENEMY_SPOTS.size())]
+	for view: BattlerView in _enemy_side.get_children():
+		view.stand_at(spots[mini(view.get_index(), spots.size() - 1)])
+
+
+# The scenery of the place where the party is. The logic knows nothing about
+# it: the location id is enough to find "backdrop_<location>" in the catalog.
+func _show_backdrop() -> void:
+	var id := StringName("backdrop_%s" % Game.state.location) if _is_from_game() else &"backdrop_default"
+	if not AssetRegistry.has_asset(id):
+		id = &"backdrop_default"
+	var data := AssetRegistry.get_asset(id) as BackdropData
+	_backdrop.show_backdrop(data)
+	if data != null:
+		_enemy_side.modulate = data.fighters_tint
+		_party_side.modulate = data.fighters_tint
 
 
 # "Corrupted Beast 1", "Corrupted Beast 2" when the same enemy appears twice.
 func _display_name(combatant: Combatant) -> String:
-	var base := tr(combatant.name_key)
-	var same_kind := 0
-	for other in battle.combatants:
-		if other.data_id == combatant.data_id:
-			same_kind += 1
-	if same_kind > 1:
-		return "%s %s" % [base, combatant.id.get_slice("_", combatant.id.get_slice_count("_") - 1)]
-	return base
+	var number := _twin_number(combatant)
+	return tr(combatant.name_key) if number == "" else "%s %s" % [tr(combatant.name_key), number]
+
+
+# "1", "2"... when the same enemy appears more than once, otherwise "".
+func _twin_number(combatant: Combatant) -> String:
+	var twins := battle.combatants.filter(func(other: Combatant): return other.data_id == combatant.data_id)
+	return str(twins.find(combatant) + 1) if twins.size() > 1 else ""
 
 
 # The main commands of a turn:
@@ -571,9 +615,7 @@ func _can_swap_anyone() -> bool:
 # member is greyed out.
 func _show_swap_buttons() -> void:
 	_clear_commands()
-	var hint := Label.new()
-	hint.text = tr("UI_CHOOSE_SWAP")
-	_command_row.add_child(hint)
+	_write_log(tr("UI_CHOOSE_SWAP"))
 	for benched in battle.bench:
 		if not _names.has(benched):
 			_names[benched] = tr(benched.name_key)
@@ -627,9 +669,7 @@ func _show_item_buttons() -> void:
 
 func _show_ally_buttons(item: ConsumableData) -> void:
 	_clear_commands()
-	var hint := Label.new()
-	hint.text = tr("UI_CHOOSE_ALLY")
-	_command_row.add_child(hint)
+	_write_log(tr("UI_CHOOSE_ALLY"))
 	var allies := battle.alive_on_team(Combatant.Team.PARTY)
 	for ally in allies:
 		_add_command(_names[ally], use_item_on.bind(item, ally))
@@ -643,7 +683,7 @@ func _add_back_button() -> void:
 	_can_go_back = true
 
 
-# One button of the command row, big enough for a finger.
+# One button of the command panel, big enough for a finger.
 func _add_command(text: String, on_pressed: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
@@ -668,6 +708,8 @@ func _start_picking(choices: Array[Combatant], pick: Callable) -> void:
 	_pick = pick
 	for combatant in choices:
 		_views[combatant].set_selectable(true)
+		if _rows.has(combatant):
+			_rows[combatant].set_selectable(true)
 
 
 # Empties the command row and ends any target choice.
@@ -678,13 +720,13 @@ func _clear_commands() -> void:
 	for view in _views.values():
 		view.set_selectable(false)
 		view.set_note("")
+	for row in _rows.values():
+		row.set_selectable(false)
 
 
 func _show_target_buttons() -> void:
 	_clear_commands()
-	var hint := Label.new()
-	hint.text = tr("UI_CHOOSE_TARGET")
-	_command_row.add_child(hint)
+	_write_log(tr("UI_CHOOSE_TARGET"))
 	var targets := battle.alive_on_team(Combatant.Team.ENEMY)
 	for target in targets:
 		_add_command(_names[target], choose_target.bind(target))
@@ -727,7 +769,8 @@ func _show_banner(text: String, color: Color = BattlerView.COMBO_COLOR) -> void:
 	banner.add_theme_constant_override("outline_size", 4)
 	banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	banner.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	banner.position.y = 40
+	banner.position.y = 56
+	banner.add_theme_font_size_override("font_size", 32)
 	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(banner)
 	var fade := create_tween()

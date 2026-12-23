@@ -1,99 +1,109 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://presentation/battle/battler_view.gd" id="1_view"]
+[ext_resource type="Script" path="res://presentation/ui/pixel_bar.gd" id="2_bar"]
 
-[sub_resource type="StyleBoxFlat" id="BarBackground"]
-bg_color = Color(0.05, 0.05, 0.08, 1)
-
-[sub_resource type="StyleBoxFlat" id="HpFill"]
-bg_color = Color(0.35, 0.8, 0.4, 1)
-
-[sub_resource type="StyleBoxFlat" id="GuardFill"]
-bg_color = Color(0.45, 0.75, 1, 1)
-
-[sub_resource type="StyleBoxFlat" id="FormFill"]
-bg_color = Color(0.72, 1, 0.86, 1)
-
-[node name="BattlerView" type="PanelContainer"]
-custom_minimum_size = Vector2(150, 0)
+[node name="BattlerView" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 64.0
+offset_bottom = 64.0
 script = ExtResource("1_view")
 
-[node name="Row" type="HBoxContainer" parent="."]
-layout_mode = 2
-
-[node name="TurnMarker" type="Label" parent="Row"]
+[node name="Sprite" type="TextureRect" parent="."]
 unique_name_in_owner = true
-layout_mode = 2
-text = ">"
-
-[node name="Sprite" type="TextureRect" parent="Row"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 2
+layout_mode = 0
+offset_right = 96.0
+offset_bottom = 96.0
 expand_mode = 1
-stretch_mode = 5
 
-[node name="Info" type="VBoxContainer" parent="Row"]
-layout_mode = 2
-size_flags_horizontal = 3
+[node name="TurnMarker" type="Polygon2D" parent="."]
+z_index = 1
+unique_name_in_owner = true
+color = Color(1, 0.87, 0.45, 1)
+polygon = PackedVector2Array(-7, -4, 7, -4, 0, 5)
 
-[node name="NameRow" type="HBoxContainer" parent="Row/Info"]
-layout_mode = 2
+[node name="Outline" type="Polygon2D" parent="TurnMarker"]
+show_behind_parent = true
+color = Color(0.04, 0.03, 0.09, 1)
+polygon = PackedVector2Array(-11, -6, 11, -6, 0, 8)
 
-[node name="NameLabel" type="Label" parent="Row/Info/NameRow"]
+[node name="Tags" type="VBoxContainer" parent="."]
+z_index = 1
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+
+[node name="StaggeredLabel" type="Label" parent="Tags"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
 
-[node name="StaggeredLabel" type="Label" parent="Row/Info/NameRow"]
+[node name="FormLabel" type="Label" parent="Tags"]
 unique_name_in_owner = true
-modulate = Color(1, 0.85, 0.2, 1)
+visible = false
 layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
 
-[node name="FormLabel" type="Label" parent="Row/Info/NameRow"]
+[node name="DefendLabel" type="Label" parent="Tags"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.85, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
 
-[node name="DefendLabel" type="Label" parent="Row/Info/NameRow"]
+[node name="Plate" type="Control" parent="."]
+z_index = 1
 unique_name_in_owner = true
-visible = false
-modulate = Color(0.55, 0.8, 1, 1)
-layout_mode = 2
+layout_mode = 0
+offset_right = 130.0
+offset_bottom = 40.0
 
-[node name="HpBar" type="ProgressBar" parent="Row/Info"]
+[node name="NameLabel" type="Label" parent="Plate"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 6)
-layout_mode = 2
-theme_override_styles/background = SubResource("BarBackground")
-theme_override_styles/fill = SubResource("HpFill")
-show_percentage = false
+layout_mode = 0
+offset_top = -4.0
+offset_right = 130.0
+offset_bottom = 14.0
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.09, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
 
-[node name="HpRow" type="HBoxContainer" parent="Row/Info"]
-layout_mode = 2
-
-[node name="HpLabel" type="Label" parent="Row/Info/HpRow"]
+[node name="HpBar" type="Control" parent="Plate"]
 unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
+layout_mode = 0
+offset_left = 23.0
+offset_top = 14.0
+offset_right = 107.0
+offset_bottom = 21.0
+script = ExtResource("2_bar")
 
-[node name="TagLabel" type="Label" parent="Row/Info/HpRow"]
+[node name="GuardBar" type="Control" parent="Plate"]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
+offset_left = 23.0
+offset_top = 20.0
+offset_right = 107.0
+offset_bottom = 25.0
+script = ExtResource("2_bar")
+fill_color = Color(0.45, 0.75, 1, 1)
 
-[node name="GuardBar" type="ProgressBar" parent="Row/Info"]
+[node name="TagLabel" type="Label" parent="Plate"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 4)
-layout_mode = 2
-theme_override_styles/background = SubResource("BarBackground")
-theme_override_styles/fill = SubResource("GuardFill")
-show_percentage = false
-
-[node name="FormBar" type="ProgressBar" parent="Row/Info"]
-unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(0, 4)
-layout_mode = 2
-theme_override_styles/background = SubResource("BarBackground")
-theme_override_styles/fill = SubResource("FormFill")
-show_percentage = false
+layout_mode = 0
+offset_top = 23.0
+offset_right = 130.0
+offset_bottom = 41.0
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.09, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
