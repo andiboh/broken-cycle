@@ -12,6 +12,8 @@ extends StaticBody2D
 # Cutscenes find characters by this id (see CutsceneDirector).
 @export var actor_id: StringName = &""
 @export var sprite_id: StringName = &"placeholder"
+# Where the character looks when the map opens.
+@export var starts_facing: WalkSprite.Facing = WalkSprite.Facing.DOWN
 @export var dialogues: Array[DialogueData] = []
 # Played instead of a dialogue when one of them is available (first wins).
 @export var cutscenes: Array[CutsceneData] = []
@@ -29,6 +31,7 @@ extends StaticBody2D
 
 func _ready() -> void:
 	_sprite.use_asset(sprite_id)
+	_sprite.face(starts_facing)
 
 
 func is_in_reach(body: Node2D) -> bool:

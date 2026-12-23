@@ -57,3 +57,15 @@ func test_party_panel_has_one_row_per_member_and_can_be_tapped() -> void:
 	scene.choose_item(Game.database.get_item(&"potion"))
 	scene._rows[actor].tapped.emit(scene._rows[actor])
 	assert_eq(actor.hp, actor.stats.max_hp, "Tapping the row heals that member.")
+
+
+# On the maps the monsters walk like everyone else, whatever their size: the
+# last line of the frame (the feet) is always at the same height.
+func test_monsters_on_the_map_walk_and_stand_on_their_feet() -> void:
+	for id: StringName in [&"field_nemo", &"field_blackfrost_crawler", &"field_blackfrost_brute",
+			&"field_stormfang_wolf", &"field_stormfang_packwolf"]:
+		var sprite := WalkSprite.new()
+		add_child_autofree(sprite)
+		sprite.use_asset(id)
+		assert_eq(sprite.vframes, WalkSprite.ROWS, "%s is a walk sheet" % id)
+		assert_eq(sprite.get_rect().end.y, WalkSprite.FEET_BELOW_ORIGIN, "%s feet" % id)

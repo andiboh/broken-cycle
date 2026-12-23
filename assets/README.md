@@ -25,9 +25,7 @@ is a stand-in for the cave's centrepiece until the real art is chosen.
 `original/frost_wall.png` (id `field_frost_wall`) and `original/frost_shard.png`
 (id `field_frost_shard`) are stand-ins for the black frost of the Whispering
 Tunnel: a wall of dark crystals that blocks the way, and a small cluster used
-as decoration. `original/stormfang_wolf.png` (id `field_stormfang_wolf`) is a
-stand-in for the tunnel's boss on the map, a dark wolf with black crystals on
-its back. `original/story_*.png` (320x120, ids `story_*`) are stand-ins for the
+as decoration. `original/story_*.png` (320x120, ids `story_*`) are stand-ins for the
 prologue's illustrations.
 
 `original/ui/` holds the panels, buttons and turn tiles of the battle screen.
