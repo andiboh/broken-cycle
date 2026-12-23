@@ -15,6 +15,21 @@ extends Resource
 @export var jitter: float = 6.0
 # Fixed x positions. When filled, spacing and jitter are ignored.
 @export var positions: PackedFloat32Array = []
+# Walls: the pictures are put exactly side by side, never flipped or moved.
+@export var is_wall: bool = false
+# A light around every picture (braziers, crystals). Alpha 0 = none.
+@export var glow: Color = Color(1, 0.7, 0.3, 0)
+@export var glow_radius: float = 30.0
+# Flames tremble, crystals don't.
+@export var glow_flickers: bool = false
+# Hills, mountains or clouds instead of pictures: a wavy shape of this
+# colour, as high as ridge_height, with its foot on the baseline.
+@export var ridge_color: Color = Color(1, 1, 1, 0)
+@export var ridge_height: float = 24.0
+# Length of one wave: long = gentle hills, short = clouds.
+@export var ridge_wave: float = 90.0
+# Pointed tops, for mountains.
+@export var ridge_is_sharp: bool = false
 # Colour multiplied on the pictures: darker and bluer = farther away.
 @export var tint: Color = Color.WHITE
 # A veil drawn over this row (and all the rows behind it). Its alpha says

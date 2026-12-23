@@ -9,6 +9,9 @@ extends Resource
 @export var sky_top: Color = Color(0.1, 0.2, 0.25)
 @export var sky_bottom: Color = Color(0.5, 0.7, 0.6)
 
+# Little stars in the upper sky. 0 = none.
+@export var star_amount: int = 0
+
 @export_group("Scenery")
 @export var layers: Array[BackdropLayer] = []
 # Same number = same random arrangement every time.

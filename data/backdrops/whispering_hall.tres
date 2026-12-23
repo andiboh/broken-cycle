@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="BackdropData" format=3]
+
+[ext_resource type="Script" path="res://presentation/battle/backdrop/backdrop_data.gd" id="data"]
+[ext_resource type="Script" path="res://presentation/battle/backdrop/backdrop_layer.gd" id="layer"]
+
+[sub_resource type="Resource" id="wall_far"]
+script = ExtResource("layer")
+picture_ids = Array[StringName]([&"backdrop_rock_wall"])
+baseline_y = 26.0
+is_wall = true
+tint = Color(0.2, 0.2, 0.32, 1)
+depth = 0.6
+
+[sub_resource type="Resource" id="wall"]
+script = ExtResource("layer")
+picture_ids = Array[StringName]([&"backdrop_rock_wall"])
+baseline_y = 54.0
+is_wall = true
+tint = Color(0.42, 0.42, 0.58, 1)
+depth = 0.75
+
+[sub_resource type="Resource" id="rocks"]
+script = ExtResource("layer")
+picture_ids = Array[StringName]([&"backdrop_rocks"])
+baseline_y = 64.0
+positions = PackedFloat32Array(24, 118, 218, 300)
+tint = Color(0.6, 0.6, 0.8, 1)
+depth = 0.85
+
+[sub_resource type="Resource" id="frost_wall"]
+script = ExtResource("layer")
+picture_ids = Array[StringName]([&"field_frost_wall"])
+baseline_y = 66.0
+positions = PackedFloat32Array(60, 160, 268)
+glow = Color(0.4, 0.35, 1, 0.5)
+glow_radius = 48.0
+depth = 0.88
+
+[sub_resource type="Resource" id="shards"]
+script = ExtResource("layer")
+picture_ids = Array[StringName]([&"field_frost_shard"])
+baseline_y = 72.0
+positions = PackedFloat32Array(14, 100, 204, 308)
+glow = Color(0.3, 0.4, 1, 0.3)
+glow_radius = 22.0
+depth = 0.95
+
+[resource]
+script = ExtResource("data")
+layers = Array[ExtResource("layer")]([SubResource("wall_far"), SubResource("wall"), SubResource("rocks"), SubResource("frost_wall"), SubResource("shards")])
+sky_top = Color(0.02, 0.02, 0.05, 1)
+sky_bottom = Color(0.06, 0.06, 0.13, 1)
+random_seed = 9
+horizon_y = 50.0
+ground_sheet_id = &"tiles_dungeon"
+ground_rows = Array[Vector2i]([Vector2i(19, 16), Vector2i(20, 16), Vector2i(22, 16), Vector2i(19, 16)])
+ground_tint = Color(0.44, 0.44, 0.66, 1)
+detail_cells = Array[Vector2i]([Vector2i(18, 17), Vector2i(19, 17), Vector2i(23, 17), Vector2i(24, 17), Vector2i(24, 16), Vector2i(25, 16)])
+detail_chance = 0.12
+vignette = Color(0.01, 0.01, 0.04, 0.85)
+fighters_tint = Color(0.92, 0.92, 1, 1)
+particle_amount = 36
+particle_color = Color(0.75, 0.85, 1, 0.9)
+particle_velocity = Vector2(16, 3)
+ray_color = Color(0.75, 0.85, 1, 0.16)

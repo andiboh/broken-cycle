@@ -80,5 +80,15 @@ entries = Dictionary[StringName, String]({
 &"ui_chip_enemy": "res://assets/original/ui/chip_enemy.png",
 &"ui_chip_now": "res://assets/original/ui/chip_now.png",
 &"backdrop_default": "res://data/backdrops/woods.tres",
-&"backdrop_brenna_woods": "res://data/backdrops/woods.tres"
+&"backdrop_brenna_woods": "res://data/backdrops/woods.tres",
+&"backdrop_brenna": "res://data/backdrops/brenna_night.tres",
+&"backdrop_hollen_hills": "res://data/backdrops/hollen_hills.tres",
+&"backdrop_whispering_tunnel_1": "res://data/backdrops/whispering_tunnel.tres",
+&"backdrop_whispering_tunnel_2": "res://data/backdrops/whispering_tunnel.tres",
+&"backdrop_whispering_tunnel_hall": "res://data/backdrops/whispering_hall.tres",
+&"backdrop_nest_of_winds": "res://data/backdrops/nest_of_winds.tres",
+&"tiles_dungeon": "res://assets/time_fantasy/tiles/dungeon.png",
+&"backdrop_rock_wall": "res://assets/atlas/rock_wall.tres",
+&"backdrop_rocks": "res://assets/atlas/rock_pile.tres",
+&"backdrop_crystals": "res://assets/atlas/crystals.tres"
 })

@@ -35,6 +35,8 @@ func show_backdrop(new_data: BackdropData) -> void:
 	var random := RandomNumberGenerator.new()
 	random.seed = data.random_seed
 	_add_gradient(data.sky_top, data.sky_bottom, Rect2(Vector2.ZERO, Vector2(CANVAS.x, data.horizon_y + 8)))
+	if data.star_amount > 0:
+		_add_stars(random)
 	# Rows standing behind the horizon line come before the ground, the
 	# others stand on it.
 	for layer in data.layers:
@@ -69,14 +71,22 @@ func _set_lean(value: float) -> void:
 # --- Building the picture --------------------------------------------------
 
 func _add_layer(layer: BackdropLayer, random: RandomNumberGenerator) -> void:
+	if layer.ridge_color.a > 0.0:
+		_add_ridge(layer, random)
 	var pictures: Array[Texture2D] = []
 	for id in layer.picture_ids:
 		pictures.append(AssetRegistry.get_asset(id) as Texture2D)
 	if pictures.is_empty():
+		_add_mist(layer)
 		return
 	var spots: Array[float] = []
 	if not layer.positions.is_empty():
 		spots.assign(layer.positions)
+	elif layer.is_wall:
+		var wall_x := -OVERSCAN
+		while wall_x < CANVAS.x + OVERSCAN:
+			spots.append(wall_x + pictures[0].get_width() / 2.0)
+			wall_x += pictures[0].get_width()
 	else:
 		var x := -OVERSCAN
 		while x < CANVAS.x + OVERSCAN:
@@ -84,18 +94,84 @@ func _add_layer(layer: BackdropLayer, random: RandomNumberGenerator) -> void:
 			x += maxf(layer.spacing, 1.0)
 	var row := Node2D.new()
 	row.modulate = layer.tint
+	var glows := Node2D.new()
 	for x in spots:
 		var sprite := Sprite2D.new()
 		sprite.texture = pictures[random.randi_range(0, pictures.size() - 1)]
 		sprite.centered = false
-		sprite.flip_h = random.randf() < 0.5
-		var lift := 0.0 if not layer.positions.is_empty() else random.randf_range(0.0, 3.0)
+		sprite.flip_h = not layer.is_wall and random.randf() < 0.5
+		var lift := 0.0 if layer.is_wall or not layer.positions.is_empty() else random.randf_range(0.0, 3.0)
 		sprite.position = Vector2(x - sprite.texture.get_width() / 2.0, layer.baseline_y - lift - sprite.texture.get_height()).round()
 		row.add_child(sprite)
+		if layer.glow.a > 0.0:
+			var middle := sprite.position + sprite.texture.get_size() / 2.0
+			glows.add_child(_make_glow(layer, middle, random))
 	add_child(row)
 	_sliding[row] = layer.depth
+	# The lights are not tinted: they shine in the dark row.
+	add_child(glows)
+	_sliding[glows] = layer.depth
+	_add_mist(layer)
+
+
+func _add_mist(layer: BackdropLayer) -> void:
 	if layer.mist.a > 0.0:
 		_add_gradient(Color(layer.mist, 0.0), layer.mist, Rect2(0, 0, CANVAS.x, layer.baseline_y))
+
+
+# A round light that sums its colour to what is behind it.
+func _make_glow(layer: BackdropLayer, center: Vector2, random: RandomNumberGenerator) -> Sprite2D:
+	var gradient := Gradient.new()
+	gradient.set_color(0, layer.glow)
+	gradient.set_color(1, Color(layer.glow, 0.0))
+	var circle := GradientTexture2D.new()
+	circle.gradient = gradient
+	circle.fill = GradientTexture2D.FILL_RADIAL
+	circle.fill_from = Vector2(0.5, 0.5)
+	circle.fill_to = Vector2(1.0, 0.5)
+	var light := CanvasItemMaterial.new()
+	light.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	var glow := Sprite2D.new()
+	glow.texture = circle
+	glow.material = light
+	glow.position = center
+	glow.scale = Vector2.ONE * layer.glow_radius * 2.0 / circle.width
+	var pace := random.randf_range(0.12, 0.22) if layer.glow_flickers else random.randf_range(1.5, 2.5)
+	var tremble := glow.create_tween().set_loops()
+	tremble.tween_property(glow, "modulate:a", 0.78, pace)
+	tremble.tween_property(glow, "modulate:a", 1.0, pace * 1.3)
+	return glow
+
+
+# Hills, mountains, clouds: sums of waves, cut in 2-pixel steps to look drawn.
+func _add_ridge(layer: BackdropLayer, random: RandomNumberGenerator) -> void:
+	var points := PackedVector2Array([Vector2(-OVERSCAN, layer.baseline_y)])
+	var start := random.randf_range(0.0, 100.0)
+	var x := -OVERSCAN
+	while x <= CANVAS.x + OVERSCAN:
+		var turn := (x + start) / layer.ridge_wave
+		var big := absf(fposmod(turn, 1.0) * 2.0 - 1.0) if layer.ridge_is_sharp else sin(turn * TAU) * 0.5 + 0.5
+		var small := sin(turn * TAU * 2.7 + start) * 0.5 + 0.5
+		var top := roundf(layer.baseline_y - layer.ridge_height * (0.25 + big * 0.55 + small * 0.2))
+		points.append(Vector2(x, top))
+		points.append(Vector2(x + 2, top))
+		x += 2.0
+	points.append(Vector2(CANVAS.x + OVERSCAN + 2, layer.baseline_y))
+	var ridge := Polygon2D.new()
+	ridge.polygon = points
+	ridge.color = layer.ridge_color
+	add_child(ridge)
+	_sliding[ridge] = layer.depth
+
+
+func _add_stars(random: RandomNumberGenerator) -> void:
+	for i in data.star_amount:
+		var star := ColorRect.new()
+		star.size = Vector2.ONE
+		star.position = Vector2(random.randi_range(0, int(CANVAS.x)), random.randi_range(0, int(data.horizon_y * 0.7)))
+		star.color = Color(0.85, 0.9, 1, random.randf_range(0.35, 1.0))
+		star.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(star)
 
 
 func _add_ground(random: RandomNumberGenerator) -> void:

@@ -19,7 +19,7 @@ const PARTY_SPOTS: Array[Vector2] = [Vector2(462, 150), Vector2(504, 194), Vecto
 const ENEMY_SPOTS: Dictionary[int, Array] = {
 	1: [Vector2(168, 196)],
 	2: [Vector2(192, 160), Vector2(96, 208)],
-	3: [Vector2(146, 148), Vector2(262, 196), Vector2(66, 208)],
+	3: [Vector2(146, 148), Vector2(262, 196), Vector2(78, 208)],
 }
 
 # Which battle to play. Set in the Inspector (a file in data/battles/).
@@ -498,6 +498,8 @@ func is_tip_open() -> bool:
 # the 640 px screen.
 func _build_tip_panel() -> void:
 	_tip_panel = PanelContainer.new()
+	# Above the name plates of the fighters, which have their own z_index.
+	_tip_panel.z_index = 5
 	_tip_panel.custom_minimum_size = Vector2(400, 0)
 	_tip_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	_tip_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -763,13 +765,13 @@ func _flash_screen(color: Color) -> void:
 func _show_banner(text: String, color: Color = BattlerView.COMBO_COLOR) -> void:
 	var banner := Label.new()
 	banner.text = text
-	banner.add_theme_font_size_override("font_size", 24)
 	banner.add_theme_color_override("font_color", color)
 	banner.add_theme_color_override("font_outline_color", Color.BLACK)
 	banner.add_theme_constant_override("outline_size", 4)
 	banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	banner.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	banner.position.y = 56
+	banner.z_index = 3
 	banner.add_theme_font_size_override("font_size", 32)
 	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(banner)

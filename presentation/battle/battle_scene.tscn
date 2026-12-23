@@ -55,6 +55,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Margin" type="MarginContainer" parent="."]
+z_index = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -145,6 +146,7 @@ layout_mode = 2
 alignment = 1
 
 [node name="ResultPanel" type="PanelContainer" parent="."]
+z_index = 5
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -178,6 +180,7 @@ unique_name_in_owner = true
 one_shot = true
 
 [node name="Flash" type="ColorRect" parent="."]
+z_index = 4
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
