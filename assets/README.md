@@ -30,6 +30,14 @@ stand-in for the tunnel's boss on the map, a dark wolf with black crystals on
 its back. `original/story_*.png` (320x120, ids `story_*`) are stand-ins for the
 prologue's illustrations.
 
+`original/ui/` holds the panels, buttons and turn tiles of the battle screen.
+
+## Font
+
+`fonts/broken_cycle_pixel.ttf` is Jersey 10 (SIL Open Font License, see
+`fonts/OFL.txt`) with its grid rescaled: at size 16, or a multiple, every font
+pixel is exactly one screen pixel.
+
 ## Tilesets
 
 `tilesets/field_tiles.tres` (outdoor maps) and `tilesets/cave_tiles.tres`
