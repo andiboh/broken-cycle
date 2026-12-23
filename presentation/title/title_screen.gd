@@ -17,6 +17,7 @@ extends Control
 
 
 func _ready() -> void:
+	%Backdrop.show_backdrop(AssetRegistry.get_asset(&"backdrop_title") as BackdropData)
 	%TitleLabel.text = tr("UI_GAME_TITLE")
 	%SubtitleLabel.text = tr("UI_GAME_SUBTITLE")
 	_new_game_button.text = tr("UI_NEW_GAME")

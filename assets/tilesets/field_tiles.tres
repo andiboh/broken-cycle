@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/time_fantasy/tiles/terrain_autotile.png" id="1_r6pxt"]
 [ext_resource type="Texture2D" path="res://assets/time_fantasy/tiles/outside.png" id="2_4w162"]
+[ext_resource type="Texture2D" path="res://assets/time_fantasy/tiles/terrain.png" id="3_cliffs"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7abo3"]
 texture = ExtResource("1_r6pxt")
@@ -1204,6 +1205,64 @@ texture = ExtResource("2_4w162")
 14:14/0 = 0
 14:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, -5, 7, -5, 7, 7, -7, 7)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cliffs"]
+texture = ExtResource("3_cliffs")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+11:14/0 = 0
+11:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -5, -8, -5, 8, -8, 8)
+11:14/0/physics_layer_0/polygon_1/points = PackedVector2Array(-8, -8, 8, -8, 8, -4, -8, -4)
+11:15/0 = 0
+11:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(5, -8, 8, -8, 8, 8, 5, 8)
+11:16/0 = 0
+11:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -5, -8, -5, 8, -8, 8)
+11:17/0 = 0
+11:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -5, -8, -5, 8, -8, 8)
+11:17/0/physics_layer_0/polygon_1/points = PackedVector2Array(-8, 5, 8, 5, 8, 8, -8, 8)
+11:18/0 = 0
+11:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:19/0 = 0
+11:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:22/0 = 0
+12:14/0 = 0
+12:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -4, -8, -4)
+12:17/0 = 0
+12:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 5, 8, 5, 8, 8, -8, 8)
+12:18/0 = 0
+12:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:19/0 = 0
+12:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:22/0 = 0
+13:14/0 = 0
+13:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -4, -8, -4)
+13:14/0/physics_layer_0/polygon_1/points = PackedVector2Array(5, -8, 8, -8, 8, 8, 5, 8)
+13:17/0 = 0
+13:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(5, -8, 8, -8, 8, 8, 5, 8)
+13:17/0/physics_layer_0/polygon_1/points = PackedVector2Array(-8, 5, 8, 5, 8, 8, -8, 8)
+13:18/0 = 0
+13:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:19/0 = 0
+13:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:22/0 = 0
+15:21/0 = 0
+15:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+15:22/0 = 0
+15:23/0 = 0
+15:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -5, -8, -5, 8, -8, 8)
+15:24/0 = 0
+15:24/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -5, -8, -5, 8, -8, 8)
+16:21/0 = 0
+16:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+16:22/0 = 0
+16:23/0 = 0
+16:24/0 = 0
+17:22/0 = 0
+17:23/0 = 0
+17:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(5, -8, 8, -8, 8, 8, 5, 8)
+17:24/0 = 0
+17:24/0/physics_layer_0/polygon_0/points = PackedVector2Array(5, -8, 8, -8, 8, 8, 5, 8)
+
 [resource]
 physics_layer_0/collision_layer = 1
 terrain_set_0/mode = 0
@@ -1215,3 +1274,4 @@ terrain_set_0/terrain_2/name = "stone"
 terrain_set_0/terrain_2/color = Color(0.74509805, 0.74509805, 0.74509805, 1)
 sources/0 = SubResource("TileSetAtlasSource_7abo3")
 sources/1 = SubResource("TileSetAtlasSource_uebnn")
+sources/2 = SubResource("TileSetAtlasSource_cliffs")

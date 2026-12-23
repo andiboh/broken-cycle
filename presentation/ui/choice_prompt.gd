@@ -5,13 +5,12 @@
 #     prompt.ask(tr("UI_INN_QUESTION") % 20, tr("UI_YES"), tr("UI_NO"))
 #     var yes: bool = await prompt.answered
 #
-# Built in code (it is tiny) with the menus' theme. "cancel" answers No.
+# Built in code (it is tiny). "cancel" answers No.
 class_name ChoicePrompt
 extends CanvasLayer
 
 signal answered(yes: bool)
 
-const MenuTheme := preload("res://presentation/ui/menu_theme.tres")
 
 var _panel: PanelContainer
 var _label: Label
@@ -25,7 +24,6 @@ func _init() -> void:
 	visible = false
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.theme = MenuTheme
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 	_panel = PanelContainer.new()

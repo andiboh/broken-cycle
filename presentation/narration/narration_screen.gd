@@ -25,7 +25,7 @@ var _fade: Tween
 @onready var _picture: TextureRect = %Picture
 @onready var _text_label: Label = %TextLabel
 @onready var _title_label: Label = %TitleLabel
-@onready var _next_marker: Label = %NextMarker
+@onready var _next_marker: Control = %NextMarker
 @onready var _skip_button: Button = %SkipButton
 
 

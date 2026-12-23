@@ -28,7 +28,8 @@ Tunnel: a wall of dark crystals that blocks the way, and a small cluster used
 as decoration. `original/story_*.png` (320x120, ids `story_*`) are stand-ins for the
 prologue's illustrations.
 
-`original/ui/` holds the panels, buttons and turn tiles of the battle screen.
+`original/ui/` holds the panels and buttons of every screen, and the turn tiles
+of the battle. `original/cloud.png` is the cloud around the Nest of Winds.
 
 ## Font
 

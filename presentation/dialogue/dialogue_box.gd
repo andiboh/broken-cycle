@@ -18,7 +18,7 @@ var _shown_characters: float = 0.0
 @onready var _portrait: TextureRect = %Portrait
 @onready var _name_label: Label = %NameLabel
 @onready var _text_label: Label = %TextLabel
-@onready var _next_marker: Label = %NextMarker
+@onready var _next_marker: Control = %NextMarker
 
 
 func _ready() -> void:
