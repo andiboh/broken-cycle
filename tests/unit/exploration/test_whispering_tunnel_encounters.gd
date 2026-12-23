@@ -57,7 +57,7 @@ func test_every_creature_can_be_met() -> void:
 
 
 # Nemo walks 80 pixels a second and a step is 16 pixels: 5 steps a second.
-func test_pace_is_one_fight_every_12_to_20_seconds() -> void:
+func test_pace_is_one_fight_every_7_to_12_seconds() -> void:
 	var steps_per_second := 80.0 / FieldPlayer.STEP_LENGTH
-	assert_almost_eq(table.min_steps / steps_per_second, 12.0, 0.5)
-	assert_almost_eq(table.max_steps / steps_per_second, 20.0, 0.5)
+	assert_almost_eq(table.min_steps / steps_per_second, 7.0, 0.5)
+	assert_almost_eq(table.max_steps / steps_per_second, 12.0, 0.5)

@@ -60,5 +60,5 @@ weight = 2
 [resource]
 script = ExtResource("table")
 entries = Array[ExtResource("entry")]([SubResource("Entry_0"), SubResource("Entry_1"), SubResource("Entry_2"), SubResource("Entry_3"), SubResource("Entry_4"), SubResource("Entry_5"), SubResource("Entry_6"), SubResource("Entry_7"), SubResource("Entry_8")])
-min_steps = 60
-max_steps = 100
+min_steps = 35
+max_steps = 60

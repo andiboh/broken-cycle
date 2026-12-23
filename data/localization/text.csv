@@ -184,7 +184,7 @@ ELEMENT_ICE,Ice,Ghiaccio
 ELEMENT_LIGHTNING,Lightning,Fulmine
 ELEMENT_WIND,Wind,Vento
 ELEMENT_EARTH,Earth,Terra
-ELEMENT_PRIMORDIAL,Primordial,Primordiale
+ELEMENT_PRIMORDIAL,???,???
 ELEMENT_ANTI,Anti-element,Anti-elemento
 UI_DEFEND,Defend,Difendi
 UI_TECHNIQUES,Techniques,Tecniche
@@ -304,6 +304,7 @@ DLG_BRENNA_NIGHT_NAME_OUTSIDE_1,Bram and Lin are waiting outside. Time to go.,Br
 DLG_BRENNA_EAST_CLOSED_STAY_1,Not now. First I want to understand what's happening here.,Non adesso. Prima voglio capire cosa succede qui.
 DLG_BRENNA_DOOR_CLOSED_LOCKED_1,It's closed.,È chiusa.
 DLG_BRENNA_POTION_1_FOUND_1,Found behind the house: Potion.,Trovata dietro la casa: Pozione.
+DLG_BRENNA_HOUSE_POTION_FOUND_1,"In the cupboard, behind the jars: Potion.","Nella credenza, dietro i barattoli: Pozione."
 DLG_BRENNA_POTION_2_FOUND_1,Found among the bushes: Potion.,Trovata tra i cespugli: Pozione.
 DLG_BRENNA_HERALD_NIGHT_1,"The sign shows up on the hand. A light, at sunset. Beautiful enough to scare you.","Il segno compare sulla mano. Una luce, al tramonto. Bella da far paura."
 DLG_BRENNA_HERALD_MORNING_1,"Safe travels! And come back, all right?","Buon viaggio! E tornate, eh."
@@ -325,20 +326,21 @@ TIP_B1_DEFEND_RULE,"Defend: no attack this turn, but until your next turn you ta
 TIP_B2_TIMELINE_LINE,That thing is slow. Look up: you can see who moves next.,Quel coso è lento. Guarda in alto: si vede chi tocca dopo.
 TIP_B2_TIMELINE_RULE,The row at the top shows the next turns. Whoever is faster acts more often.,La fila in alto mostra i prossimi turni. Chi è più veloce agisce più spesso.
 TIP_B2_PRIMORDIAL_LINE,This light... I can use it.,Questa luce... posso usarla.
-TIP_B2_PRIMORDIAL_RULE,Techniques cost combo points: every Attack gives 1. The Primordial Spark is resisted by no one.,Le Tecniche costano punti combo: ogni Attacco ne dà 1. La Scintilla primordiale non è respinta da nessuno.
+TIP_B2_PRIMORDIAL_RULE,Techniques cost combo points: every Attack gives 1. The Spark is resisted by no one.,Le Tecniche costano punti combo: ogni Attacco ne dà 1. La Scintilla non è respinta da nessuno.
 TIP_B2_RESISTED_LINE,No use: it's like hitting rock.,Niente da fare: è come colpire la roccia.
 TIP_B2_RESISTED_RULE,"RESISTS: this enemy shrugs off some attacks. Half damage, and its guard barely drops.","RESISTE: questo nemico respinge certi colpi. Danni dimezzati, e la sua guardia quasi non scende."
 TIP_B2_BREACH_LINE,"It's reeling! Now, all together!","Barcolla! Adesso, tutti addosso!"
 TIP_B2_BREACH_RULE,BREACH! The guard is broken: the enemy loses its next turn and takes more damage.,VARCO! La guardia è rotta: il nemico salta il prossimo turno e subisce più danni.
 ENEMY_BLACKFROST_CRAWLER_NAME,Blackfrost Crawler,Strisciante del Blackfrost
 ENEMY_BLACKFROST_BRUTE_NAME,Blackfrost Brute,Bruto del Blackfrost
-SKILL_NEMO_PRIMORDIAL_SPARK_NAME,Primordial Spark,Scintilla primordiale
+SKILL_NEMO_PRIMORDIAL_SPARK_NAME,Spark,Scintilla
 SKILL_NEMO_PRIMORDIAL_SPARK_DESC,A light nobody can name. No enemy resists it.,Una luce che nessuno sa nominare. Nessun nemico la respinge.
 CHAR_BRENNA_CHIEF,Village chief,Capo villaggio
 CHAR_VILLAGER,Villager,Abitante
 CHAR_CHILD,Child,Bambino
 CHAR_OLD_WOMAN,Old woman,Anziana
 CHAR_HERALD,Lad,Ragazzo
+LOCATION_CAVE_MEADOW,Sunset Meadow,Prato del tramonto
 LOCATION_BRENNA,Brenna,Brenna
 LOCATION_BRENNA_BROTHERS_HOUSE,Bram and Lin's house,Casa di Bram e Lin
 UI_OK,OK,OK

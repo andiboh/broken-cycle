@@ -15,8 +15,12 @@ const CATEGORY_ORDER: Array[ItemData.Category] = [
 	ItemData.Category.KEY_ITEM,
 ]
 
+const HEALED_COLOR := Color(0.6, 2.0, 0.7)
+
 # The potion being used, while choosing who drinks it. Null = item list.
 var _chosen: ItemData
+# Who has just been healed: their line lights up green for a moment.
+var _just_healed: StringName = &""
 
 
 func title_key() -> String:
@@ -70,7 +74,10 @@ func _build_ally_list() -> void:
 			Progression.current_hp(member, database),
 			Progression.max_hp(member, database),
 		]
-		add_button(self, text, _on_ally_pressed.bind(member.id))
+		var button := add_button(self, text, _on_ally_pressed.bind(member.id))
+		if member.id == _just_healed:
+			button.create_tween().tween_property(button, "modulate", Color.WHITE, 0.8).from(HEALED_COLOR)
+	_just_healed = &""
 	add_button(self, tr("UI_BACK"), go_back)
 
 
@@ -93,6 +100,7 @@ func _on_ally_pressed(member_id: StringName) -> void:
 	var message := tr("UI_NOT_USABLE_HERE")
 	match ItemUse.check(state, member_id, _chosen, database):
 		ItemUse.Check.OK:
+			_just_healed = member_id
 			message = tr("LOG_HEALED") % [who, ItemUse.use(state, member_id, _chosen, database)]
 		ItemUse.Check.HP_FULL:
 			message = tr("UI_HP_ALREADY_FULL") % who

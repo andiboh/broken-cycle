@@ -53,6 +53,9 @@ const FORM_COLORS: Dictionary[Element.Type, Color] = {
 	Element.Type.EARTH: Color(0.95, 0.75, 0.45),
 	Element.Type.PRIMORDIAL: Color(1, 1, 1),
 }
+# Healing is always this green, whoever gets it.
+const HEAL_COLOR := Color(0.55, 1.0, 0.55)
+const HEAL_LIGHT_COLOR := Color(0.7, 1.7, 0.8)
 const FormGlowShader := preload("res://presentation/battle/form_glow.gdshader")
 
 # Battler sheets (Time Fantasy side-view battlers): 3 frames per row,
@@ -345,8 +348,32 @@ func show_damage(amount: int) -> void:
 	flash.tween_property(_sprite, "modulate", DAMAGE_FLASH_COLOR, 0.08)
 	flash.tween_property(_sprite, "modulate", Color.WHITE, 0.2)
 
-	# The number jumps up, falls back, then fades.
-	var number := _floating_label(str(amount), Color.WHITE, 24)
+	_show_number(str(amount), Color.WHITE)
+
+
+# Healing: a soft green light on the body, sparks rising, a green number.
+# At full HP nothing was given back: no number, only the bars are redrawn.
+func show_heal(amount: int) -> void:
+	refresh()
+	if amount <= 0:
+		return
+	var light := create_tween()
+	light.tween_property(_sprite, "modulate", HEAL_LIGHT_COLOR, 0.2)
+	light.tween_property(_sprite, "modulate", Color.WHITE, 0.6)
+
+	var sparks := _make_aura(HEAL_COLOR)
+	sparks.show_behind_parent = false
+	sparks.one_shot = true
+	sparks.explosiveness = 0.5
+	_sprite.add_child(sparks)
+	sparks.emitting = true
+	sparks.finished.connect(sparks.queue_free)
+	_show_number("+%d" % amount, HEAL_COLOR)
+
+
+# A big number over the fighter: it jumps up, falls back, then fades.
+func _show_number(text: String, color: Color) -> void:
+	var number := _floating_label(text, color, 24)
 	number.add_theme_font_size_override("font_size", 32)
 	var top := number.position.y
 	var jump := create_tween()

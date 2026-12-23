@@ -18,7 +18,8 @@ dialogue = ExtResource("e1")
 script = ExtResource("e2")
 actor_id = &"bram_home"
 color = Color(0.85, 0.62, 0.25, 1)
-seconds = 1.2
+seconds = 1.6
+hold_seconds = 4.0
 sparks = 20
 run_in_parallel = true
 
@@ -26,7 +27,8 @@ run_in_parallel = true
 script = ExtResource("e2")
 actor_id = &"lin_home"
 color = Color(0.55, 0.95, 0.6, 1)
-seconds = 1.2
+seconds = 1.6
+hold_seconds = 4.0
 sparks = 20
 run_in_parallel = true
 
@@ -34,8 +36,9 @@ run_in_parallel = true
 script = ExtResource("e2")
 actor_id = &"nemo"
 color = Color(1, 0.92, 0.7, 1)
-seconds = 0.6
-sparks = 6
+seconds = 1.4
+hold_seconds = 1.6
+sparks = 10
 
 [sub_resource type="Resource" id="Resource_s4"]
 script = ExtResource("e3")

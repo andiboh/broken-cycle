@@ -32,6 +32,8 @@ const ShopScreenScene := preload("res://presentation/shop/shop_screen.tscn")
 # A night at the inn: how long the screen takes to go dark, and stays dark.
 const INN_FADE_SECONDS := 0.8
 const INN_NIGHT_SECONDS := 1.0
+# How far the light of a long glow reaches, in pixels.
+const EFFECT_LIGHT_RADIUS := 44.0
 # How long the automatic tidy-up at the end of a cutscene lasts.
 const TIDY_UP_SECONDS := 0.5
 
@@ -121,7 +123,7 @@ func _on_step_started(step: CutsceneStep) -> void:
 		if player is Node2D:
 			Game.state.field_position = player.position
 			Game.state.has_field_position = true
-		Game.start_battle(step.battle, runner.cutscene, runner.step_index)
+		_enter_battle(step)
 	elif step is OpenShopStep:
 		_open_shop(step)
 	elif step is InnStep:
@@ -142,6 +144,16 @@ func _on_step_started(step: CutsceneStep) -> void:
 	else:
 		push_warning("CutsceneDirector: unknown step %s, skipping it." % step)
 		_step_done.call_deferred()
+
+
+# The way into the fight first, then the battle screen. The scene may leave
+# the screen dark on purpose: then there is no picture to dissolve.
+func _enter_battle(step: BattleStep) -> void:
+	if not screen_fade.is_covering():
+		var transition := BattleTransition.new()
+		add_child(transition)
+		await transition.play()
+	Game.start_battle(step.battle, runner.cutscene, runner.step_index)
 
 
 # The shop window is made the first time a merchant opens it, so maps
@@ -285,13 +297,30 @@ func _play_effect(step: EffectStep) -> void:
 	sparks.initial_velocity_max = 30.0
 	sparks.color = step.color
 	actor.add_child(sparks)
+	if step.hold_seconds > 0.0:
+		# A long glow: the sparks keep rising instead of bursting out once.
+		sparks.one_shot = false
+		sparks.explosiveness = 0.0
 	sparks.emitting = true
 	sparks.finished.connect(sparks.queue_free)
 
 	var normal := actor.modulate
 	var tween := create_tween()
 	tween.tween_property(actor, "modulate", normal.lerp(step.color * 1.6, 0.6), step.seconds * 0.3)
-	tween.tween_property(actor, "modulate", normal, step.seconds * 0.7)
+	if step.hold_seconds > 0.0:
+		var light := SoftLight.make(EFFECT_LIGHT_RADIUS, step.color)
+		light.position = sparks.position
+		light.energy = 0.0
+		actor.add_child(light)
+		tween.parallel().tween_property(light, "energy", 1.2, step.seconds * 0.3)
+		tween.tween_interval(step.hold_seconds)
+		# From here the sparks still in the air finish, no new ones start.
+		tween.tween_callback(sparks.set_emitting.bind(false))
+		tween.tween_property(light, "energy", 0.0, step.seconds * 0.7)
+		tween.parallel().tween_property(actor, "modulate", normal, step.seconds * 0.7)
+		tween.tween_callback(light.queue_free)
+	else:
+		tween.tween_property(actor, "modulate", normal, step.seconds * 0.7)
 	if step.run_in_parallel:
 		_step_done.call_deferred()
 	else:

@@ -11,6 +11,9 @@ extends CutsceneStep
 @export var color: Color = Color(1, 0.9, 0.6)
 # How long the glow lasts.
 @export var seconds: float = 0.8
+# The glow stays at its brightest for this long before fading, with sparks
+# rising all the while and a light around the character. 0 = a quick pulse.
+@export var hold_seconds: float = 0.0
 # How many sparks (a small pulse: 6; a big burst: 40).
 @export var sparks: int = 16
 # true = the scene goes on at once, while the effect plays (two characters

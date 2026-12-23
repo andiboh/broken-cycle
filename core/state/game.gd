@@ -18,6 +18,8 @@ const LOCATION_SCENES: Dictionary[StringName, String] = {
 	&"test_clearing": "res://presentation/exploration/test_clearing.tscn",
 	# Chapter I. The game starts in the cave where Nemo wakes up.
 	&"nameless_cave": "res://presentation/exploration/maps/nameless_cave.tscn",
+	# The small meadow between the cave and the village: no fights there.
+	&"cave_meadow": "res://presentation/exploration/maps/cave_meadow.tscn",
 	# Brenna, the village of Bram and Lin, and their house.
 	&"brenna": "res://presentation/exploration/maps/brenna.tscn",
 	&"brenna_brothers_house": "res://presentation/exploration/maps/brenna_brothers_house.tscn",

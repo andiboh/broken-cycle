@@ -14,11 +14,27 @@ extends Area2D
 @export var sprite_id: StringName = &""
 # true = the picture fades in and out gently, to catch the eye.
 @export var glints: bool = false
+# More than 0 = the thing also gives off light that breathes with the glint:
+# impossible to miss in a dark place. The number is the radius in pixels.
+@export var light_radius: float = 0.0
+@export var light_color: Color = Color(1, 0.9, 0.6)
 @export var cutscenes: Array[CutsceneData] = []
 @export var appears_if_flag: StringName = &""
 @export var gone_if_flag: StringName = &""
 
+# How bright the glint is now, 0 to 1: it moves the picture and its light together.
+var glow: float = 1.0:
+	set(value):
+		glow = value
+		if _sprite != null:
+			_sprite.modulate.a = value
+		if _light != null:
+			_light.energy = LIGHT_ENERGY * value
+
+const LIGHT_ENERGY := 1.6
+
 var _sprite: Sprite2D
+var _light: PointLight2D
 
 
 func _ready() -> void:
@@ -26,10 +42,24 @@ func _ready() -> void:
 		_sprite = Sprite2D.new()
 		_sprite.texture = AssetRegistry.get_asset(sprite_id) as Texture2D
 		add_child(_sprite)
+		if light_radius > 0.0:
+			_add_light()
 		if glints:
 			var tween := create_tween().set_loops()
-			tween.tween_property(_sprite, "modulate:a", 0.35, 0.8)
-			tween.tween_property(_sprite, "modulate:a", 1.0, 0.8)
+			tween.tween_property(self, "glow", 0.35, 0.8)
+			tween.tween_property(self, "glow", 1.0, 0.8)
+
+
+func _add_light() -> void:
+	_light = SoftLight.make(light_radius, light_color)
+	_light.energy = LIGHT_ENERGY
+	add_child(_light)
+	# Unshaded = the picture keeps its own colours, whatever the darkness of
+	# the map (CanvasModulate) does to everything around it.
+	var own_light := CanvasItemMaterial.new()
+	own_light.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	_sprite.material = own_light
+	_sprite.scale = Vector2(2, 2)
 
 
 func get_cutscene(state: GameState) -> CutsceneData:

@@ -95,12 +95,12 @@ func test_brenna_is_a_place_of_the_game() -> void:
 	assert_eq(Game.LOCATION_SCENES[&"brenna_brothers_house"], HouseFile.resource_path)
 
 
-func test_the_cave_leads_to_brenna() -> void:
+func test_the_cave_leads_to_brenna_through_the_meadow() -> void:
 	var cave := _open(CaveFile)
 	var exit: MapExit = cave.get_node("ExitToOutside")
-	assert_eq(exit.target_location, &"brenna")
+	assert_eq(exit.target_location, &"cave_meadow")
 	var brenna := _open(BrennaFile)
-	assert_not_null(brenna.find_entry(exit.target_entry), "Brenna has the arrival spot of the cave.")
+	assert_not_null(brenna.find_entry(&"from_meadow"), "Brenna has the arrival spot of the meadow.")
 
 
 func test_arriving_a_villager_points_to_the_square_once() -> void:

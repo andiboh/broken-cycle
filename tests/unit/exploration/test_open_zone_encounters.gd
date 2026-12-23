@@ -1,7 +1,7 @@
 # Checks the data of the open zone after Brenna against what was decided
 # with Andrea (17 Dec 2026): three corrupted animals (Earth, Lightning,
 # Wind), a rare pack leader, an even rarer Blackfrost hunter, and a
-# medium pace of about one fight every 12-20 seconds of walking.
+# pace of about one fight every 7-12 seconds of walking.
 #
 # If a number here is changed on purpose while balancing, change the test
 # too: it exists to catch ACCIDENTAL changes.
@@ -62,11 +62,12 @@ func test_rare_enemies_pay_more_than_the_common_ones() -> void:
 
 
 # Nemo walks 80 pixels a second and a step is 16 pixels: 5 steps a second.
-# 12-20 seconds of walking = 60-100 steps.
-func test_pace_is_one_fight_every_12_to_20_seconds() -> void:
+# 7-12 seconds of walking = 35-60 steps (raised on 23 Dec 2026, after
+# Andrea's first playthrough: fights were too rare).
+func test_pace_is_one_fight_every_7_to_12_seconds() -> void:
 	var steps_per_second := 80.0 / FieldPlayer.STEP_LENGTH
-	assert_almost_eq(table.min_steps / steps_per_second, 12.0, 0.5)
-	assert_almost_eq(table.max_steps / steps_per_second, 20.0, 0.5)
+	assert_almost_eq(table.min_steps / steps_per_second, 7.0, 0.5)
+	assert_almost_eq(table.max_steps / steps_per_second, 12.0, 0.5)
 
 
 # The weighted choice of the encounter system, run many times with a fixed
