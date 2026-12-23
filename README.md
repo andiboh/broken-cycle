@@ -79,7 +79,7 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 - [x] Battle presentation with pixel art: a layered backdrop for every place, animated monsters, turn order with faces, command and party panels
 - [x] Game state and save system (party, story flags, JSON saves)
 - [x] Exploration: free movement on tile maps, random encounters by distance walked
-- [x] Dialogue: text box with name and portrait, dialogues as data, story flags
+- [x] Dialogue: text box with name and portrait (the four main characters have their own face), dialogues as data, story flags
 - [x] Cutscenes: steps as data (walk, wait, talk, set a flag), play-once scenes
 - [ ] Chapter I, built first as a rough playable skeleton (complete, from the prologue to the end screen), then polished:
   - [x] The opening cave

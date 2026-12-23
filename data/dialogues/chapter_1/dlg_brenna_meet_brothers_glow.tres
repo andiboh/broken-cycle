@@ -7,51 +7,61 @@
 script = ExtResource("1_line")
 speaker_key = "CHAR_LIN_NAME"
 text_key = "DLG_BRENNA_MEET_BROTHERS_GLOW_1"
+portrait_id = &"portrait_lin"
 
 [sub_resource type="Resource" id="Resource_l1"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_BRAM_NAME"
 text_key = "DLG_BRENNA_MEET_BROTHERS_GLOW_2"
+portrait_id = &"portrait_bram"
 
 [sub_resource type="Resource" id="Resource_l2"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_LIN_NAME"
 text_key = "DLG_BRENNA_MEET_BROTHERS_GLOW_3"
+portrait_id = &"portrait_lin"
 
 [sub_resource type="Resource" id="Resource_l3"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_UNKNOWN_NAME"
 text_key = "DLG_BRENNA_MEET_BROTHERS_GLOW_4"
+portrait_id = &"portrait_nemo"
 
 [sub_resource type="Resource" id="Resource_l4"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_LIN_NAME"
 text_key = "DLG_BRENNA_MEET_BROTHERS_GLOW_5"
+portrait_id = &"portrait_lin"
 
 [sub_resource type="Resource" id="Resource_l5"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_BRAM_NAME"
 text_key = "DLG_BRENNA_MEET_BROTHERS_GLOW_6"
+portrait_id = &"portrait_bram"
 
 [sub_resource type="Resource" id="Resource_l6"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_UNKNOWN_NAME"
 text_key = "DLG_BRENNA_MEET_BROTHERS_GLOW_7"
+portrait_id = &"portrait_nemo"
 
 [sub_resource type="Resource" id="Resource_l7"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_BRAM_NAME"
 text_key = "DLG_BRENNA_MEET_BROTHERS_GLOW_8"
+portrait_id = &"portrait_bram"
 
 [sub_resource type="Resource" id="Resource_l8"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_BRAM_NAME"
 text_key = "DLG_BRENNA_MEET_BROTHERS_GLOW_9"
+portrait_id = &"portrait_bram"
 
 [sub_resource type="Resource" id="Resource_l9"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_LIN_NAME"
 text_key = "DLG_BRENNA_MEET_BROTHERS_GLOW_10"
+portrait_id = &"portrait_lin"
 
 [resource]
 script = ExtResource("2_data")

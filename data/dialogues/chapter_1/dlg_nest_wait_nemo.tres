@@ -7,6 +7,7 @@
 script = ExtResource("1_line")
 speaker_key = "CHAR_NEMO_NAME"
 text_key = "DLG_NEST_WAIT_NEMO_1"
+portrait_id = &"portrait_nemo"
 
 [resource]
 script = ExtResource("2_data")

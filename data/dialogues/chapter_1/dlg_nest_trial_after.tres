@@ -17,6 +17,7 @@ text_key = "DLG_NEST_TRIAL_7"
 script = ExtResource("1_line")
 speaker_key = "CHAR_LIN_NAME"
 text_key = "DLG_NEST_TRIAL_8"
+portrait_id = &"portrait_lin"
 
 [sub_resource type="Resource" id="Resource_l3"]
 script = ExtResource("1_line")

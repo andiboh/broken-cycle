@@ -11,6 +11,7 @@ text_key = "DLG_CAVE_FRAGMENT_2"
 script = ExtResource("1_line")
 speaker_key = "CHAR_UNKNOWN_NAME"
 text_key = "DLG_CAVE_FRAGMENT_3"
+portrait_id = &"portrait_nemo"
 
 [resource]
 script = ExtResource("2_data")

@@ -15,6 +15,7 @@ var runner: DialogueRunner
 var _shown_characters: float = 0.0
 
 @onready var _box: Control = %Box
+@onready var _portrait_frame: Control = %PortraitFrame
 @onready var _portrait: TextureRect = %Portrait
 @onready var _name_label: Label = %NameLabel
 @onready var _text_label: Label = %TextLabel
@@ -78,8 +79,8 @@ func _on_line_started(line: DialogueLine) -> void:
 	_box.visible = true
 	_name_label.text = tr(line.speaker_key) if line.speaker_key != "" else ""
 	_name_label.visible = line.speaker_key != ""
-	_portrait.visible = line.portrait_id != &""
-	if _portrait.visible:
+	_portrait_frame.visible = line.portrait_id != &""
+	if _portrait_frame.visible:
 		_portrait.texture = AssetRegistry.get_asset(line.portrait_id) as Texture2D
 	_text_label.text = tr(line.text_key)
 	_shown_characters = 0.0

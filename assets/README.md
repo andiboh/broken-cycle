@@ -31,6 +31,14 @@ prologue's illustrations.
 `original/ui/` holds the panels and buttons of every screen, and the turn tiles
 of the battle. `original/cloud.png` is the cloud around the Nest of Winds.
 
+## Portraits
+
+`portraits/` holds the faces of the dialogue box: 64x64 pixels, transparent
+background, few flat colours (ids `portrait_nemo`, `portrait_bram`,
+`portrait_lin`, `portrait_vesh`). They were generated for this project and then
+retouched by hand, so they are tracked in git. A dialogue line picks one with
+`portrait_id`.
+
 ## Font
 
 `fonts/broken_cycle_pixel.ttf` is Jersey 10 (SIL Open Font License, see

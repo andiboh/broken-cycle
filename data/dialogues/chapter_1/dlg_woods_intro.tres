@@ -7,26 +7,31 @@
 script = ExtResource("1_line")
 speaker_key = "CHAR_LIN_NAME"
 text_key = "DLG_WOODS_INTRO_1"
+portrait_id = &"portrait_lin"
 
 [sub_resource type="Resource" id="Resource_l1"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_BRAM_NAME"
 text_key = "DLG_WOODS_INTRO_2"
+portrait_id = &"portrait_bram"
 
 [sub_resource type="Resource" id="Resource_l2"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_LIN_NAME"
 text_key = "DLG_WOODS_INTRO_3"
+portrait_id = &"portrait_lin"
 
 [sub_resource type="Resource" id="Resource_l3"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_BRAM_NAME"
 text_key = "DLG_WOODS_INTRO_4"
+portrait_id = &"portrait_bram"
 
 [sub_resource type="Resource" id="Resource_l4"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_NEMO_NAME"
 text_key = "DLG_WOODS_INTRO_5"
+portrait_id = &"portrait_nemo"
 
 [resource]
 script = ExtResource("2_data")

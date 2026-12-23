@@ -108,5 +108,9 @@ entries = Dictionary[StringName, String]({
 &"field_home_window": "res://assets/atlas/home_window.tres",
 &"field_home_plant": "res://assets/atlas/home_plant.tres",
 &"ui_next": "res://assets/original/ui/next.png",
-&"backdrop_title": "res://data/backdrops/title.tres"
+&"backdrop_title": "res://data/backdrops/title.tres",
+&"portrait_nemo": "res://assets/portraits/nemo.png",
+&"portrait_bram": "res://assets/portraits/bram.png",
+&"portrait_lin": "res://assets/portraits/lin.png",
+&"portrait_vesh": "res://assets/portraits/vesh.png"
 })

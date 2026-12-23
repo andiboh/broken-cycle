@@ -7,11 +7,13 @@
 script = ExtResource("1_line")
 speaker_key = "CHAR_LIN_NAME"
 text_key = "DLG_NEST_ARRIVAL_1"
+portrait_id = &"portrait_lin"
 
 [sub_resource type="Resource" id="Resource_l1"]
 script = ExtResource("1_line")
 speaker_key = "CHAR_BRAM_NAME"
 text_key = "DLG_NEST_ARRIVAL_2"
+portrait_id = &"portrait_bram"
 
 [resource]
 script = ExtResource("2_data")
