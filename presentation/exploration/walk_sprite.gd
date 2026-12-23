@@ -20,6 +20,10 @@ const ROWS := 4
 const WALK_CYCLE: Array[int] = [0, 1, 2, 1]
 const STAND_COLUMN := 1
 const FRAMES_PER_SECOND := 8.0
+# Sheets come in different sizes (a wolf is wider, a brute is taller), but the
+# feet always touch the last line of the frame: this many pixels below the
+# point where the character "is" on the map.
+const FEET_BELOW_ORIGIN := 6.0
 
 var facing: Facing = Facing.DOWN
 
@@ -37,6 +41,8 @@ func use_asset(sprite_id: StringName) -> void:
 		and texture.get_height() % ROWS == 0 and texture.get_height() >= 64
 	hframes = COLUMNS if _is_sheet else 1
 	vframes = ROWS if _is_sheet else 1
+	if _is_sheet:
+		offset.y = FEET_BELOW_ORIGIN - texture.get_height() / float(ROWS) / 2.0
 	_show_frame(STAND_COLUMN)
 
 

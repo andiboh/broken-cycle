@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="BackdropData" format=3]
+
+[ext_resource type="Script" path="res://presentation/battle/backdrop/backdrop_data.gd" id="data"]
+[ext_resource type="Script" path="res://presentation/battle/backdrop/backdrop_layer.gd" id="layer"]
+
+[sub_resource type="Resource" id="mountains"]
+script = ExtResource("layer")
+baseline_y = 48.0
+ridge_color = Color(0.55, 0.68, 0.8, 1)
+ridge_height = 40.0
+ridge_wave = 110.0
+ridge_is_sharp = true
+mist = Color(0.95, 0.9, 0.78, 0.55)
+depth = 0.05
+
+[sub_resource type="Resource" id="far_hills"]
+script = ExtResource("layer")
+baseline_y = 50.0
+ridge_color = Color(0.42, 0.62, 0.5, 1)
+ridge_height = 24.0
+ridge_wave = 140.0
+mist = Color(0.95, 0.92, 0.7, 0.25)
+depth = 0.2
+
+[sub_resource type="Resource" id="near_hills"]
+script = ExtResource("layer")
+baseline_y = 52.0
+ridge_color = Color(0.27, 0.48, 0.3, 1)
+ridge_height = 13.0
+ridge_wave = 90.0
+depth = 0.4
+
+[sub_resource type="Resource" id="far_trees"]
+script = ExtResource("layer")
+picture_ids = Array[StringName]([&"field_tree_autumn", &"field_tree_small_pine"])
+baseline_y = 56.0
+positions = PackedFloat32Array(30, 58, 120, 190, 206, 270, 300)
+tint = Color(0.78, 0.85, 0.85, 1)
+depth = 0.6
+
+[sub_resource type="Resource" id="near_trees"]
+script = ExtResource("layer")
+picture_ids = Array[StringName]([&"field_tree_autumn"])
+baseline_y = 66.0
+positions = PackedFloat32Array(8, 84, 232, 314)
+tint = Color(0.95, 0.95, 0.92, 1)
+depth = 0.85
+
+[sub_resource type="Resource" id="bushes"]
+script = ExtResource("layer")
+picture_ids = Array[StringName]([&"field_bush_green"])
+baseline_y = 68.0
+positions = PackedFloat32Array(46, 140, 262)
+tint = Color(0.9, 0.92, 0.8, 1)
+depth = 0.9
+
+[resource]
+script = ExtResource("data")
+layers = Array[ExtResource("layer")]([SubResource("mountains"), SubResource("far_hills"), SubResource("near_hills"), SubResource("far_trees"), SubResource("near_trees"), SubResource("bushes")])
+sky_top = Color(0.36, 0.62, 0.86, 1)
+sky_bottom = Color(1, 0.93, 0.76, 1)
+random_seed = 3
+horizon_y = 50.0
+ground_rows = Array[Vector2i]([Vector2i(8, 1), Vector2i(6, 1), Vector2i(5, 1), Vector2i(3, 1)])
+ground_tint = Color(0.82, 0.82, 0.66, 1)
+detail_cells = Array[Vector2i]([Vector2i(1, 2), Vector2i(9, 2), Vector2i(17, 3), Vector2i(18, 3), Vector2i(19, 3), Vector2i(14, 3)])
+detail_chance = 0.1
+ray_color = Color(1, 0.9, 0.6, 0.1)
+vignette = Color(0.1, 0.06, 0.08, 0.45)
+particle_amount = 18
+particle_color = Color(1, 0.75, 0.4, 0.9)
+particle_velocity = Vector2(14, 5)

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BattlerLook" format=3]
+
+[ext_resource type="Script" path="res://presentation/battle/battler_look.gd" id="look"]
+[ext_resource type="Texture2D" path="res://assets/time_fantasy/monsters/blighted_boar.png" id="picture"]
+
+[resource]
+script = ExtResource("look")
+picture = ExtResource("picture")

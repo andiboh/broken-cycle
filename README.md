@@ -76,7 +76,7 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
 - [x] Data format (characters, enemies, skills, localization)
 - [x] Battle logic, testable without graphics (turn timeline, damage, guard and Stagger, scripted defeats)
 - [x] First playable battle screen (placeholder graphics)
-- [ ] Battle presentation with pixel art, effects and the full mechanics
+- [x] Battle presentation with pixel art: a layered backdrop for every place, animated monsters, turn order with faces, command and party panels
 - [x] Game state and save system (party, story flags, JSON saves)
 - [x] Exploration: free movement on tile maps, random encounters by distance walked
 - [x] Dialogue: text box with name and portrait, dialogues as data, story flags
@@ -90,7 +90,7 @@ The first goal is a complete, playable first chapter (about 1–2 hours): a narr
   - [x] Lin's shrine, the Nest of Winds: the map, the arrival where Lin goes on alone, the trial against his echo, the first transformation and the way back
   - [x] The final battle at the shrine and the end of the chapter
   - [x] The narrated prologue, with stand-in illustrations
-  - [ ] Polish: dialogue, art, enemy sprites and battle backgrounds, shop interiors, balance
+  - [ ] Polish: dialogue, art, shop interiors, balance
 - [x] Links between maps: exits you walk into, named arrival spots, scenes that end on another map, a fade around every trip, the autosave on arrival
 - [x] Richer cutscenes: camera moves, fades, characters turning, appearing and leaving, companions joining, gifts, steps that depend on story flags, scenes that start when a map opens
 - [x] Battles in the story: battles started by cutscenes, HP that carry over, Game Over (random encounters: back to the last save; story battles and bosses: Retry too), autosave when entering a new place

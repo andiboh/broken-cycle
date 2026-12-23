@@ -19,8 +19,8 @@ func test_shows_one_view_per_fighter() -> void:
 
 
 func test_timeline_is_filled() -> void:
-	# The title label plus the upcoming turns.
-	assert_eq(scene.get_node("%TimelineBar").get_child_count(), Battle.TIMELINE_PREVIEW_LENGTH + 1)
+	# One face per upcoming turn.
+	assert_eq(scene.get_node("%TimelineBar").get_child_count(), Battle.TIMELINE_PREVIEW_LENGTH)
 
 
 func test_a_whole_battle_can_be_played() -> void:

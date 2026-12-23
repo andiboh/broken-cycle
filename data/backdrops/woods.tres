@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="BackdropData" format=3]
+
+[ext_resource type="Script" path="res://presentation/battle/backdrop/backdrop_data.gd" id="data"]
+[ext_resource type="Script" path="res://presentation/battle/backdrop/backdrop_layer.gd" id="layer"]
+
+[sub_resource type="Resource" id="far"]
+script = ExtResource("layer")
+picture_ids = Array[StringName]([&"field_tree_pine", &"field_tree_small_pine", &"field_tree_oak"])
+baseline_y = 44.0
+spacing = 15.0
+jitter = 5.0
+tint = Color(0.3, 0.52, 0.6, 1)
+mist = Color(0.62, 0.86, 0.74, 0.6)
+depth = 0.15
+
+[sub_resource type="Resource" id="middle"]
+script = ExtResource("layer")
+picture_ids = Array[StringName]([&"field_tree_pine", &"field_tree_oak"])
+baseline_y = 52.0
+spacing = 25.0
+jitter = 8.0
+tint = Color(0.45, 0.68, 0.68, 1)
+mist = Color(0.6, 0.85, 0.65, 0.28)
+depth = 0.4
+
+[sub_resource type="Resource" id="near"]
+script = ExtResource("layer")
+picture_ids = Array[StringName]([&"field_tree_oak", &"field_tree_pine"])
+baseline_y = 60.0
+positions = PackedFloat32Array(62, 84, 128, 206, 238, 262)
+tint = Color(0.8, 0.9, 0.86, 1)
+depth = 0.75
+
+[sub_resource type="Resource" id="bushes"]
+script = ExtResource("layer")
+picture_ids = Array[StringName]([&"field_bush_green"])
+baseline_y = 64.0
+positions = PackedFloat32Array(44, 106, 150, 184, 222, 280)
+tint = Color(0.8, 0.92, 0.85, 1)
+depth = 0.85
+
+[sub_resource type="Resource" id="log"]
+script = ExtResource("layer")
+picture_ids = Array[StringName]([&"field_log_fallen"])
+baseline_y = 72.0
+positions = PackedFloat32Array(168)
+depth = 0.9
+
+[sub_resource type="Resource" id="giants"]
+script = ExtResource("layer")
+picture_ids = Array[StringName]([&"field_tree_giant"])
+baseline_y = 78.0
+positions = PackedFloat32Array(6, 312)
+tint = Color(0.62, 0.74, 0.76, 1)
+depth = 1.0
+
+[resource]
+script = ExtResource("data")
+sky_top = Color(0.16, 0.36, 0.42, 1)
+sky_bottom = Color(0.8, 0.95, 0.72, 1)
+layers = Array[ExtResource("layer")]([SubResource("far"), SubResource("middle"), SubResource("near"), SubResource("bushes"), SubResource("log"), SubResource("giants")])
+random_seed = 7
+horizon_y = 50.0
+ground_rows = Array[Vector2i]([Vector2i(9, 1), Vector2i(7, 1), Vector2i(5, 1), Vector2i(3, 1)])
+ground_tint = Color(0.62, 0.76, 0.76, 1)
+detail_cells = Array[Vector2i]([Vector2i(1, 2), Vector2i(4, 2), Vector2i(9, 2), Vector2i(10, 2), Vector2i(12, 2), Vector2i(18, 3)])
+detail_chance = 0.09
+ray_color = Color(1, 0.96, 0.66, 0.2)
+vignette = Color(0.02, 0.06, 0.12, 0.6)
+particle_amount = 26
+particle_color = Color(1, 0.98, 0.7, 0.85)
+particle_velocity = Vector2(5, -3)

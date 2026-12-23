@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="BackdropData" format=3]
+
+[ext_resource type="Script" path="res://presentation/battle/backdrop/backdrop_data.gd" id="data"]
+[ext_resource type="Script" path="res://presentation/battle/backdrop/backdrop_layer.gd" id="layer"]
+
+[sub_resource type="Resource" id="hills"]
+script = ExtResource("layer")
+baseline_y = 48.0
+ridge_color = Color(0.07, 0.1, 0.2, 1)
+ridge_height = 30.0
+ridge_wave = 130.0
+depth = 0.1
+
+[sub_resource type="Resource" id="trees"]
+script = ExtResource("layer")
+picture_ids = Array[StringName]([&"field_tree_pine", &"field_tree_oak"])
+baseline_y = 50.0
+spacing = 20.0
+jitter = 7.0
+tint = Color(0.16, 0.22, 0.4, 1)
+depth = 0.35
+
+[sub_resource type="Resource" id="houses_a"]
+script = ExtResource("layer")
+picture_ids = Array[StringName]([&"field_house_red"])
+baseline_y = 60.0
+positions = PackedFloat32Array(84)
+tint = Color(0.34, 0.38, 0.66, 1)
+depth = 0.7
+
+[sub_resource type="Resource" id="houses_b"]
+script = ExtResource("layer")
+picture_ids = Array[StringName]([&"field_house_gray"])
+baseline_y = 60.0
+positions = PackedFloat32Array(246)
+tint = Color(0.34, 0.38, 0.66, 1)
+depth = 0.7
+
+[sub_resource type="Resource" id="braziers"]
+script = ExtResource("layer")
+picture_ids = Array[StringName]([&"field_brazier"])
+baseline_y = 68.0
+positions = PackedFloat32Array(20, 148, 184, 312)
+glow = Color(1, 0.55, 0.2, 0.6)
+glow_radius = 44.0
+glow_flickers = true
+depth = 0.85
+
+[resource]
+script = ExtResource("data")
+layers = Array[ExtResource("layer")]([SubResource("hills"), SubResource("trees"), SubResource("houses_a"), SubResource("houses_b"), SubResource("braziers")])
+sky_top = Color(0.03, 0.04, 0.13, 1)
+sky_bottom = Color(0.16, 0.18, 0.38, 1)
+star_amount = 60
+random_seed = 4
+horizon_y = 50.0
+ground_rows = Array[Vector2i]([Vector2i(9, 1), Vector2i(1, 8), Vector2i(2, 8), Vector2i(4, 8), Vector2i(1, 8)])
+ground_tint = Color(0.42, 0.44, 0.7, 1)
+detail_cells = Array[Vector2i]([Vector2i(5, 8), Vector2i(7, 8), Vector2i(9, 8), Vector2i(11, 8)])
+detail_chance = 0.05
+vignette = Color(0.01, 0.01, 0.06, 0.75)
+fighters_tint = Color(0.86, 0.86, 1, 1)
+particle_amount = 16
+particle_color = Color(1, 0.62, 0.25, 0.9)
+particle_velocity = Vector2(3, -9)

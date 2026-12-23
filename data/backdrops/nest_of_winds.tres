@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="BackdropData" format=3]
+
+[ext_resource type="Script" path="res://presentation/battle/backdrop/backdrop_data.gd" id="data"]
+[ext_resource type="Script" path="res://presentation/battle/backdrop/backdrop_layer.gd" id="layer"]
+
+[sub_resource type="Resource" id="peaks"]
+script = ExtResource("layer")
+baseline_y = 50.0
+ridge_color = Color(0.5, 0.66, 0.82, 1)
+ridge_height = 36.0
+ridge_wave = 96.0
+ridge_is_sharp = true
+mist = Color(0.95, 1, 1, 0.6)
+depth = 0.05
+
+[sub_resource type="Resource" id="clouds_far"]
+script = ExtResource("layer")
+baseline_y = 50.0
+ridge_color = Color(0.86, 0.95, 1, 0.85)
+ridge_height = 20.0
+ridge_wave = 60.0
+depth = 0.2
+
+[sub_resource type="Resource" id="clouds"]
+script = ExtResource("layer")
+baseline_y = 52.0
+ridge_color = Color(1, 1, 1, 0.95)
+ridge_height = 11.0
+ridge_wave = 44.0
+depth = 0.35
+
+[sub_resource type="Resource" id="pillars_far"]
+script = ExtResource("layer")
+picture_ids = Array[StringName]([&"field_wind_pillar"])
+baseline_y = 60.0
+positions = PackedFloat32Array(52, 104, 216, 268)
+tint = Color(0.82, 0.92, 1, 1)
+glow = Color(0.4, 1, 0.75, 0.3)
+glow_radius = 26.0
+depth = 0.7
+
+[sub_resource type="Resource" id="pillars"]
+script = ExtResource("layer")
+picture_ids = Array[StringName]([&"field_wind_pillar"])
+baseline_y = 74.0
+positions = PackedFloat32Array(14, 160, 306)
+glow = Color(0.4, 1, 0.75, 0.4)
+glow_radius = 32.0
+depth = 0.95
+
+[resource]
+script = ExtResource("data")
+layers = Array[ExtResource("layer")]([SubResource("peaks"), SubResource("clouds_far"), SubResource("clouds"), SubResource("pillars_far"), SubResource("pillars")])
+sky_top = Color(0.25, 0.55, 0.85, 1)
+sky_bottom = Color(0.84, 0.97, 1, 1)
+random_seed = 6
+horizon_y = 50.0
+ground_rows = Array[Vector2i]([Vector2i(6, 1), Vector2i(1, 8), Vector2i(2, 8), Vector2i(4, 8), Vector2i(1, 8)])
+ground_tint = Color(0.8, 0.88, 0.95, 1)
+detail_cells = Array[Vector2i]([Vector2i(13, 8), Vector2i(15, 8), Vector2i(16, 8), Vector2i(18, 8), Vector2i(9, 8)])
+detail_chance = 0.1
+ray_color = Color(0.9, 1, 1, 0.1)
+vignette = Color(0.05, 0.12, 0.25, 0.4)
+particle_amount = 30
+particle_color = Color(0.8, 1, 0.9, 1)
+particle_velocity = Vector2(38, -5)

@@ -14,7 +14,12 @@ because the game will also be played on phones and tablets.
 | Path | What it is |
 |---|---|
 | `battle/battle_scene.tscn` | The battle screen. Plays the battle started from a map (`Game.pending_battle`) or, run on its own, the one in its `setup` property. |
-| `battle/battler_view.tscn` | One fighter on screen: sprite, name, HP and guard bars, the BREACH (guard broken), transformation bar, and the dragon form look (element colour, glowing outline from `form_glow.gdshader`, halo and rising sparks). |
+| `battle/battler_view.tscn` | One fighter on the field: animated sprite, shadow, attack and hit movements, tags over the head (BREACH, DEF, form turns), the dragon form look (`form_glow.gdshader`, halo, sparks) and, for enemies, the plate with name, HP, guard and element. |
+| `battle/battler_look.gd` | `BattlerLook`: how a monster is drawn (picture, frames). One file per enemy in `assets/battlers/`. |
+| `battle/party_status_row.gd`, `battle/turn_chip.gd` | One line of the party panel; one face of the turn order. |
+| `battle/backdrop/` | The scenery behind the fighters. `BackdropData` (files in `data/backdrops/`) describes a place, `BattleBackdrop` draws it with parallax. The battle looks up `backdrop_<location id>` in the asset catalog, or `backdrop_default`. |
+| `battle/battle_theme.tres` | Font, panels and buttons of the battle screen. |
+| `ui/pixel_bar.gd` | `PixelBar`: the bar used for HP, guard, dragon form and squad. |
 | `title/title_screen.tscn` | The title screen (the scene that starts when you press Play): New game, and Load with the automatic slot and the three manual ones. |
 | `narration/narration_screen.tscn` | A picture with text that writes itself, page after page: the prologue and the end of the chapter. Plays `Game.pending_narration`. |
 | `menu/pause_menu.tscn` | The pause menu, opened on a map with the `menu` action: Items, Equipment, Skills, Squad, Status, Save. Each page is a script in `menu/pages/`, built in code from the current state. |

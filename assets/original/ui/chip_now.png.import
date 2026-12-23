@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bekx21acwn7gj"
-path="res://.godot/imported/stormfang_wolf.png-3a0c9dd51eb4e4502c310c818f55ccb7.ctex"
+uid="uid://crjs0m1t70ccx"
+path="res://.godot/imported/chip_now.png-198bc2ac231f7170507bcfeb8f8c8ec3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/original/stormfang_wolf.png"
-dest_files=["res://.godot/imported/stormfang_wolf.png-3a0c9dd51eb4e4502c310c818f55ccb7.ctex"]
+source_file="res://assets/original/ui/chip_now.png"
+dest_files=["res://.godot/imported/chip_now.png-198bc2ac231f7170507bcfeb8f8c8ec3.ctex"]
 
 [params]
 

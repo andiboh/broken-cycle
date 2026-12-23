@@ -12,7 +12,8 @@ become public one day. Each copy of the project gets the images separately:
 
 1. Get `time_fantasy.zip` from the project's private shared folder.
 2. Extract it inside `assets/`, so you get `assets/time_fantasy/tiles`,
-   `assets/time_fantasy/field` and `assets/time_fantasy/battlers`.
+   `assets/time_fantasy/field`, `assets/time_fantasy/battlers` and
+   `assets/time_fantasy/monsters`.
 3. Open Godot: it imports the new images by itself.
 
 Without the images the game still runs: missing pictures show the magenta
@@ -27,7 +28,9 @@ them simply. Nothing in the code points at these files: the asset catalog
 |---|---|---|
 | `tiles/` | Map tilesets (16x16 grid) + `terrain_autotile.png` | Used by `assets/tilesets/field_tiles.tres`, the TileSet of the maps (tracked in git) |
 | `field/` | One walking character per file (`hero_NN`, `npc_NN`, `military_NN`, `bonus_NN`) | 3 columns x 4 rows of 26x36 frames. Rows: down, left, right, up. Columns: left foot, standing, right foot |
+| `field/monster_*` | The enemies seen on the maps during story scenes, in the same colours as in battle | Same 3 x 4 layout, frames of any size: the feet touch the last line of the frame |
 | `battlers/` | One side-view battler per file (`hero_NN`), same numbers as `field/hero_NN` | 3 columns x 13 rows of 48x48 frames. Rows: idle, idle (weapon ready), walk, attack, attack 2, bow, magic, item, hit, status, crouch, cheer, dead |
+| `monsters/` | One monster per file, named after our enemy, from *Time Fantasy RPG Sprites 2* (recoloured, bosses enlarged) | 3 frames side by side, looking right. `assets/battlers/<enemy>.tres` (a BattlerLook) says how to show it |
 
 ## Painting maps
 
