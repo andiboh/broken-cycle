@@ -519,3 +519,46 @@ DLG_NEST_REUNION_2,Well... I have a dragon. Sort of. For now it's made of air.,A
 DLG_NEST_REUNION_3,Your eyes are shining.,Ti brillano gli occhi.
 DLG_NEST_REUNION_4,"It's the wind. ...Let's go, before Bram gets emotional.","È il vento. ...Andiamo, prima che Bram si commuova."
 DLG_NEST_REUNION_5,...I don't get emotional.,...Non mi commuovo.
+CHAR_VESH_NAME,Vesh,Vesh
+ENEMY_VESH_NAME,Vesh,Vesh
+SKILL_VESH_BLACK_GALE_NAME,Black Gale,Burrasca nera
+SKILL_VESH_BLACK_GALE_DESC,A wind thick with black frost that hits the whole party.,Un vento carico di gelo nero che colpisce tutto il gruppo.
+TIP_VESH_FORM_LINE,"The wind still answers me. It's time to call it back!","Il vento mi risponde ancora. È il momento di richiamarlo!"
+TIP_VESH_FORM_RULE,"Lin's form bar is full: Transform doesn't cost the turn. Afterwards it fills again with his attacks, faster by breaking the guard and striking the BREACH.","La barra della forma di Lin è piena: Trasforma non costa il turno. Poi si ricarica con i suoi attacchi, più in fretta rompendo la guardia e colpendo nel VARCO."
+UI_SKIP,Skip,Salta
+DLG_VESH_STILL_1,...The wind has stopped.,...Il vento si è fermato.
+DLG_VESH_STILL_2,Behind me. Both of you.,Dietro di me. Tutti e due.
+DLG_VESH_ARRIVES_1,All this way... and this is the hero of the wind?,Tutta questa strada... e l'eroe del vento sarebbe questo?
+DLG_VESH_ARRIVES_2,Depends. Who's asking?,Dipende. Chi lo cerca?
+DLG_VESH_ARRIVES_3,"Vesh. Remember it, fake hero of the wind. Not for long.","Vesh. Ricordatelo, finto eroe del vento. Non ti servirà a lungo."
+DLG_VESH_ARRIVES_4,"That's wind, what you've got around you. But it's... dead.",Quello che hai intorno è vento. Ma è... morto.
+DLG_VESH_ARRIVES_5,"It has grown. Magic is changing, and it won't be for everyone any more. Only for those who can carry it.","È cresciuto. La magia sta cambiando, e non sarà più per tutti. Solo per chi sa reggerla."
+DLG_VESH_ARRIVES_6,One more step and you'll have to go through me.,Un altro passo e dovrai passare su di me.
+DLG_VESH_ARRIVES_7,Your dragon has barely touched you. The bond is still a thread: I came to cut it.,Il tuo drago ti ha appena sfiorato. Il legame è ancora un filo: sono venuto a tagliarlo.
+DLG_VESH_AFTER_1,A breath of air. That was all.,Un filo d'aria. Non era altro.
+DLG_VESH_AFTER_2,Lin... run...,Lin... scappa...
+DLG_VESH_AFTER_3,"It ends here, hero of the wind.","Finisce qui, eroe del vento."
+DLG_VESH_ENOUGH_1,No.,No.
+DLG_VESH_BLOCKED_1,My power... it won't answer.,Il mio potere... non risponde.
+DLG_VESH_BLOCKED_2,That light. It bears no mark. It belongs to no dragon I know.,Quella luce. Non ha marchio. Non è di nessun drago che conosco.
+DLG_VESH_BLOCKED_3,...What are you?,...Cosa sei?
+DLG_VESH_BLOCKED_4,This isn't over.,Questo non finisce qui.
+DLG_VESH_GONE_1,"He left... Nemo, what did you do to him?","Se n'è andato... Nemo, cosa gli hai fatto?"
+DLG_VESH_GONE_2,I don't know.,Non lo so.
+DLG_VESH_GONE_3,...He didn't know either. And he was afraid.,...Non lo sapeva nemmeno lui. E ha avuto paura.
+NARR_PROLOGUE_1,"In the beginning there were the dragons, and magic was their breath. It ran through everything: the fire in the hearth, the wheat in the fields, the hands of anyone.","In principio erano i draghi, e la magia era il loro respiro. Scorreva in ogni cosa: nel fuoco delle case, nel grano dei campi, nelle mani di chiunque."
+NARR_PROLOGUE_2,"But dragons, too, grow old. Then their nests awaken, and six chosen ones with them. They pass the trials, and in the end they give everything back, so that magic may be reborn for all. This is the Cycle.","Ma anche i draghi invecchiano. Allora i loro nidi si risvegliano, e con loro sei eletti. Superano le prove, e alla fine restituiscono tutto, perché la magia rinasca per tutti. Questo è il Ciclo."
+NARR_PROLOGUE_3,"The last time, one of the six wanted that power for himself. He betrayed his companions on the night of the Rite, and vanished. His name is never spoken.","L'ultima volta, uno dei sei volle quel potere per sé. Tradì i compagni nella notte del Rito, e scomparve. Il suo nome non si pronuncia."
+NARR_PROLOGUE_4,"The Rite was left unfinished. And the black frost came: Blackfrost. It dries up magic, it twists the beasts, and every winter it comes a little closer. Where it is born, nobody knows. Whose fault it is, everybody does.","Il Rito rimase a metà. E venne il gelo nero: il Blackfrost. Secca la magia, stravolge le bestie, e ogni inverno arriva un po' più vicino. Da dove nasca, nessuno lo sa. Di chi sia la colpa, lo sanno tutti."
+NARR_PROLOGUE_5,"But the records count the years, and the years have passed. This evening, in every village in the world, people have put out their lamps and are watching the sunset.","Ma i registri contano gli anni, e gli anni sono passati. Questa sera, in ogni villaggio del mondo, la gente ha spento le lampade e guarda il tramonto."
+NARR_PROLOGUE_6,"Six signs will be lit. Nobody knows where.
+A new Cycle is about to begin.
+This time, it must not break.","Si accenderanno sei segni. Nessuno sa dove.
+Un nuovo Ciclo sta per cominciare.
+Questa volta non deve spezzarsi."
+NARR_CHAPTER_1_END_1,"Chapter I: The Nameless
+
+The End","Chapter I: The Nameless
+
+Fine"
+NARR_CHAPTER_1_END_2,Thank you for playing.,Grazie per aver giocato.

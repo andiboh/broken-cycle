@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://core/definitions/skill_data.gd" id="2_skill"]
+[ext_resource type="Script" path="res://core/definitions/stats.gd" id="4_stats"]
+[ext_resource type="Resource" path="res://data/skills/vesh_black_gale.tres" id="s0"]
+
+[sub_resource type="Resource" id="Resource_stats"]
+script = ExtResource("4_stats")
+max_hp = 1500
+attack = 22
+defense = 14
+magic = 24
+resistance = 14
+speed = 14
+
+[resource]
+script = ExtResource("1_enemy")
+id = &"vesh"
+name_key = "ENEMY_VESH_NAME"
+element = 5
+stats = SubResource("Resource_stats")
+max_guard = 8
+skills = Array[ExtResource("2_skill")]([ExtResource("s0")])
+experience = 0
+scales = 0

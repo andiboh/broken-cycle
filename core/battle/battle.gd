@@ -99,6 +99,8 @@ var combo_book: ComboBook
 var setup: BattleSetup
 var _timeline := TurnTimeline.new()
 var _current: Combatant
+# Turns taken by the enemies so far (see BattleSetup.enemy_damage_growth).
+var _enemy_turns: int = 0
 # Counts the turns of the battle: 1, 2, 3... (see Combatant.last_turn).
 var _turn_number: int = 0
 # The member who just came in from the bench: they can't swap again on
@@ -463,6 +465,8 @@ func _hit(user: Combatant, skill: SkillData, target: Combatant, is_finisher: boo
 	var amount := BattleRules.damage(user, skill, target, is_finisher)
 	for helper in helpers:
 		amount += BattleRules.damage(helper, skill, target)
+	if user.team == Combatant.Team.ENEMY and setup.enemy_damage_growth > 0.0:
+		amount = roundi(amount * (1.0 + setup.enemy_damage_growth * _enemy_turns))
 	var floor_hp := 1 if target.cannot_fall else 0
 	target.hp = maxi(target.hp - amount, floor_hp)
 	damage_dealt.emit(target, amount)
@@ -580,6 +584,8 @@ func _track_sequence(user: Combatant, skill: SkillData) -> ComboSequence:
 
 func _end_turn() -> void:
 	_current.last_turn = _turn_number
+	if _current.team == Combatant.Team.ENEMY:
+		_enemy_turns += 1
 	if _timeline.has(_current):
 		_timeline.advance(_current)
 	# One turn of dragon form is used up (the turn of the transformation

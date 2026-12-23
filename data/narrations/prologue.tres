@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="NarrationData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/narration_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://core/definitions/narration_page.gd" id="2_page"]
+
+[sub_resource type="Resource" id="Page_1"]
+script = ExtResource("2_page")
+picture_id = &"story_dragons"
+text_key = "NARR_PROLOGUE_1"
+
+[sub_resource type="Resource" id="Page_2"]
+script = ExtResource("2_page")
+picture_id = &"story_six_signs"
+text_key = "NARR_PROLOGUE_2"
+
+[sub_resource type="Resource" id="Page_3"]
+script = ExtResource("2_page")
+picture_id = &"story_traitor"
+text_key = "NARR_PROLOGUE_3"
+
+[sub_resource type="Resource" id="Page_4"]
+script = ExtResource("2_page")
+picture_id = &"story_blackfrost"
+text_key = "NARR_PROLOGUE_4"
+
+[sub_resource type="Resource" id="Page_5"]
+script = ExtResource("2_page")
+picture_id = &"story_vigil"
+text_key = "NARR_PROLOGUE_5"
+
+[sub_resource type="Resource" id="Page_6"]
+script = ExtResource("2_page")
+text_key = "NARR_PROLOGUE_6"
+
+[resource]
+script = ExtResource("1_data")
+id = &"prologue"
+pages = Array[ExtResource("2_page")]([SubResource("Page_1"), SubResource("Page_2"), SubResource("Page_3"), SubResource("Page_4"), SubResource("Page_5"), SubResource("Page_6")])
+next = 0

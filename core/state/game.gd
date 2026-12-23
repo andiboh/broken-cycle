@@ -9,6 +9,7 @@ extends Node
 
 const NEW_GAME_PATH := "res://data/new_game.tres"
 const BATTLE_SCENE := "res://presentation/battle/battle_scene.tscn"
+const NARRATION_SCENE := "res://presentation/narration/narration_screen.tscn"
 const GAME_OVER_SCENE := "res://presentation/game_over/game_over_screen.tscn"
 # Location id -> the scene that shows that place. Every scene path the
 # game jumps to lives here, in one place.
@@ -63,6 +64,8 @@ var pending_battle: BattleSetup
 # The map picks it up again when the battle is over.
 var paused_cutscene: CutsceneData
 var paused_cutscene_step: int = -1
+# The narration to show when the narration screen opens (see play_narration).
+var pending_narration: NarrationData
 # Set by travel_to: the MapEntry where the player appears on the next map,
 # and whether that map should open with a fade from black. The map reads
 # them when it opens and clears them. Not saved: a save always stores the
@@ -110,7 +113,11 @@ func start_new_game() -> void:
 	clear_paused_cutscene()
 	clear_arrival()
 	new_game()
-	go_to_location(state.location)
+	var prologue := (load(NEW_GAME_PATH) as NewGameData).prologue
+	if prologue != null:
+		play_narration(prologue)
+	else:
+		go_to_location(state.location)
 
 
 # The title screen's "Load" (and Game Over's "Load last save").
@@ -231,6 +238,33 @@ func travel_to(location_id: StringName, entry_id: StringName) -> bool:
 	arrive_with_fade = true
 	go_to_location(location_id)
 	return true
+
+
+# Opens the narration screen: the prologue, the end of a chapter.
+func play_narration(narration: NarrationData) -> void:
+	pending_narration = narration
+	requested_scene = NARRATION_SCENE
+	if scene_changes_enabled:
+		get_tree().change_scene_to_file.call_deferred(NARRATION_SCENE)
+
+
+# The narration screen calls this after the last page (or when skipped).
+func finish_narration(narration: NarrationData) -> void:
+	pending_narration = null
+	if narration != null and narration.next == NarrationData.Next.TITLE:
+		requested_scene = TITLE_SCENE
+		if scene_changes_enabled:
+			get_tree().change_scene_to_file.call_deferred(TITLE_SCENE)
+		return
+	go_to_location(state.location)
+
+
+# A scene closes the chapter: the automatic save remembers it, so loading
+# puts the party where the chapter ended instead of before the last fight.
+func end_chapter(narration: NarrationData, player_position: Vector2) -> void:
+	if autosave_enabled:
+		save_on_map(AUTOSAVE_SLOT, player_position)
+	play_narration(narration)
 
 
 # The map calls this once it has used the arrival data.

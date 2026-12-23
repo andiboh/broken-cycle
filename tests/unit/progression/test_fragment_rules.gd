@@ -19,6 +19,17 @@ func test_the_first_offering_gives_birth_to_the_form() -> void:
 	assert_eq(state.transformation_fragments, 0, "The fragment left the bag.")
 	assert_eq(lin.offered_fragments, 1)
 	assert_eq(lin.shrine_level, 1, "The dragon form is unlocked.")
+	assert_eq(lin.transformation_charge, GameBalance.current().transformation_bar_max,
+		"Ready to be tried in the next battle.")
+
+
+func test_later_offerings_do_not_fill_the_bar() -> void:
+	var lin := state.find_member(&"lin")
+	lin.offered_fragments = 1
+	lin.transformation_charge = 20
+	state.transformation_fragments = 1
+	assert_true(FragmentRules.offer(state, &"lin"))
+	assert_eq(lin.transformation_charge, 20)
 
 
 func test_nothing_to_offer_with_an_empty_bag() -> void:

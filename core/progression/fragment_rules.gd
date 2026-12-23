@@ -6,7 +6,8 @@
 #   - In their own shrine, a chosen one OFFERS fragments to their dragon,
 #     who purifies them: from then on they belong to that member.
 #   - The FIRST fragment a member offers gives birth to the dragon form
-#     (shrine level 1, the form lasts the base 3 turns).
+#     (shrine level 1, the form lasts the base 3 turns) and fills the form
+#     bar, so the new form can be tried in the very next battle.
 #   - Every fragment after that climbs one step of a ladder of 5:
 #       step 1: +1 turn   step 2: +1 turn   step 3: first skin (later)
 #       step 4: +1 turn   step 5: final skin +1 turn (needs a PURE fragment)
@@ -63,6 +64,7 @@ static func offer(state: GameState, member_id: StringName) -> bool:
 	member.offered_fragments += 1
 	if member.offered_fragments == 1:
 		member.shrine_level = maxi(member.shrine_level, 1)
+		member.transformation_charge = GameBalance.current().transformation_bar_max
 	return true
 
 

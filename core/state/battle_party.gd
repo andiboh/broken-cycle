@@ -19,6 +19,7 @@ static func prepare(base: BattleSetup, state: GameState, database: GameDatabase)
 	setup.enemies = base.enemies.duplicate()
 	setup.is_scripted_defeat = base.is_scripted_defeat
 	setup.survivor_ids = base.survivor_ids.duplicate()
+	setup.enemy_damage_growth = base.enemy_damage_growth
 	setup.rewards = base.rewards
 	setup.tips = base.tips.duplicate()
 	for member in state.members:

@@ -27,7 +27,8 @@ is a stand-in for the cave's centrepiece until the real art is chosen.
 Tunnel: a wall of dark crystals that blocks the way, and a small cluster used
 as decoration. `original/stormfang_wolf.png` (id `field_stormfang_wolf`) is a
 stand-in for the tunnel's boss on the map, a dark wolf with black crystals on
-its back.
+its back. `original/story_*.png` (320x120, ids `story_*`) are stand-ins for the
+prologue's illustrations.
 
 ## Tilesets
 

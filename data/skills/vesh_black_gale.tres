@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/definitions/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = &"vesh_black_gale"
+name_key = "SKILL_VESH_BLACK_GALE_NAME"
+description_key = "SKILL_VESH_BLACK_GALE_DESC"
+kind = 1
+target = 1
+element = 5
+power = 28
+guard_damage = 0

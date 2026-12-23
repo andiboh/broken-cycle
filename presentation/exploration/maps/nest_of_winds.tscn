@@ -20,6 +20,7 @@
 [ext_resource type="Resource" path="res://data/dialogues/chapter_1/dlg_nest_wait_bram.tres" id="e17"]
 [ext_resource type="Resource" path="res://data/cutscenes/chapter_1/nest_trial.tres" id="e18"]
 [ext_resource type="Script" path="res://core/definitions/dialogue_data.gd" id="e19"]
+[ext_resource type="Resource" path="res://data/cutscenes/chapter_1/nest_vesh.tres" id="e20"]
 
 [sub_resource type="RectangleShape2D" id="Pillar"]
 size = Vector2(12, 6)
@@ -29,6 +30,9 @@ size = Vector2(48, 16)
 
 [sub_resource type="RectangleShape2D" id="NestShape"]
 size = Vector2(96, 16)
+
+[sub_resource type="RectangleShape2D" id="VeshShape"]
+size = Vector2(608, 12)
 
 [sub_resource type="RectangleShape2D" id="MouthShape"]
 size = Vector2(40, 10)
@@ -294,6 +298,58 @@ gone_if_flag = &"lin_trial_done"
 position = Vector2(344, 336)
 script = ExtResource("e7")
 actor_id = &"lin_back"
+sprite_id = &"field_lin"
+appears_if_flag = &"nest_never"
+
+[node name="VeshTrigger" type="Area2D" parent="."]
+position = Vector2(320, 372)
+script = ExtResource("e4")
+cutscene = ExtResource("e20")
+
+[node name="Shape" type="CollisionShape2D" parent="VeshTrigger"]
+shape = SubResource("VeshShape")
+
+[node name="NemoVesh" parent="." instance=ExtResource("e6")]
+position = Vector2(320, 272)
+script = ExtResource("e7")
+actor_id = &"nemo_vesh"
+sprite_id = &"field_nemo"
+appears_if_flag = &"nest_never"
+
+[node name="BramVesh" parent="." instance=ExtResource("e6")]
+position = Vector2(306, 290)
+script = ExtResource("e7")
+actor_id = &"bram_vesh"
+sprite_id = &"field_bram"
+appears_if_flag = &"nest_never"
+
+[node name="LinVesh" parent="." instance=ExtResource("e6")]
+position = Vector2(340, 264)
+script = ExtResource("e7")
+actor_id = &"lin_vesh"
+sprite_id = &"field_lin"
+appears_if_flag = &"nest_never"
+
+[node name="Vesh" parent="." instance=ExtResource("e6")]
+position = Vector2(320, 328)
+script = ExtResource("e7")
+actor_id = &"vesh"
+sprite_id = &"field_vesh"
+appears_if_flag = &"nest_never"
+
+[node name="BramDown" parent="." instance=ExtResource("e6")]
+position = Vector2(292, 302)
+rotation = 1.5707964
+script = ExtResource("e7")
+actor_id = &"bram_down"
+sprite_id = &"field_bram"
+appears_if_flag = &"nest_never"
+
+[node name="LinDown" parent="." instance=ExtResource("e6")]
+position = Vector2(334, 258)
+rotation = 1.5707964
+script = ExtResource("e7")
+actor_id = &"lin_down"
 sprite_id = &"field_lin"
 appears_if_flag = &"nest_never"
 

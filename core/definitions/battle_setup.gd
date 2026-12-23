@@ -18,6 +18,12 @@ extends Resource
 # Party members who can never drop below 1 HP in a scripted defeat.
 # (Enemies in a scripted defeat can never fall either.)
 @export var survivor_ids: Array[StringName] = []
+# Every turn an enemy takes makes the next enemy hits stronger by this much
+# (0.15 = +15% of the starting damage each time). 0 = no growth.
+# For scripted defeats: a party that only defends and heals could hold out
+# forever, and the story would never go on. The storm that grows closes the
+# fight at any level, without giving the enemy unreal stats.
+@export var enemy_damage_growth: float = 0.0
 
 # Extra rewards for winning THIS battle (bosses). Null = only what the
 # enemies give. A scripted defeat never gives anything.
