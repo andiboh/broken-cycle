@@ -36,6 +36,7 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
 [node name="NamelessCave" type="Node2D" unique_id=734246047]
+y_sort_enabled = true
 script = ExtResource("1_kxprg")
 location_id = &"nameless_cave"
 enter_cutscenes = Array[ExtResource("2_qnye4")]([ExtResource("3_khx7d")])
@@ -54,14 +55,15 @@ unique_name_in_owner = true
 position = Vector2(336, 152)
 
 [node name="DragonShell" type="Sprite2D" parent="." unique_id=695794648]
-position = Vector2(336, 104)
+position = Vector2(336, 126)
+offset = Vector2(0, -22)
 script = ExtResource("5_x4t6p")
 sprite_id = &"field_dragon_shell"
 
 [node name="Body" type="StaticBody2D" parent="DragonShell" unique_id=2094582274]
 
 [node name="Shape" type="CollisionShape2D" parent="DragonShell/Body" unique_id=1309803129]
-position = Vector2(-6, 22)
+position = Vector2(-6, 0)
 shape = SubResource("RectangleShape2D_h0lxl")
 
 [node name="ShellFragment" type="Area2D" parent="." unique_id=483325105]
@@ -70,6 +72,8 @@ script = ExtResource("6_8c0w0")
 actor_id = &"shell_fragment_glint"
 sprite_id = &"fx_spark"
 glints = true
+light_radius = 56.0
+light_color = Color(1, 0.88, 0.55, 1)
 cutscenes = Array[ExtResource("2_qnye4")]([ExtResource("7_rvacg")])
 gone_if_flag = &"got_shell_fragment"
 
@@ -79,7 +83,7 @@ shape = SubResource("RectangleShape2D_c8yv8")
 [node name="ExitToOutside" type="Area2D" parent="." unique_id=67773043]
 position = Vector2(496, 408)
 script = ExtResource("8_koun8")
-target_location = &"brenna"
+target_location = &"cave_meadow"
 target_entry = &"from_cave"
 required_flag = &"got_shell_fragment"
 closed_cutscene = ExtResource("9_ixfqk")

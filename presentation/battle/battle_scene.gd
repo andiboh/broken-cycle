@@ -22,6 +22,9 @@ const ENEMY_SPOTS: Dictionary[int, Array] = {
 	3: [Vector2(146, 148), Vector2(262, 196), Vector2(78, 208)],
 }
 
+# How long the battlefield takes to appear.
+const OPENING_SECONDS := 0.35
+
 # Which battle to play. Set in the Inspector (a file in data/battles/).
 @export var setup: BattleSetup
 # Seconds an enemy "thinks" before acting, so the player can follow.
@@ -92,6 +95,19 @@ func _ready() -> void:
 	_squad_bar.max_value = GameBalance.current().squad_bar_max
 	_show_backdrop()
 	start_battle()
+	_open_from_black()
+
+
+# The second half of the way in (see BattleTransition): the battlefield
+# appears from black.
+func _open_from_black() -> void:
+	var fade := ScreenFade.new()
+	add_child(fade)
+	fade.fade(true, 0.0)
+	fade.fade(false, OPENING_SECONDS)
+	fade.fade_finished.connect(func():
+		if not fade.is_covering():
+			fade.queue_free())
 
 
 func start_battle() -> void:
@@ -334,7 +350,7 @@ func _on_item_used(user: Combatant, item: ConsumableData, _target: Combatant) ->
 
 
 func _on_healed(target: Combatant, amount: int) -> void:
-	_views[target].refresh()
+	_views[target].show_heal(amount)
 	_write_log(tr("LOG_HEALED") % [_names[target], amount])
 
 
@@ -358,7 +374,7 @@ func _on_recovered(target: Combatant) -> void:
 
 
 func _on_defended(user: Combatant, amount: int) -> void:
-	_views[user].refresh()
+	_views[user].show_heal(amount)
 	_write_log(tr("LOG_DEFEND") % [_names[user], amount])
 
 

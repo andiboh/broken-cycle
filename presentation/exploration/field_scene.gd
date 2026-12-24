@@ -31,7 +31,8 @@ var cutscene_runner: CutsceneRunner
 var touch_controls: TouchControls
 # false for a moment after the map opens (see EXIT_GRACE_SECONDS).
 var exits_ready: bool = false
-# true from the moment the player walks into an exit until the map changes.
+# true from the moment the player walks into an exit, or into a random
+# fight, until the map changes.
 var is_leaving: bool = false
 
 @onready var player: FieldPlayer = %Player
@@ -296,8 +297,18 @@ func _on_player_stepped() -> void:
 	Game.state.has_field_position = true
 	var battle := encounter_system.take_step()
 	if battle != null:
-		player.can_move = false
-		Game.start_battle(battle)
+		_enter_random_battle(battle)
+
+
+# is_leaving keeps the menu, the exits and everything else quiet while the
+# picture dissolves.
+func _enter_random_battle(battle: BattleSetup) -> void:
+	is_leaving = true
+	player.can_move = false
+	var transition := BattleTransition.new()
+	add_child(transition)
+	await transition.play()
+	Game.start_battle(battle)
 
 
 # The camera follows the player but never shows what is outside the map.
